@@ -150,9 +150,22 @@ A strong overlap, but more work to capture definitions faithfully. Pick it only 
 
 You chose pairs **1 (GitHub issues vs Jira)**, **2 (Slack vs Teams)** and **3 (Obsidian vs filesystem)**. Pairs 4 to 6 are not used for now.
 
+### Pinned commits (default branch, read 17 Dec 2026 via the GitHub API)
+
+| Repository | Commit | Commit date | Licence (GitHub) |
+|---|---|---|---|
+| github/github-mcp-server | `02c1b651d4bb8f72d94929743d69968ed351700b` | 2026-12-17 | MIT |
+| sooperset/mcp-atlassian | `e6a11a5ef4545895d3faced186ab15404ba8b349` | 2026-12-13 | MIT |
+| modelcontextprotocol/servers-archived (Slack) | `9be4674d1ddf8c469e6461a27a337eeb65f76c2e` | 2025-05-28 | MIT |
+| InditexTech/mcp-teams-server | `cbadd878698c139d8fafc194995ddef5e20d6dd0` | 2026-12-10 | Apache-2.0 |
+| MarkusPfundstein/mcp-obsidian | `5ee0b84fa8319fd2fdf0db0ee1febb065e712a15` | 2026-08-31 | MIT |
+| modelcontextprotocol/servers (filesystem) | `172e0d52ae4add9ce7bbade3bfa842fce34157ce` | 2026-12-11 | NOASSERTION* |
+
+\* GitHub cannot classify the combined licence file. Check the licence that applies to `src/filesystem` at this commit before copying.
+
 Next steps, in order:
 
-1. Pin each repository to a commit.
+1. ~~Pin each repository to a commit.~~ Done; see above.
 2. Copy the definitions exactly, with their licence notices.
 3. Measure their token size against the model's context.
 4. Only then draft tasks, all `verified: false`.
