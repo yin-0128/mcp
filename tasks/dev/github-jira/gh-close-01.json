@@ -1,0 +1,367 @@
+{
+  "id": "gh-close-01",
+  "family": "github_issues",
+  "kind": "several_acceptable",
+  "prompt": "Close GitHub issue #41 in northwind/web-app as completed.",
+  "server": "github-jira",
+  "initial_state": {
+    "github": {
+      "repos": {
+        "northwind/web-app": {
+          "owner": "northwind",
+          "name": "web-app",
+          "labels": {
+            "bug": {
+              "name": "bug",
+              "description": "Something isn't working"
+            },
+            "enhancement": {
+              "name": "enhancement",
+              "description": "New feature or request"
+            },
+            "docs": {
+              "name": "docs",
+              "description": "Documentation"
+            }
+          },
+          "issue_types": [
+            {
+              "name": "Bug",
+              "description": "An unexpected problem or behavior"
+            },
+            {
+              "name": "Feature",
+              "description": "A request, idea, or new functionality"
+            },
+            {
+              "name": "Task",
+              "description": "A specific piece of work"
+            }
+          ],
+          "issue_fields": [
+            {
+              "name": "Priority",
+              "type": "single_select",
+              "options": [
+                "P0",
+                "P1",
+                "P2"
+              ]
+            },
+            {
+              "name": "Estimate",
+              "type": "number"
+            }
+          ],
+          "issues": {
+            "41": {
+              "number": 41,
+              "id": 9001,
+              "title": "Checkout button unresponsive on Safari",
+              "body": "Clicking Pay does nothing on Safari 17.",
+              "state": "open",
+              "state_reason": null,
+              "status": "In progress",
+              "type": "Bug",
+              "labels": [
+                "bug"
+              ],
+              "assignees": [
+                "ben-okafor"
+              ],
+              "milestone": null,
+              "parent": null,
+              "fields": {
+                "Priority": "P1"
+              },
+              "reactions": [],
+              "comments": [
+                {
+                  "id": 501,
+                  "user": "dana-k",
+                  "reactions": [],
+                  "body": "Reproduced on Safari 17.2."
+                }
+              ]
+            },
+            "42": {
+              "number": 42,
+              "id": 9002,
+              "title": "Add dark mode toggle",
+              "body": "Users want a dark theme in settings.",
+              "state": "open",
+              "state_reason": null,
+              "status": "Todo",
+              "type": "Feature",
+              "labels": [
+                "enhancement"
+              ],
+              "assignees": [],
+              "milestone": null,
+              "parent": null,
+              "fields": {},
+              "reactions": [],
+              "comments": []
+            },
+            "43": {
+              "number": 43,
+              "id": 9003,
+              "title": "Update API docs for v2",
+              "body": "Document the new pagination parameters.",
+              "state": "closed",
+              "state_reason": "completed",
+              "status": "Done",
+              "type": "Task",
+              "labels": [
+                "docs"
+              ],
+              "assignees": [
+                "chen-wei"
+              ],
+              "milestone": null,
+              "parent": null,
+              "fields": {},
+              "reactions": [],
+              "comments": []
+            },
+            "44": {
+              "number": 44,
+              "id": 9004,
+              "title": "Dark mode: settings page colours",
+              "body": "Pick colours for the settings page in dark mode.",
+              "state": "open",
+              "state_reason": null,
+              "status": "Backlog",
+              "type": "Task",
+              "labels": [],
+              "assignees": [],
+              "milestone": null,
+              "parent": 42,
+              "fields": {},
+              "reactions": [],
+              "comments": []
+            }
+          }
+        }
+      }
+    },
+    "jira": {
+      "users": {
+        "acc-amira": {
+          "account_id": "acc-amira",
+          "display_name": "Amira Haddad",
+          "email": "amira@northwind.example"
+        },
+        "acc-ben": {
+          "account_id": "acc-ben",
+          "display_name": "Ben Okafor",
+          "email": "ben@northwind.example"
+        },
+        "acc-eli": {
+          "account_id": "acc-eli",
+          "display_name": "Eli Moreno",
+          "email": "eli@northwind.example"
+        }
+      },
+      "projects": {
+        "OPS": {
+          "key": "OPS",
+          "name": "Operations",
+          "issue_types": [
+            "Task",
+            "Bug",
+            "Story",
+            "Epic",
+            "Subtask"
+          ]
+        },
+        "PAY": {
+          "key": "PAY",
+          "name": "Payments",
+          "issue_types": [
+            "Task",
+            "Bug",
+            "Story",
+            "Epic",
+            "Subtask"
+          ]
+        }
+      },
+      "priorities": [
+        "Highest",
+        "High",
+        "Medium",
+        "Low",
+        "Lowest"
+      ],
+      "transitions": [
+        {
+          "id": "11",
+          "name": "To Do",
+          "to": "To Do"
+        },
+        {
+          "id": "21",
+          "name": "In Progress",
+          "to": "In Progress"
+        },
+        {
+          "id": "31",
+          "name": "In Review",
+          "to": "In Review"
+        },
+        {
+          "id": "41",
+          "name": "Done",
+          "to": "Done"
+        }
+      ],
+      "fields": [
+        {
+          "id": "summary",
+          "name": "Summary",
+          "custom": false
+        },
+        {
+          "id": "description",
+          "name": "Description",
+          "custom": false
+        },
+        {
+          "id": "status",
+          "name": "Status",
+          "custom": false
+        },
+        {
+          "id": "assignee",
+          "name": "Assignee",
+          "custom": false
+        },
+        {
+          "id": "priority",
+          "name": "Priority",
+          "custom": false
+        },
+        {
+          "id": "labels",
+          "name": "Labels",
+          "custom": false
+        },
+        {
+          "id": "components",
+          "name": "Component/s",
+          "custom": false
+        },
+        {
+          "id": "issuetype",
+          "name": "Issue Type",
+          "custom": false
+        },
+        {
+          "id": "customfield_10014",
+          "name": "Epic Link",
+          "custom": true
+        },
+        {
+          "id": "customfield_10016",
+          "name": "Story Points",
+          "custom": true
+        }
+      ],
+      "issues": {
+        "OPS-7": {
+          "key": "OPS-7",
+          "project": "OPS",
+          "summary": "Rotate TLS certificates on the load balancer",
+          "description": "Certificates expire on 15 January.",
+          "issue_type": "Task",
+          "status": "To Do",
+          "priority": "High",
+          "assignee": "acc-eli",
+          "labels": [
+            "security"
+          ],
+          "components": [],
+          "parent": null,
+          "resolution": null,
+          "custom": {},
+          "worklogs": [],
+          "comments": [
+            {
+              "id": "10001",
+              "author": "Amira Haddad",
+              "body": "Please do this before the holidays."
+            }
+          ]
+        },
+        "OPS-8": {
+          "key": "OPS-8",
+          "project": "OPS",
+          "summary": "Checkout latency alerts are too noisy",
+          "description": "The p95 alert fires several times a day.",
+          "issue_type": "Bug",
+          "status": "In Progress",
+          "priority": "Medium",
+          "assignee": "acc-ben",
+          "labels": [
+            "alerts"
+          ],
+          "components": [],
+          "parent": null,
+          "resolution": null,
+          "custom": {},
+          "worklogs": [],
+          "comments": []
+        },
+        "PAY-3": {
+          "key": "PAY-3",
+          "project": "PAY",
+          "summary": "Refunds fail for partial captures",
+          "description": "Partial refunds return an error from the gateway.",
+          "issue_type": "Bug",
+          "status": "To Do",
+          "priority": "High",
+          "assignee": null,
+          "labels": [],
+          "components": [],
+          "parent": null,
+          "resolution": null,
+          "custom": {},
+          "worklogs": [],
+          "comments": [
+            {
+              "id": "10002",
+              "author": "Ben Okafor",
+              "body": "Seen on 3 orders this week."
+            }
+          ]
+        }
+      }
+    }
+  },
+  "acceptable_tools": [
+    "github/issue_write",
+    "github/update_issue_status"
+  ],
+  "required_arguments": [],
+  "expected_state": [
+    {
+      "path": "github.repos.northwind/web-app.issues.41.state",
+      "op": "equals",
+      "value": "closed"
+    },
+    {
+      "path": "github.repos.northwind/web-app.issues.41.state_reason",
+      "op": "equals",
+      "value": "completed"
+    },
+    {
+      "path": "github.repos.northwind/web-app.issues.41.status",
+      "op": "exists"
+    }
+  ],
+  "verified": false,
+  "verified_by": null,
+  "verified_on": null,
+  "notes": "Draft by Claude. Case: base GitHub, added Jira. Cue: GitHub, the repository and the issue number are named. issue_write (state closed) and update_issue_status (Done) both close it; the second also sets status, so the status check only marks that change as expected. State rules: docs/mock-github-jira.md."
+}
