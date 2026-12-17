@@ -21,10 +21,12 @@ from typing import Any
 from mcp import Client
 from pydantic import BaseModel
 
-from mock_servers import issues
+from mock_servers import issues, slack_teams
+from mock_servers.common import MockState
 from workbench.budget import check_fit
 from workbench.checks import arguments_ok, check_state, classify
 from workbench.conditions import Condition, arrange, trial_seed
+from workbench.definitions import server_info
 from workbench.models.base import (
     ContextOverflow,
     FormatError,
@@ -50,19 +52,28 @@ SYSTEM_PROMPT = (
 
 @dataclass(frozen=True)
 class MockServerSpec:
-    info: ServerInfo
-    build: Callable[[issues.MockState], Any]
+    servers: list[ServerInfo]  # the real (or own) servers whose tools this mock serves
+    build: Callable[[MockState], Any]
+    server_of: Callable[[str], str]  # tool name -> one of `servers`, for tool keys
 
 
 MOCK_SERVERS: dict[str, MockServerSpec] = {
     issues.SERVER_NAME: MockServerSpec(
-        info=ServerInfo(
-            name=issues.SERVER_NAME,
-            source="mock_servers/issues.py (our own definitions)",
-            version="0.1.0",
-            licence="project's own code",
-        ),
+        servers=[
+            ServerInfo(
+                name=issues.SERVER_NAME,
+                source="mock_servers/issues.py (our own definitions)",
+                version="0.1.0",
+                licence="project's own code",
+            )
+        ],
         build=issues.build_server,
+        server_of=lambda _name: issues.SERVER_NAME,
+    ),
+    slack_teams.SERVER_NAME: MockServerSpec(
+        servers=[server_info("slack"), server_info("teams")],
+        build=slack_teams.build_server,
+        server_of=slack_teams.server_of,
     ),
 }
 
@@ -143,10 +154,13 @@ def append_record(path: Path, record: dict[str, Any]) -> None:
 
 async def take_snapshot(server_name: str, state_data: dict[str, Any]) -> Snapshot:
     spec = MOCK_SERVERS[server_name]
-    async with Client(spec.build(issues.MockState(state_data))) as client:
-        tools = await capture_tools(client, server_name)
-    info = spec.info.model_copy(update={"captured_on": datetime.now(UTC).date().isoformat()})
-    return make_snapshot([info], tools)
+    async with Client(spec.build(MockState(state_data))) as client:
+        tools = await capture_tools(client, spec.server_of)
+    today = datetime.now(UTC).date().isoformat()
+    infos = [
+        s if s.captured_on else s.model_copy(update={"captured_on": today}) for s in spec.servers
+    ]
+    return make_snapshot(infos, tools)
 
 
 def _result_text(result: Any) -> str:
@@ -168,7 +182,7 @@ async def run_trial(
     seed = trial_seed(cfg.seed, task.id, repeat)
     tools = arrange(snapshot, cfg.condition, seed)
     by_visible = {t.visible_name: t for t in tools}
-    state = issues.MockState(task.initial_state)
+    state = MockState(task.initial_state)
     spec = MOCK_SERVERS[task.server]
 
     messages: list[dict[str, Any]] = [
@@ -187,7 +201,7 @@ async def run_trial(
 
     try:
         async with Client(spec.build(state)) as client:
-            live = await capture_tools(client, task.server)
+            live = await capture_tools(client, spec.server_of)
             # Raising inside the client block would arrive wrapped in an ExceptionGroup,
             # so problems that must stop the run are raised after it closes.
             definitions_changed = make_snapshot(snapshot.servers, live).id != snapshot.id

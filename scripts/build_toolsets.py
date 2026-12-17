@@ -8,10 +8,10 @@ Usage: uv run python scripts/build_toolsets.py
 
 from __future__ import annotations
 
-import json
 from pathlib import Path
 
 from workbench.budget import TEMPLATE_OVERHEAD_TOKENS, estimate_tokens
+from workbench.definitions import server_info, tool_definitions
 from workbench.runner import SYSTEM_PROMPT
 from workbench.snapshot import ServerInfo, ToolDef, make_snapshot
 
@@ -24,15 +24,6 @@ PAIRS = {
 
 
 def load(server: str) -> tuple[ServerInfo, list[ToolDef]]:
-    folder = ROOT / "definitions" / server
-    src = json.loads((folder / "source.json").read_text(encoding="utf-8"))
-    info = ServerInfo(
-        name=server,
-        source=f"{src['repository']} ({src['method']}; see definitions/{server}/source.json)",
-        version=src["commit"],
-        licence=src["licence"],
-        captured_on=src["captured_on"],
-    )
     tools = [
         ToolDef(
             server=server,
@@ -41,9 +32,9 @@ def load(server: str) -> tuple[ServerInfo, list[ToolDef]]:
             description=t["description"],
             input_schema=t["input_schema"],
         )
-        for t in json.loads((folder / "tools.json").read_text(encoding="utf-8"))
+        for t in tool_definitions(server)
     ]
-    return info, tools
+    return server_info(server), tools
 
 
 REPLY_TOKENS, STEPS = 1024, 8  # the CLI defaults (--max-reply-tokens, --step-limit)

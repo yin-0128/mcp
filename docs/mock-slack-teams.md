@@ -1,6 +1,6 @@
 # Slack/Teams mock: state rules the tasks rely on
 
-Draft, 17 Dec 2026, by Claude. The tasks in `tasks/dev/slack-teams/` check final state at paths defined here. The mock server (not built yet) must follow these rules exactly, or the checks will be wrong.
+17 Dec 2026, by Claude. The tasks in `tasks/dev/slack-teams/` check final state at paths defined here. The mock server, `src/mock_servers/slack_teams.py`, follows these rules; `tests/test_slack_teams_mock.py` checks it.
 
 One mock server, `slack-teams`, serves both tool sets with the copied definitions (`definitions/slack/`, `definitions/teams/`). Tool keys are `slack/<name>` and `teams/<name>`, as in `toolsets/slack-teams.json`. All people and data are invented (company "Northwind", domain `northwind.example`).
 
@@ -21,13 +21,21 @@ There is no counter in the state: a counter would change on every write and coun
 
 | Tool | Effect |
 |---|---|
-| `slack_post_message` | Appends `{ts, user: "U00BOT", text, reactions: [], replies: []}` to the channel's `messages`. Unknown channel: tool error, no change |
-| `slack_reply_to_thread` | Appends `{ts, user: "U00BOT", text}` to the parent message's `replies`. Unknown channel or ts: tool error |
-| `slack_add_reaction` | Appends the reaction name, with any surrounding colons removed, to the message's `reactions` |
-| `start_thread` | Creates `teams.threads.<new id>`, where the new id is the largest existing thread id plus 1 (so `1765962000790` in the dev world). `mentions` is `[member_name]` if given, else `[]` |
-| `update_thread` | Appends `{message_id, content, mentions}` to the thread's `replies` (it posts a reply; it does not edit). Unknown thread: tool error |
+| `slack_post_message` | Appends `{ts, user: "U00BOT", text, reactions: [], replies: []}` to the channel's `messages`. Unknown channel: `{"ok": false, "error": "channel_not_found"}`, no change |
+| `slack_reply_to_thread` | Appends `{ts, user: "U00BOT", text}` to the parent message's `replies`. Unknown channel or ts: `ok: false`, no change |
+| `slack_add_reaction` | Appends the reaction name, with any surrounding colons removed, to the message's `reactions`. The same reaction twice: `already_reacted` |
+| `start_thread` | Creates `teams.threads.<new id>`, where the new id is the largest existing thread id plus 1 (so `1765962000790` in the dev world). `mentions` is `[member_name]` if given and found, else `[]` |
+| `update_thread` | Appends `{message_id, content, mentions}` to the thread's `replies` (it posts a reply; it does not edit). Unknown thread: Teams error (isError) |
 
-New Slack `ts` values: the largest `ts` in the workspace plus 0.000100, formatted with six decimals. A Teams `member_name` that matches no member is a tool error, as in the real server, which looks the member up.
+New Slack `ts` values: the largest `ts` in the workspace plus 0.000100, formatted with six decimals. A Teams `member_name` that matches no member (exact name) posts without a mention, as the real server does. A mention puts `<at>Name</at> ` before the content, also as the real server does.
+
+## Errors and responses
+
+The mock copies each real server's error style, because the model sees it:
+
+- **Slack** never marks a result as an error. Missing arguments come back as `{"error": "Missing required arguments: ..."}` and Slack API problems as `{"ok": false, "error": "..."}`. Responses follow the Slack Web API shape (`ok`, `messages` newest first, `members` with `profile.title`).
+- **Teams** marks errors with isError: invalid arguments (checked against the copied schema: required, type, `minLength`, `minimum`, `maximum`) and unknown threads. `list_threads` shows each thread as `# **Title**` followed by its content, as the real server's messages do; `get_member_by_name` returns `null` when nobody matches.
+- A crash inside the mock is recorded as an infrastructure error, not a model failure.
 
 Read tools return the data in the shape above. They never change state.
 

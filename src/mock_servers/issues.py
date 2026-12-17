@@ -6,7 +6,6 @@ licence question for this server.
 
 from __future__ import annotations
 
-import copy
 import functools
 from collections.abc import Callable
 from typing import Any, Literal
@@ -14,15 +13,11 @@ from typing import Any, Literal
 from mcp.server import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 
+from mock_servers.common import MockState
+
+__all__ = ["SERVER_NAME", "MockState", "build_server"]
+
 SERVER_NAME = "issues"
-
-
-class MockState:
-    """Mutable fake data for one trial, plus crashes the harness must not blame on the model."""
-
-    def __init__(self, data: dict[str, Any]) -> None:
-        self.data = copy.deepcopy(data)
-        self.internal_errors: list[str] = []
 
 
 def _guard(state: MockState, fn: Callable[..., Any]) -> Callable[..., Any]:

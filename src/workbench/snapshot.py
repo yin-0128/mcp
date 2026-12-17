@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+from collections.abc import Callable
 from typing import Any
 
 from mcp import Client
@@ -71,8 +72,13 @@ def make_snapshot(servers: list[ServerInfo], tools: list[ToolDef]) -> Snapshot:
     return Snapshot(id=snapshot_id, servers=servers, tools=hashed)
 
 
-async def capture_tools(client: Client, server_name: str) -> list[ToolDef]:
-    """Read tool definitions from a connected server, following pagination."""
+async def capture_tools(client: Client, server: str | Callable[[str], str]) -> list[ToolDef]:
+    """Read tool definitions from a connected server, following pagination.
+
+    `server` names the server, or maps each tool name to the real server it comes from
+    (a mock that serves several servers' tools).
+    """
+    server_of = server if callable(server) else (lambda _name: server)
     tools: list[ToolDef] = []
     cursor: str | None = None
     while True:
@@ -80,7 +86,7 @@ async def capture_tools(client: Client, server_name: str) -> list[ToolDef]:
         for t in result.tools:
             tools.append(
                 ToolDef(
-                    server=server_name,
+                    server=server_of(t.name),
                     name=t.name,
                     visible_name=t.name,
                     description=t.description or "",

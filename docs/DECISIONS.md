@@ -28,6 +28,7 @@ Entries 1–10 are starting proposals from the research phase. Change any you di
 | 20 | 2026-12-17 | Jira uses 11 of its ~60 tools, matching the jobs in GitHub's `issues` toolset; the other servers use their whole toolset or (GitHub) the `issues` toolset | Keeps the pair comparable and within the context limit. Claude's choice; change it if you prefer another subset |
 | 21 | 2026-12-17 | Only `name`, `description` and `inputSchema` are kept; `annotations`, `_meta`, `title` and `outputSchema` are dropped | The runner shows the model only these three (as Ollama `tools`) |
 | 22 | 2026-12-17 | Slack/Teams tasks share one invented world and one mock server, `slack-teams`, whose write rules are fixed in `docs/mock-slack-teams.md` before the mock is built; the tasks live in `tasks/dev/slack-teams/` | The runner takes one mock server per run, and a wrong-system write must show up as an unexpected change. Fixing the rules first lets the checks be tested now |
+| 23 | 2026-12-17 | The Slack/Teams mock uses the SDK's low-level `Server` and serves the copied definitions as they are; each tool is mapped to its real server (`slack`, `teams`) for tool keys and snapshots; Slack and Teams keep their own error styles | `MCPServer` rebuilds schemas from Python signatures, so the model would see different text. With the mapping, the mock's snapshot id equals `toolsets/slack-teams.json` (tested). Error style is part of what the model sees |
 
 ## Facts observed on this machine (17 Dec 2026, by Claude, read-only)
 
