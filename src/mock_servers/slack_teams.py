@@ -17,13 +17,12 @@ Error behaviour follows each real server:
 from __future__ import annotations
 
 import json
-from collections.abc import Callable
 from typing import Any
 
 from mcp import types
 from mcp.server.lowlevel import Server
 
-from mock_servers.common import MockState
+from mock_servers.common import InvalidArguments, MockState, validate_args
 from workbench.definitions import tool_definitions
 
 SERVER_NAME = "slack-teams"
@@ -47,50 +46,6 @@ class TeamsError(Exception):
 
 class SlackError(Exception):
     """An error the Slack server throws and returns as `{"error": ...}` text."""
-
-
-# ---------------------------------------------------------------- argument checks (Teams)
-
-_TYPES: dict[str, Callable[[Any], bool]] = {
-    "string": lambda v: isinstance(v, str),
-    "integer": lambda v: isinstance(v, int) and not isinstance(v, bool),
-    "number": lambda v: isinstance(v, int | float) and not isinstance(v, bool),
-    "boolean": lambda v: isinstance(v, bool),
-    "null": lambda v: v is None,
-}
-
-
-def _matches(schema: dict[str, Any], value: Any) -> str | None:
-    if "anyOf" in schema:
-        errors = [_matches(s, value) for s in schema["anyOf"]]
-        return None if any(e is None for e in errors) else errors[0]
-    kind = schema.get("type")
-    if kind and not _TYPES[kind](value):
-        return f"expected {kind}"
-    if isinstance(value, str) and len(value) < schema.get("minLength", 0):
-        return f"at least {schema['minLength']} character(s) required"
-    if isinstance(value, int | float) and not isinstance(value, bool):
-        if "minimum" in schema and value < schema["minimum"]:
-            return f"must be >= {schema['minimum']}"
-        if "maximum" in schema and value > schema["maximum"]:
-            return f"must be <= {schema['maximum']}"
-    return None
-
-
-def validate_teams(schema: dict[str, Any], args: dict[str, Any]) -> dict[str, Any]:
-    """Check arguments the way pydantic would for these simple schemas; fill defaults."""
-    props = schema.get("properties", {})
-    problems = [
-        f"{name}: field required" for name in schema.get("required", []) if name not in args
-    ]
-    for name, value in args.items():
-        if name in props and (msg := _matches(props[name], value)):
-            problems.append(f"{name}: {msg}")
-    if problems:
-        raise TeamsError("Invalid arguments: " + "; ".join(problems))
-    filled = {name: p["default"] for name, p in props.items() if "default" in p}
-    filled.update({k: v for k, v in args.items() if k in props})
-    return filled
 
 
 # ---------------------------------------------------------------- Slack behaviour
@@ -263,7 +218,10 @@ def _paged(items: list[dict[str, Any]], limit: int) -> dict[str, Any]:
 
 
 def teams_call(data: dict[str, Any], name: str, args: dict[str, Any]) -> Any:
-    args = validate_teams(TEAMS_TOOLS[name]["input_schema"], args)
+    try:
+        args = validate_args(TEAMS_TOOLS[name]["input_schema"], args)
+    except InvalidArguments as exc:
+        raise TeamsError(str(exc)) from exc
     teams = data["teams"]
     if name == "start_thread":
         new_id = str(max((int(i) for i in teams["threads"]), default=1765000000000) + 1)

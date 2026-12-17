@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import copy
+import re
+from collections.abc import Callable
 from typing import Any
 
 
@@ -12,3 +14,62 @@ class MockState:
     def __init__(self, data: dict[str, Any]) -> None:
         self.data = copy.deepcopy(data)
         self.internal_errors: list[str] = []
+
+
+class InvalidArguments(ValueError):
+    """Arguments that do not match a tool's input schema."""
+
+
+_TYPES: dict[str, Callable[[Any], bool]] = {
+    "string": lambda v: isinstance(v, str),
+    "integer": lambda v: isinstance(v, int) and not isinstance(v, bool),
+    "number": lambda v: isinstance(v, int | float) and not isinstance(v, bool),
+    "boolean": lambda v: isinstance(v, bool),
+    "array": lambda v: isinstance(v, list),
+    "object": lambda v: isinstance(v, dict),
+    "null": lambda v: v is None,
+}
+
+
+def _problem(schema: dict[str, Any], value: Any) -> str | None:
+    if value is None and "default" in schema and schema["default"] is None:
+        return None  # an optional argument passed as null (Python servers accept it)
+    if "anyOf" in schema:
+        problems = [_problem(s, value) for s in schema["anyOf"]]
+        return None if any(p is None for p in problems) else problems[0]
+    kinds = schema.get("type")
+    if kinds:
+        kinds = kinds if isinstance(kinds, list) else [kinds]
+        if not any(_TYPES[k](value) for k in kinds):
+            return f"expected {' or '.join(kinds)}"
+    if "enum" in schema and value not in schema["enum"]:
+        return f"must be one of {schema['enum']}"
+    if isinstance(value, str):
+        if len(value) < schema.get("minLength", 0):
+            return f"at least {schema['minLength']} character(s) required"
+        if "pattern" in schema and not re.search(schema["pattern"], value):
+            return f"should match pattern {schema['pattern']!r}"
+    if isinstance(value, int | float) and not isinstance(value, bool):
+        if "minimum" in schema and value < schema["minimum"]:
+            return f"must be >= {schema['minimum']}"
+        if "maximum" in schema and value > schema["maximum"]:
+            return f"must be <= {schema['maximum']}"
+    return None
+
+
+def validate_args(schema: dict[str, Any], args: dict[str, Any]) -> dict[str, Any]:
+    """Check top-level arguments against a tool's schema (required, type, enum, length,
+    pattern, range) and fill schema defaults. Unknown arguments are dropped, as the real
+    servers ignore them. Nested objects are not checked."""
+    props = schema.get("properties", {})
+    problems = [
+        f"{name}: field required" for name in schema.get("required", []) if name not in args
+    ]
+    for name, value in args.items():
+        if name in props and (msg := _problem(props[name], value)):
+            problems.append(f"{name}: {msg}")
+    if problems:
+        raise InvalidArguments("Invalid arguments: " + "; ".join(problems))
+    filled = {name: p["default"] for name, p in props.items() if "default" in p}
+    filled.update({k: v for k, v in args.items() if k in props})
+    return filled

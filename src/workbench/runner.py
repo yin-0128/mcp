@@ -21,7 +21,7 @@ from typing import Any
 from mcp import Client
 from pydantic import BaseModel
 
-from mock_servers import issues, slack_teams
+from mock_servers import github_jira, issues, slack_teams
 from mock_servers.common import MockState
 from workbench.budget import check_fit
 from workbench.checks import arguments_ok, check_state, classify
@@ -74,6 +74,11 @@ MOCK_SERVERS: dict[str, MockServerSpec] = {
         servers=[server_info("slack"), server_info("teams")],
         build=slack_teams.build_server,
         server_of=slack_teams.server_of,
+    ),
+    github_jira.SERVER_NAME: MockServerSpec(
+        servers=[server_info("github"), server_info("jira")],
+        build=github_jira.build_server,
+        server_of=github_jira.server_of,
     ),
 }
 
