@@ -226,9 +226,47 @@ WRONG = {
     ),
 }
 
+# Added to reach 40.
+RIGHT.update(
+    {
+        "obs-reading-01": [
+            steps(
+                ("obsidian_simple_search", {"query": "reading list"}),
+                (
+                    "obsidian_append_content",
+                    {"filepath": "Reading list.md", "content": "- Release It!\n"},
+                ),
+            )
+        ],
+        "obs-delete-01": [
+            steps(("obsidian_delete_file", {"filepath": "Daily/2026-12-16.md", "confirm": True}))
+        ],
+        "fs-copy-01": [
+            steps(("copy_file", {"source": SETUP, "destination": "/workspace/archive/setup.md"})),
+            steps(
+                ("read_text_file", {"path": SETUP}),
+                ("write_file", {"path": "/workspace/archive/setup.md", "content": SETUP_TEXT}),
+            ),
+        ],
+    }
+)
+WRONG.update(
+    {
+        "obs-reading-01": steps(
+            ("append_file", {"path": "/workspace/reading-list.md", "content": "- Release It!\n"})
+        ),
+        "obs-delete-01": steps(
+            ("write_file", {"path": "/workspace/archive/2026-12-16.md", "content": ""})
+        ),
+        "fs-copy-01": steps(
+            ("obsidian_put_content", {"filepath": "archive/setup.md", "content": SETUP_TEXT})
+        ),
+    }
+)
 
-def test_ten_drafts_none_verified_all_kinds():
-    assert len(TASKS) == 10
+
+def test_drafts_none_verified_all_kinds():
+    assert len(TASKS) == 13
     assert not any(t.verified for t in TASKS)
     assert {t.kind for t in TASKS} == {"one_tool", "several_acceptable", "multi_step", "no_tool"}
     assert {t.family for t in TASKS} == {"notes_vault", "workspace_files"}
@@ -287,3 +325,11 @@ async def test_the_other_store_fails(tmp_path, task):
 async def test_doing_nothing_fails(tmp_path, task):
     r = await outcome(tmp_path, task, [reply("Done.")], "nothing")
     assert r["outcome"] == "no_call"
+
+
+@pytest.mark.anyio
+async def test_moving_instead_of_copying_fails(tmp_path):
+    task = next(t for t in TASKS if t.id == "fs-copy-01")
+    script = steps(("move_file", {"source": SETUP, "destination": "/workspace/archive/setup.md"}))
+    r = await outcome(tmp_path, task, script, "moved")
+    assert r["outcome"] == "wrong_tool", r["state_failures"]

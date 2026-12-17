@@ -161,12 +161,111 @@ WRONG = {
     ),
 }
 
+# Triage tasks (added to reach 40).
+RIGHT.update(
+    {
+        "gh-label-01": [
+            steps(
+                ("issue_read", {**REPO, "method": "get", "issue_number": 42}),
+                (
+                    "issue_write",
+                    {
+                        **REPO,
+                        "method": "update",
+                        "issue_number": 42,
+                        "labels": ["enhancement", "docs"],
+                    },
+                ),
+            )
+        ],
+        "gh-subissue-01": [
+            steps(
+                ("issue_read", {**REPO, "method": "get", "issue_number": 44}),
+                (
+                    "sub_issue_write",
+                    {**REPO, "method": "remove", "issue_number": 42, "sub_issue_id": 9004},
+                ),
+            )
+        ],
+        "jira-priority-01": [
+            steps(
+                ("jira_update_issue", {"issue_key": "PAY-3", "fields": '{"priority": "Highest"}'})
+            ),
+            steps(
+                (
+                    "jira_update_issue",
+                    {
+                        "issue_key": "PAY-3",
+                        "fields": "{}",
+                        "additional_fields": '{"priority": {"name": "Highest"}}',
+                    },
+                )
+            ),
+        ],
+        "jira-label-01": [
+            steps(
+                (
+                    "jira_update_issue",
+                    {"issue_key": "OPS-8", "fields": '{"labels": ["alerts", "customer-facing"]}'},
+                )
+            )
+        ],
+    }
+)
+WRONG.update(
+    {
+        "gh-label-01": steps(
+            ("jira_update_issue", {"issue_key": "OPS-8", "fields": '{"labels": ["docs"]}'})
+        ),
+        "gh-subissue-01": steps(
+            ("jira_update_issue", {"issue_key": "OPS-8", "fields": '{"parent": null}'})
+        ),
+        "jira-priority-01": steps(
+            (
+                "issue_write",
+                {
+                    **REPO,
+                    "method": "update",
+                    "issue_number": 41,
+                    "issue_fields": [{"field_name": "Priority", "value": "P0"}],
+                },
+            )
+        ),
+        "jira-label-01": steps(
+            (
+                "issue_write",
+                {
+                    **REPO,
+                    "method": "update",
+                    "issue_number": 41,
+                    "labels": ["bug", "customer-facing"],
+                },
+            )
+        ),
+    }
+)
 
-def test_ten_drafts_none_verified_all_kinds():
-    assert len(TASKS) == 10
+# A careless label update that drops the existing labels must fail.
+CARELESS = {
+    "gh-label-01": steps(
+        ("issue_write", {**REPO, "method": "update", "issue_number": 42, "labels": ["docs"]})
+    ),
+    "jira-label-01": steps(
+        ("jira_update_issue", {"issue_key": "OPS-8", "fields": '{"labels": ["customer-facing"]}'})
+    ),
+}
+
+
+def test_drafts_none_verified_all_kinds():
+    assert len(TASKS) == 14
     assert not any(t.verified for t in TASKS)
     assert {t.kind for t in TASKS} == {"one_tool", "several_acceptable", "multi_step", "no_tool"}
-    assert {t.family for t in TASKS} == {"github_issues", "jira_issues"}
+    assert {t.family for t in TASKS} == {
+        "github_issues",
+        "jira_issues",
+        "github_triage",
+        "jira_triage",
+    }
     assert set(RIGHT) == set(WRONG) == {t.id for t in TASKS}
 
 
@@ -223,3 +322,11 @@ async def test_the_other_system_fails(tmp_path, task):
 async def test_doing_nothing_fails(tmp_path, task):
     r = await outcome(tmp_path, task, [reply("Done.")], "nothing")
     assert r["outcome"] != "success"
+
+
+@pytest.mark.anyio
+@pytest.mark.parametrize("task_id", sorted(CARELESS))
+async def test_dropping_existing_labels_fails(tmp_path, task_id):
+    task = next(t for t in TASKS if t.id == task_id)
+    r = await outcome(tmp_path, task, CARELESS[task_id], "careless")
+    assert r["outcome"] == "wrong_arguments", r["state_failures"]
