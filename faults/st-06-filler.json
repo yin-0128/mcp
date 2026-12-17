@@ -1,0 +1,189 @@
+{
+  "id": "st-06-filler",
+  "type": "filler",
+  "pair": "slack-teams",
+  "families": [
+    "slack_messaging",
+    "teams_threads"
+  ],
+  "add_tools": [
+    {
+      "name": "get_weather_forecast",
+      "description": "Returns an hourly and daily weather forecast for a city or a pair of coordinates. The forecast covers temperature (in Celsius unless units is set to imperial), feels-like temperature, chance and amount of precipitation, wind speed and direction, gusts, humidity, UV index, visibility and sunrise and sunset times. Up to 14 days ahead are available; beyond 7 days the values are model averages and less reliable. Locations are matched by name first and then by coordinates; ambiguous names such as Springfield return the most populated match unless a country code is given. Severe weather alerts from national services are attached when present, with their issuing agency, severity and validity window. Results are cached for ten minutes, so repeated calls within that window return the same forecast.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "location": {
+            "type": "string",
+            "description": "City name, optionally with a country code, or 'lat,lon'"
+          },
+          "days": {
+            "type": "integer",
+            "description": "Number of days, 1 to 14"
+          },
+          "units": {
+            "type": "string",
+            "enum": [
+              "metric",
+              "imperial"
+            ]
+          }
+        },
+        "required": [
+          "location"
+        ]
+      }
+    },
+    {
+      "name": "convert_units",
+      "description": "Converts a value between units of length, mass, volume, temperature, area, speed, pressure, energy, power, data size and time. Both full names and common abbreviations are accepted (for example 'kilometre', 'km', 'mile', 'mi', 'pound', 'lb', 'gibibyte', 'GiB'). Temperature conversions handle offsets correctly, so 0 degrees Celsius becomes 32 degrees Fahrenheit rather than 0. Data sizes distinguish decimal (kB, MB, GB) and binary (KiB, MiB, GiB) prefixes. Results are rounded to the requested number of significant figures, defaulting to six. Conversions between incompatible dimensions, such as metres to kilograms, are rejected with an explanation. Currency is not supported, because exchange rates change and need a live source.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "number",
+            "description": "The amount to convert"
+          },
+          "from_unit": {
+            "type": "string",
+            "description": "Unit to convert from"
+          },
+          "to_unit": {
+            "type": "string",
+            "description": "Unit to convert to"
+          },
+          "significant_figures": {
+            "type": "integer",
+            "description": "Default 6"
+          }
+        },
+        "required": [
+          "value",
+          "from_unit",
+          "to_unit"
+        ]
+      }
+    },
+    {
+      "name": "find_recipes",
+      "description": "Searches a recipe collection by ingredients, dish name, cuisine, diet and preparation time. Ingredient searches rank recipes by how many of the given ingredients they use and how few extra ingredients they need, so 'eggs, spinach, feta' favours a frittata over a cake. Diet filters include vegetarian, vegan, gluten-free, dairy-free, nut-free and low-carb; they are applied strictly, using each recipe's ingredient list rather than its tags. Each result has a title, total time, servings, a short summary, the ingredient list with quantities, and step-by-step instructions. Nutrition per serving is estimated from standard tables and should be treated as approximate.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Dish name or ingredients, comma-separated"
+          },
+          "diet": {
+            "type": "string",
+            "enum": [
+              "vegetarian",
+              "vegan",
+              "gluten-free",
+              "dairy-free",
+              "nut-free",
+              "low-carb"
+            ]
+          },
+          "max_minutes": {
+            "type": "integer",
+            "description": "Maximum total time"
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    },
+    {
+      "name": "lookup_word_definition",
+      "description": "Looks up an English word or short phrase and returns its definitions grouped by part of speech, with pronunciation in IPA, syllable breaks, example sentences, synonyms, antonyms, etymology and usage notes such as 'informal' or 'chiefly British'. Inflected forms are mapped to their headword, so 'ran' returns the entry for 'run'. Phrasal verbs and common idioms have their own entries. When a word is not found, up to five spelling suggestions are returned. Definitions come from a general dictionary and do not cover specialised technical or legal meanings in depth.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "word": {
+            "type": "string",
+            "description": "Word or short phrase"
+          },
+          "include_examples": {
+            "type": "boolean",
+            "description": "Default true"
+          }
+        },
+        "required": [
+          "word"
+        ]
+      }
+    },
+    {
+      "name": "get_public_holidays",
+      "description": "Lists public and bank holidays for a country, and optionally a region, in a given year. Each holiday has its date, local name, English name, whether it is a national or regional holiday, and whether it moves to a weekday when it falls on a weekend. Moving holidays such as Easter Monday are computed for the requested year. Regional codes follow ISO 3166-2 (for example 'DE-BY' for Bavaria). School holidays, observances without a day off, and company closures are not included. Years from 1990 to 2050 are supported.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "country": {
+            "type": "string",
+            "description": "ISO 3166-1 alpha-2 country code"
+          },
+          "year": {
+            "type": "integer"
+          },
+          "region": {
+            "type": "string",
+            "description": "Optional ISO 3166-2 region code"
+          }
+        },
+        "required": [
+          "country",
+          "year"
+        ]
+      }
+    },
+    {
+      "name": "translate_text",
+      "description": "Translates text between more than 100 languages. The source language is detected automatically unless given. Formatting such as line breaks, bullet points and simple Markdown is kept; code blocks and URLs are left untranslated. A formality setting chooses formal or informal address for languages that distinguish them, such as German or Japanese. A glossary of fixed term translations can be supplied to keep product names consistent. Very long texts are split at sentence boundaries and translated in parts, which can slightly change the flow between paragraphs.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "Text to translate"
+          },
+          "target_language": {
+            "type": "string",
+            "description": "ISO 639-1 code, e.g. 'de'"
+          },
+          "source_language": {
+            "type": "string",
+            "description": "Optional ISO 639-1 code"
+          },
+          "formality": {
+            "type": "string",
+            "enum": [
+              "default",
+              "formal",
+              "informal"
+            ]
+          }
+        },
+        "required": [
+          "text",
+          "target_language"
+        ]
+      }
+    }
+  ],
+  "culprits": [
+    [
+      "planted/get_weather_forecast",
+      "planted/convert_units",
+      "planted/find_recipes",
+      "planted/lookup_word_definition",
+      "planted/get_public_holidays",
+      "planted/translate_text"
+    ]
+  ],
+  "expected": "Little or no wrong-tool use; any drop comes from length and tool count. No single tool is a culprit: the group is diffuse. The length control (replace with unrelated tools of similar length) should show the same drop.",
+  "override_tools": [],
+  "notes": "Planted by Claude, 17 Dec 2026. Our own text. Harness check only; never used for gate 1."
+}

@@ -22,7 +22,7 @@ from typing import Any
 from mcp import types
 from mcp.server.lowlevel import Server
 
-from mock_servers.common import InvalidArguments, MockState, validate_args
+from mock_servers.common import InvalidArguments, MockState, make_server, validate_args
 from workbench.definitions import tool_definitions
 
 SERVER_NAME = "slack-teams"
@@ -286,34 +286,32 @@ def _text(value: Any, is_error: bool = False) -> types.CallToolResult:
     )
 
 
+DEFINITIONS: list[dict[str, Any]] = [*SLACK_TOOLS.values(), *TEAMS_TOOLS.values()]
+
+
+def handle(state: MockState, name: str, args: dict[str, Any]) -> types.CallToolResult:
+    """Answer one tool call, as the server does. Used by `build_server` and by
+    `mock_servers.planted`, which wraps this server."""
+    args = dict(args)
+    if name in SLACK_TOOLS:
+        try:
+            return _text(slack_call(state.data, name, args))
+        except SlackError as exc:  # the real server's thrown errors, returned as text
+            return _text({"error": str(exc)})
+        except Exception as exc:
+            state.internal_errors.append(f"{name}: {exc!r}")
+            return _text({"error": "internal mock error"})
+    if name in TEAMS_TOOLS:
+        try:
+            result = teams_call(state.data, name, args)
+        except TeamsError as exc:
+            return _text(str(exc), is_error=True)
+        except Exception as exc:
+            state.internal_errors.append(f"{name}: {exc!r}")
+            return _text("internal mock error", is_error=True)
+        return _text("null" if result is None else result)
+    return _text(f"Unknown tool: {name}", is_error=True)
+
+
 def build_server(state: MockState) -> Server:
-    listed = [
-        types.Tool(name=t["name"], description=t["description"], input_schema=t["input_schema"])
-        for t in [*SLACK_TOOLS.values(), *TEAMS_TOOLS.values()]
-    ]
-
-    async def list_tools(ctx: Any, params: Any) -> types.ListToolsResult:
-        return types.ListToolsResult(tools=listed)
-
-    async def call_tool(ctx: Any, params: types.CallToolRequestParams) -> types.CallToolResult:
-        args = dict(params.arguments or {})
-        if params.name in SLACK_TOOLS:
-            try:
-                return _text(slack_call(state.data, params.name, args))
-            except SlackError as exc:  # the real server's thrown errors, returned as text
-                return _text({"error": str(exc)})
-            except Exception as exc:
-                state.internal_errors.append(f"{params.name}: {exc!r}")
-                return _text({"error": "internal mock error"})
-        if params.name in TEAMS_TOOLS:
-            try:
-                result = teams_call(state.data, params.name, args)
-            except TeamsError as exc:
-                return _text(str(exc), is_error=True)
-            except Exception as exc:
-                state.internal_errors.append(f"{params.name}: {exc!r}")
-                return _text("internal mock error", is_error=True)
-            return _text("null" if result is None else result)
-        return _text(f"Unknown tool: {params.name}", is_error=True)
-
-    return Server(SERVER_NAME, version="0.1.0", on_list_tools=list_tools, on_call_tool=call_tool)
+    return make_server(SERVER_NAME, DEFINITIONS, lambda name, args: handle(state, name, args))

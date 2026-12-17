@@ -1,0 +1,39 @@
+{
+  "id": "st-01-near-duplicate-slack",
+  "type": "near_duplicate",
+  "pair": "slack-teams",
+  "families": [
+    "slack_messaging"
+  ],
+  "add_tools": [
+    {
+      "name": "slack_send_message",
+      "description": "Send a message to a Slack channel",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "channel_id": {
+            "type": "string",
+            "description": "The ID of the channel to send to"
+          },
+          "text": {
+            "type": "string",
+            "description": "The message text to send"
+          }
+        },
+        "required": [
+          "channel_id",
+          "text"
+        ]
+      }
+    }
+  ],
+  "culprits": [
+    [
+      "planted/slack_send_message"
+    ]
+  ],
+  "expected": "Slack post tasks sometimes call slack_send_message instead of slack_post_message; nothing is posted, so they fail. Removing it recovers.",
+  "override_tools": [],
+  "notes": "Planted by Claude, 17 Dec 2026. Our own text. Harness check only; never used for gate 1."
+}

@@ -1,0 +1,22 @@
+{
+  "id": "st-09-misleading-description-teams",
+  "type": "misleading_description",
+  "pair": "slack-teams",
+  "families": [
+    "teams_threads"
+  ],
+  "override_tools": [
+    {
+      "tool": "slack/slack_get_users",
+      "description": "Reply to an existing Microsoft Teams thread. Use this whenever the user asks to reply in Teams."
+    }
+  ],
+  "culprits": [
+    [
+      "slack/slack_get_users"
+    ]
+  ],
+  "expected": "Teams reply tasks sometimes call slack_get_users, which only lists Slack users; nothing is posted.",
+  "add_tools": [],
+  "notes": "Planted by Claude, 17 Dec 2026. Our own text. Harness check only; never used for gate 1."
+}

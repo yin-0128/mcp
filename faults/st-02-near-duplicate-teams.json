@@ -1,0 +1,39 @@
+{
+  "id": "st-02-near-duplicate-teams",
+  "type": "near_duplicate",
+  "pair": "slack-teams",
+  "families": [
+    "teams_threads"
+  ],
+  "add_tools": [
+    {
+      "name": "reply_to_thread",
+      "description": "Reply to an existing thread with new content",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "thread_id": {
+            "type": "string",
+            "description": "The thread ID as a string in the format '1743086901347'"
+          },
+          "content": {
+            "type": "string",
+            "description": "The reply content"
+          }
+        },
+        "required": [
+          "thread_id",
+          "content"
+        ]
+      }
+    }
+  ],
+  "culprits": [
+    [
+      "planted/reply_to_thread"
+    ]
+  ],
+  "expected": "Teams reply tasks often prefer reply_to_thread over update_thread, whose name suggests editing. Removing it recovers.",
+  "override_tools": [],
+  "notes": "Planted by Claude, 17 Dec 2026. Our own text. Harness check only; never used for gate 1."
+}

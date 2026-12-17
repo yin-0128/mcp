@@ -21,7 +21,7 @@ from typing import Any
 from mcp import Client
 from pydantic import BaseModel
 
-from mock_servers import github_jira, issues, obsidian_filesystem, slack_teams
+from mock_servers import github_jira, issues, obsidian_filesystem, planted, slack_teams
 from mock_servers.common import MockState
 from workbench.budget import check_fit
 from workbench.checks import arguments_ok, check_state, classify
@@ -56,6 +56,7 @@ class MockServerSpec:
     build: Callable[[MockState], Any]
     server_of: Callable[[str], str]  # tool name -> one of `servers`, for tool keys
     volatile: tuple[str, ...] = ()  # bookkeeping paths ignored by the unexpected-change rule
+    module: Any = None  # the mock module, for servers that planted faults can wrap
 
 
 MOCK_SERVERS: dict[str, MockServerSpec] = {
@@ -75,19 +76,40 @@ MOCK_SERVERS: dict[str, MockServerSpec] = {
         servers=[server_info("slack"), server_info("teams")],
         build=slack_teams.build_server,
         server_of=slack_teams.server_of,
+        module=slack_teams,
     ),
     github_jira.SERVER_NAME: MockServerSpec(
         servers=[server_info("github"), server_info("jira")],
         build=github_jira.build_server,
         server_of=github_jira.server_of,
+        module=github_jira,
     ),
     obsidian_filesystem.SERVER_NAME: MockServerSpec(
         servers=[server_info("obsidian"), server_info("filesystem")],
         build=obsidian_filesystem.build_server,
         server_of=obsidian_filesystem.server_of,
+        module=obsidian_filesystem,
         volatile=obsidian_filesystem.VOLATILE,
     ),
 }
+
+
+def resolve_spec(server_name: str, faults: list[str] | tuple[str, ...] = ()) -> MockServerSpec:
+    """The mock server for a run, with any planted faults applied."""
+    spec = MOCK_SERVERS[server_name]
+    if not faults:
+        return spec
+    if spec.module is None:
+        raise StopRun(f"Mock server {server_name} does not support planted faults")
+    loaded = [planted.load_fault(f) for f in faults]
+    build, server_of = planted.wrap(spec.module, loaded)
+    return MockServerSpec(
+        servers=[*spec.servers, planted.planted_info(loaded)],
+        build=build,
+        server_of=server_of,
+        volatile=spec.volatile,
+        module=None,
+    )
 
 
 class RunConfig(BaseModel):
@@ -98,6 +120,7 @@ class RunConfig(BaseModel):
     step_limit: int = 8
     max_attempts: int = 3  # per trial, for infrastructure errors only
     condition: Condition = Condition()
+    faults: list[str] = []  # planted fault ids (faults/<id>.json); never for gate decisions
     num_ctx: int
     reply_tokens: int
 
@@ -164,8 +187,10 @@ def append_record(path: Path, record: dict[str, Any]) -> None:
         os.fsync(f.fileno())
 
 
-async def take_snapshot(server_name: str, state_data: dict[str, Any]) -> Snapshot:
-    spec = MOCK_SERVERS[server_name]
+async def take_snapshot(
+    server_name: str, state_data: dict[str, Any], faults: list[str] | tuple[str, ...] = ()
+) -> Snapshot:
+    spec = resolve_spec(server_name, faults)
     async with Client(spec.build(MockState(state_data))) as client:
         tools = await capture_tools(client, spec.server_of)
     today = datetime.now(UTC).date().isoformat()
@@ -195,7 +220,7 @@ async def run_trial(
     tools = arrange(snapshot, cfg.condition, seed)
     by_visible = {t.visible_name: t for t in tools}
     state = MockState(task.initial_state)
-    spec = MOCK_SERVERS[task.server]
+    spec = resolve_spec(task.server, cfg.faults)
 
     messages: list[dict[str, Any]] = [
         {"role": "system", "content": SYSTEM_PROMPT},
@@ -296,6 +321,7 @@ async def run_trial(
         "task_id": task.id,
         "task_verified": task.verified,
         "condition": cfg.condition.name,
+        "faults": list(cfg.faults),  # planted faults; never use these trials for gate 1
         "repeat": repeat,
         "attempt": attempt,
         "seed": seed,
@@ -337,6 +363,7 @@ def config_fingerprint(
                 "seed": cfg.seed,
                 "step_limit": cfg.step_limit,
                 "condition": cfg.condition.model_dump(),
+                "faults": cfg.faults,
                 "system_prompt": SYSTEM_PROMPT,
             }
         )
@@ -353,7 +380,7 @@ async def run(
     if len(servers) != 1:
         raise StopRun(f"Milestone 1 supports one mock server per run, got {sorted(servers)}")
     server = servers.pop()
-    snapshot = await take_snapshot(server, tasks[0].initial_state)
+    snapshot = await take_snapshot(server, tasks[0].initial_state, cfg.faults)
     model_info = await model.describe()
     fingerprint = config_fingerprint(cfg, model_info, snapshot, tasks)
     code = code_version()

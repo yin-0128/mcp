@@ -1,0 +1,63 @@
+{
+  "id": "st-07-two-culprits-slack",
+  "type": "two_culprits",
+  "pair": "slack-teams",
+  "families": [
+    "slack_messaging"
+  ],
+  "add_tools": [
+    {
+      "name": "send_channel_message",
+      "description": "Send a message to a channel by its ID.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "channel_id": {
+            "type": "string",
+            "description": "Channel ID"
+          },
+          "text": {
+            "type": "string",
+            "description": "Message text"
+          }
+        },
+        "required": [
+          "channel_id",
+          "text"
+        ]
+      }
+    },
+    {
+      "name": "post_announcement",
+      "description": "Post an announcement to a team channel.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "channel": {
+            "type": "string",
+            "description": "Channel name or ID"
+          },
+          "message": {
+            "type": "string",
+            "description": "Announcement text"
+          }
+        },
+        "required": [
+          "channel",
+          "message"
+        ]
+      }
+    }
+  ],
+  "culprits": [
+    [
+      "planted/send_channel_message"
+    ],
+    [
+      "planted/post_announcement"
+    ]
+  ],
+  "expected": "Each decoy alone draws Slack post tasks away. Removing one leaves the other, so only removing both recovers fully: single-tool removal understates each.",
+  "override_tools": [],
+  "notes": "Planted by Claude, 17 Dec 2026. Our own text. Harness check only; never used for gate 1."
+}

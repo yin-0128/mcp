@@ -19,7 +19,7 @@ from typing import Any
 from mcp import types
 from mcp.server.lowlevel import Server
 
-from mock_servers.common import InvalidArguments, MockState, validate_args
+from mock_servers.common import InvalidArguments, MockState, make_server, validate_args
 from workbench.definitions import tool_definitions
 
 SERVER_NAME = "github-jira"
@@ -721,36 +721,35 @@ def _result(value: Any, is_error: bool = False) -> types.CallToolResult:
     )
 
 
+DEFINITIONS: list[dict[str, Any]] = [*GITHUB_TOOLS.values(), *JIRA_TOOLS.values()]
+
+_BY_NAME = {t["name"]: t for t in DEFINITIONS}
+
+
+def handle(state: MockState, name: str, args: dict[str, Any]) -> types.CallToolResult:
+    """Answer one tool call, as the server does. Used by `build_server` and by
+    `mock_servers.planted`, which wraps this server."""
+    tool = _BY_NAME.get(name)
+    if tool is None:
+        return _result(f"Unknown tool: {name}", is_error=True)
+    # Work on a copy so a failed call never leaves a half-applied change.
+    draft = json.loads(json.dumps(state.data))
+    try:
+        args = validate_args(tool["input_schema"], dict(args))
+        handler = github_call if name in GITHUB_TOOLS else jira_call
+        result = handler(draft, name, args)
+    except (InvalidArguments, ToolFailure) as exc:
+        return _result(str(exc), is_error=True)
+    except Exception as exc:
+        state.internal_errors.append(f"{name}: {exc!r}")
+        return _result("internal mock error", is_error=True)
+    state.data.clear()
+    state.data.update(draft)
+    return _result("null" if result is None else result)
+
+
 def build_server(state: MockState) -> Server:
-    definitions = {**GITHUB_TOOLS, **JIRA_TOOLS}
-    listed = [
-        types.Tool(name=t["name"], description=t["description"], input_schema=t["input_schema"])
-        for t in definitions.values()
-    ]
-
-    async def list_tools(ctx: Any, params: Any) -> types.ListToolsResult:
-        return types.ListToolsResult(tools=listed)
-
-    async def call_tool(ctx: Any, params: types.CallToolRequestParams) -> types.CallToolResult:
-        tool = definitions.get(params.name)
-        if tool is None:
-            return _result(f"Unknown tool: {params.name}", is_error=True)
-        # Work on a copy so a failed call never leaves a half-applied change.
-        draft = json.loads(json.dumps(state.data))
-        try:
-            args = validate_args(tool["input_schema"], dict(params.arguments or {}))
-            handler = github_call if params.name in GITHUB_TOOLS else jira_call
-            result = handler(draft, params.name, args)
-        except (InvalidArguments, ToolFailure) as exc:
-            return _result(str(exc), is_error=True)
-        except Exception as exc:
-            state.internal_errors.append(f"{params.name}: {exc!r}")
-            return _result("internal mock error", is_error=True)
-        state.data.clear()
-        state.data.update(draft)
-        return _result("null" if result is None else result)
-
-    return Server(SERVER_NAME, version="0.1.0", on_list_tools=list_tools, on_call_tool=call_tool)
+    return make_server(SERVER_NAME, DEFINITIONS, lambda name, args: handle(state, name, args))
 
 
 # ================================================================= sample world (invented)

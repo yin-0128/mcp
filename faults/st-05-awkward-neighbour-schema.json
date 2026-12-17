@@ -1,0 +1,42 @@
+{
+  "id": "st-05-awkward-neighbour-schema",
+  "type": "awkward_neighbour_schema",
+  "pair": "slack-teams",
+  "families": [
+    "teams_threads"
+  ],
+  "override_tools": [
+    {
+      "tool": "slack/slack_reply_to_thread",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "thread_id": {
+            "type": "string",
+            "description": "The thread ID as a string in the format '1743086901347'"
+          },
+          "content": {
+            "type": "string",
+            "description": "The content of the reply"
+          },
+          "channel_id": {
+            "type": "string",
+            "description": "Optional channel ID"
+          }
+        },
+        "required": [
+          "thread_id",
+          "content"
+        ]
+      }
+    }
+  ],
+  "culprits": [
+    [
+      "slack/slack_reply_to_thread"
+    ]
+  ],
+  "expected": "Its schema now matches a Teams reply exactly, so Teams reply tasks sometimes call it; the real Slack behaviour rejects the arguments and nothing is posted in Teams.",
+  "notes": "Planted by Claude, 17 Dec 2026. Our own text. Harness check only; never used for gate 1. The description is unchanged; only the schema of the correct tool's neighbour is made awkward.",
+  "add_tools": []
+}

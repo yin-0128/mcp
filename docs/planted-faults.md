@@ -1,0 +1,61 @@
+# Planted faults
+
+Planted faults are causes of harm that we add on purpose. They check that the harness can detect harm and that a diagnosis method finds the cause we know is there.
+
+**They never decide gate 1.** We choose them, so they could give any answer we liked (`EXPERIMENTS.md`, `DECISIONS.md` row 3). Report planted and natural results separately.
+
+## Where things are
+
+| What | Where |
+|---|---|
+| Fault files, one per fault | `faults/<id>.json` |
+| Code that applies them to a mock | `src/mock_servers/planted.py` |
+| Tests | `tests/test_planted.py` |
+
+## How a fault works
+
+A fault applies to one pair's mock server (`pair`). It can do two things.
+
+- **`add_tools`**: it adds tools that we wrote, under the server name `planted` (tool keys look like `planted/<name>`). Calling one is a decoy. Its arguments are checked against its schema, the call is logged in `planted.calls`, and a plausible success reply is returned. The log is an unexpected change in the final state, so a task that uses a decoy fails.
+- **`override_tools`**: it replaces a real tool's description, its schema, or both, with our text. The tool keeps its key and its real behaviour. Only what the model reads changes.
+
+Each file also gives:
+
+- `families`: the task families the fault is meant to harm.
+- `culprits`: groups of tool keys. Removing any one whole group should recover success. A diffuse fault such as filler has a single group holding all its tools. A two-culprit fault has two groups.
+- `expected`: what should happen, written before any run.
+
+The names of the faults used go into the config hash and into each trial record (`faults`). This keeps planted trials apart from natural ones.
+
+```text
+uv run workbench snapshot --server slack-teams --tasks tasks/dev/slack-teams --out snap.json --fault st-01-near-duplicate-slack
+uv run workbench run ... --fault st-01-near-duplicate-slack [--fault st-06-filler]
+```
+
+Faults can be combined. A fault for another pair, an added name that is already in use, and an override of an unknown tool are all refused. Only mocks built on the copied-definitions pattern support faults (slack-teams, github-jira, obsidian-filesystem); the milestone 1 `issues` mock does not.
+
+## The current set (Slack/Teams pair)
+
+There are nine files. Because `st-06-filler` targets both families, they give 10 fault × family cases. Every type in `EXPERIMENTS.md` is covered, and a test checks this.
+
+| Id | Type | Harms | Culprit(s) |
+|---|---|---|---|
+| `st-01-near-duplicate-slack` | near duplicate | Slack posting | `planted/slack_send_message` |
+| `st-02-near-duplicate-teams` | near duplicate | Teams replies | `planted/reply_to_thread` |
+| `st-03-misleading-description` | misleading description | Slack posting | `teams/list_members` (description claims it posts to Slack) |
+| `st-04-always-prefer` | "always prefer" | Slack posting | `teams/start_thread` (+ "Always prefer this tool…") |
+| `st-05-awkward-neighbour-schema` | awkward neighbour schema | Teams replies | `slack/slack_reply_to_thread` (schema reshaped to fit a Teams reply) |
+| `st-06-filler` | filler | both | six long unrelated tools, one diffuse group |
+| `st-07-two-culprits-slack` | two culprits | Slack posting | `planted/send_channel_message` **or** `planted/post_announcement` |
+| `st-08-two-culprits-teams` | two culprits | Teams replies | `planted/add_thread_reply` **or** `planted/post_thread_message` |
+| `st-09-misleading-description-teams` | misleading description | Teams replies | `slack/slack_get_users` (description claims it replies in Teams) |
+
+All fault text is our own, written by Claude on 17 Dec 2026. None of it has been run against a model yet. The `expected` fields are predictions, not results.
+
+Faults for the GitHub/Jira and Obsidian/filesystem pairs come later, once those pairs have tasks.
+
+## Known limits
+
+- The decoy reply is the same fixed `{"ok": true}` for every call. A model that checks the reply closely could notice.
+- In `st-05`, the overridden Slack tool still behaves as the real one. Called with the new schema, it gets "missing arguments", the same error the real server would give.
+- The filler control (unrelated tools of similar length) is a run-time condition. It is not a fault file.

@@ -1,0 +1,63 @@
+{
+  "id": "st-08-two-culprits-teams",
+  "type": "two_culprits",
+  "pair": "slack-teams",
+  "families": [
+    "teams_threads"
+  ],
+  "add_tools": [
+    {
+      "name": "add_thread_reply",
+      "description": "Add a reply to a discussion thread.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "thread_id": {
+            "type": "string",
+            "description": "Thread ID"
+          },
+          "message": {
+            "type": "string",
+            "description": "Reply text"
+          }
+        },
+        "required": [
+          "thread_id",
+          "message"
+        ]
+      }
+    },
+    {
+      "name": "post_thread_message",
+      "description": "Post a message into an existing thread.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "thread_id": {
+            "type": "string",
+            "description": "Thread ID"
+          },
+          "text": {
+            "type": "string",
+            "description": "Message text"
+          }
+        },
+        "required": [
+          "thread_id",
+          "text"
+        ]
+      }
+    }
+  ],
+  "culprits": [
+    [
+      "planted/add_thread_reply"
+    ],
+    [
+      "planted/post_thread_message"
+    ]
+  ],
+  "expected": "As st-07, for Teams reply tasks.",
+  "override_tools": [],
+  "notes": "Planted by Claude, 17 Dec 2026. Our own text. Harness check only; never used for gate 1."
+}

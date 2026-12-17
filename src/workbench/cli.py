@@ -33,10 +33,11 @@ def snapshot(
     server: str = typer.Option("issues", help="Mock server name"),
     tasks: Path = typer.Option(Path("tasks/dev"), help="Folder whose first task gives the data"),
     out: Path = typer.Option(..., help="Where to write the snapshot JSON"),
+    fault: list[str] = typer.Option([], help="Planted fault id from faults/ (repeatable)"),
 ) -> None:
     """Capture a mock server's tool definitions with a stable hash."""
     first = load_tasks(tasks, allow_unverified=True)[0]
-    snap = anyio.run(take_snapshot, server, first.initial_state)
+    snap = anyio.run(take_snapshot, server, first.initial_state, fault)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(snap.model_dump_json(indent=2), encoding="utf-8")
     typer.echo(f"{snap.id}  {len(snap.tools)} tools -> {out}")
@@ -56,6 +57,9 @@ def run_cmd(
     max_reply_tokens: int = typer.Option(1024),
     think: bool = typer.Option(False, help="Let thinking models think before answering"),
     allow_unverified: bool = typer.Option(False, help="Debugging only: use unverified tasks"),
+    fault: list[str] = typer.Option(
+        [], help="Planted fault id from faults/ (repeatable). Harness checks only, not gates"
+    ),
 ) -> None:
     """Run every task REPEATS times on a local model and append trial records."""
     try:
@@ -72,6 +76,7 @@ def run_cmd(
         step_limit=step_limit,
         num_ctx=num_ctx,
         reply_tokens=max_reply_tokens,
+        faults=fault,
     )
     client = OllamaClient(
         OllamaSettings(

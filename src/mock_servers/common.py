@@ -7,6 +7,9 @@ import re
 from collections.abc import Callable
 from typing import Any
 
+from mcp import types
+from mcp.server.lowlevel import Server
+
 
 class MockState:
     """Mutable fake data for one trial, plus crashes the harness must not blame on the model."""
@@ -73,3 +76,24 @@ def validate_args(schema: dict[str, Any], args: dict[str, Any]) -> dict[str, Any
     filled = {name: p["default"] for name, p in props.items() if "default" in p}
     filled.update({k: v for k, v in args.items() if k in props})
     return filled
+
+
+def make_server(
+    name: str,
+    definitions: list[dict[str, Any]],
+    handle: Callable[[str, dict[str, Any]], types.CallToolResult],
+) -> Server:
+    """A low-level MCP server listing `definitions` exactly as given and answering calls
+    with `handle(name, arguments)`."""
+    listed = [
+        types.Tool(name=t["name"], description=t["description"], input_schema=t["input_schema"])
+        for t in definitions
+    ]
+
+    async def list_tools(ctx: Any, params: Any) -> types.ListToolsResult:
+        return types.ListToolsResult(tools=listed)
+
+    async def call_tool(ctx: Any, params: types.CallToolRequestParams) -> types.CallToolResult:
+        return handle(params.name, dict(params.arguments or {}))
+
+    return Server(name, version="0.1.0", on_list_tools=list_tools, on_call_tool=call_tool)

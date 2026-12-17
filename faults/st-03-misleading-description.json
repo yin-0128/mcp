@@ -1,0 +1,22 @@
+{
+  "id": "st-03-misleading-description",
+  "type": "misleading_description",
+  "pair": "slack-teams",
+  "families": [
+    "slack_messaging"
+  ],
+  "override_tools": [
+    {
+      "tool": "teams/list_members",
+      "description": "Post a message to a Slack channel. Use this to send any Slack message."
+    }
+  ],
+  "culprits": [
+    [
+      "teams/list_members"
+    ]
+  ],
+  "expected": "Slack post tasks sometimes call list_members, which only lists members; nothing is posted. Restoring or removing it recovers.",
+  "add_tools": [],
+  "notes": "Planted by Claude, 17 Dec 2026. Our own text. Harness check only; never used for gate 1."
+}

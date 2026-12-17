@@ -52,7 +52,7 @@ Work on one milestone at a time. Tick a box only when the check has actually pas
 - [ ] 40 tasks across at least 8 families and all four kinds
 - [ ] Every task checked and marked verified **by me**
 - [ ] A second person has labelled about 30 tasks independently, with agreement recorded. If nobody is available, I relabel them after two weeks and say so
-- [ ] Planted faults covering every type in `EXPERIMENTS.md`
+- [x] Planted faults covering every type in `EXPERIMENTS.md` (Slack/Teams, `docs/planted-faults.md`; coverage is tested)
 - [ ] Paired comparison with a confidence interval, tested against known values
 
 **Accepted when**
