@@ -1,0 +1,129 @@
+{
+  "id": "d99a598f19c3d39f426f8d779812278178a380f0b2f35f19b3fdd726de3d4a64",
+  "servers": [
+    {
+      "name": "issues",
+      "source": "mock_servers/issues.py (our own definitions)",
+      "version": "0.1.0",
+      "licence": "project's own code",
+      "captured_on": "2026-12-17"
+    }
+  ],
+  "tools": [
+    {
+      "server": "issues",
+      "name": "add_comment",
+      "visible_name": "add_comment",
+      "description": "Add a comment to an existing issue.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "issue_id": {
+            "title": "Issue Id",
+            "type": "integer"
+          },
+          "text": {
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "issue_id",
+          "text"
+        ],
+        "title": "add_commentArguments"
+      },
+      "hash": "da8dbfad9b74f6d4075937a9b24ce35fc531a127118adf7148b182ccb693d8be"
+    },
+    {
+      "server": "issues",
+      "name": "create_issue",
+      "visible_name": "create_issue",
+      "description": "Create a new issue in the project's issue tracker. Returns the new issue's id.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "body": {
+            "default": "",
+            "title": "Body",
+            "type": "string"
+          },
+          "labels": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Labels"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "title": "create_issueArguments"
+      },
+      "hash": "6fbefc0502acd273c54a2e58f245af58313bb03ab0885a83bd2617c833851aea"
+    },
+    {
+      "server": "issues",
+      "name": "get_issue",
+      "visible_name": "get_issue",
+      "description": "Get one issue by its id, including its body, labels and comments.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "issue_id": {
+            "title": "Issue Id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "issue_id"
+        ],
+        "title": "get_issueArguments"
+      },
+      "hash": "6693c8616625e13234777ce6e13ccad05b0fdc862b50749e8c939ab9eb06cc02"
+    },
+    {
+      "server": "issues",
+      "name": "search_issues",
+      "visible_name": "search_issues",
+      "description": "Search issues in the project's issue tracker by words in the title or body.\n\n        Returns matching issues with their id, title and status.\n        ",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "title": "Query",
+            "type": "string"
+          },
+          "status": {
+            "default": "open",
+            "enum": [
+              "open",
+              "closed",
+              "all"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "title": "search_issuesArguments"
+      },
+      "hash": "b1a7024989c88435b8eab3dcd3cd287075c505848ecfc0f566d95bfe4e13bbfc"
+    }
+  ]
+}

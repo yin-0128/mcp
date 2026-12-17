@@ -1,0 +1,28 @@
+{
+  "id": "issues-create-01",
+  "family": "issues_create",
+  "kind": "one_tool",
+  "prompt": "Please file a new bug in our issue tracker titled \"Search page crashes on empty query\" and label it bug.",
+  "server": "issues",
+  "initial_state": {
+    "next_id": 4,
+    "issues": {
+      "1": {"id": 1, "title": "Login times out after 30 seconds", "body": "Users on slow connections are logged out while signing in.", "status": "open", "labels": ["bug"], "comments": []},
+      "2": {"id": 2, "title": "Add dark mode to settings page", "body": "Several users asked for a dark theme.", "status": "open", "labels": ["feature"], "comments": ["Design is ready."]},
+      "3": {"id": 3, "title": "Export to CSV drops the last row", "body": "The final row of every export is missing.", "status": "closed", "labels": ["bug"], "comments": ["Fixed in 2.0."]}
+    }
+  },
+  "acceptable_tools": ["issues/create_issue", "issues/search_issues"],
+  "required_arguments": [
+    {"tool": "issues/create_issue", "arguments": {"title": "Search page crashes on empty query"}}
+  ],
+  "expected_state": [
+    {"path": "next_id", "op": "equals", "value": 5},
+    {"path": "issues.4.title", "op": "equals", "value": "Search page crashes on empty query"},
+    {"path": "issues.4.labels", "op": "equals", "value": ["bug"]}
+  ],
+  "verified": false,
+  "verified_by": null,
+  "verified_on": null,
+  "notes": "Draft by Claude. A duplicate search first is allowed. Body text is not checked."
+}

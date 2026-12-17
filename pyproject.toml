@@ -1,0 +1,42 @@
+[project]
+name = "workbench"
+version = "0.1.0"
+description = "Test workbench for agents that combine several MCP servers"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "mcp==2.3.0",
+    "pydantic>=2",
+    "typer>=0.12",
+]
+
+[project.scripts]
+workbench = "workbench.cli:app"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "ruff>=0.6",
+]
+
+[build-system]
+requires = ["uv_build>=0.8,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = ["workbench", "mock_servers"]
+module-root = "src"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff.lint.flake8-bugbear]
+# typer declares options as call defaults by design.
+extend-immutable-calls = ["typer.Option", "typer.Argument"]

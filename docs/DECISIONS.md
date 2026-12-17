@@ -1,0 +1,53 @@
+# Decisions
+
+Newest at the bottom. Do not rewrite old entries; add a new one that replaces them.
+
+Entries 1–10 are starting proposals from the research phase. Change any you disagree with before milestone 1.
+
+| # | Date | Decision | Reason |
+|---|---|---|---|
+| 1 | 2026-12-16 | Narrow the project to Compare, Diagnose and Repair | Every block of the original platform already exists in open source. See `RESEARCH.md`, sections 4 and 6 |
+| 2 | 2026-12-16 | Run two gates before building Diagnose | The obvious suspect may nearly always be right |
+| 3 | 2026-12-16 | Decide gate 1 on natural cases only | We choose the planted faults, so they could produce any answer. This tightens the version in `RESEARCH.md` |
+| 4 | 2026-12-16 | Build our own small harness | We need exact control of visible tools, order and prompt length. Revisit if milestone 0 shows mcp-tef or MCPJam can do this |
+| 5 | 2026-12-16 | Python with the official `mcp` 2.x SDK | Matches my experience, and the SDK supports the current and earlier protocol versions |
+| 6 | 2026-12-16 | Mock servers only during experiments | Safe, repeatable, and lets code check the final state |
+| 7 | 2026-12-16 | Ollama first for local models | Simple to set up. Switch to llama.cpp if tool-call parsing or context control causes problems |
+| 8 | 2026-12-16 | JSONL for results, no database | Append-only, readable, easy to publish |
+| 9 | 2026-12-16 | No LLM judge in the primary result | Adds bias and noise where code can check the answer |
+| 10 | 2026-12-16 | Plan for about 25 full tool definitions locally | 32K context on an 8 GB card. See `RESEARCH.md`, section 14 |
+| 11 | 2026-12-17 | Ollama client uses the standard library (`urllib`), not a new HTTP dependency | `mcp` 2.3.0 brings `httpx2`, not `httpx`. Relying on another package's dependency breaks when it changes; `urllib` is enough for four endpoints |
+| 12 | 2026-12-17 | Final state passes only if every check holds **and** nothing outside the checked paths changed | Positive checks alone miss side effects, such as a comment on the wrong issue or an extra issue |
+| 13 | 2026-12-17 | Toolset fit is estimated at 3 characters per token plus 300 tokens of template, with room for a reply at every step; the real count is rechecked on every reply and the run stops if it is near the limit | Ollama has no tokenizer endpoint. Overestimating refuses a borderline toolset instead of truncating it silently |
+| 14 | 2026-12-17 | `num_ctx`, temperature and seed have no defaults on the command line | They are experiment choices and must be recorded on purpose. Temperature is yours to set: at 0, repeats differ only by tool order |
+| 15 | 2026-12-17 | Mock servers record their own crashes, which become `infrastructure_error`, separate from tool errors meant for the model | The SDK returns both as `is_error=True`, so the result alone cannot tell a harness bug from a model mistake |
+| 16 | 2026-12-17 | A resumed run must use the same configuration (model digest, settings, toolset, tasks, seed, prompt); otherwise it is refused | Mixing configurations in one results file would silently corrupt a comparison |
+| 17 | 2026-12-17 | Thinking is off by default (`--think` to turn on), and is recorded | Thinking multiplies time per trial. Whether to use it is open; decide before the gate runs |
+
+## Facts observed on this machine (17 Dec 2026, by Claude, read-only)
+
+Not decisions; they bear on entries 7 and 10 and the model question.
+
+- GPU: RTX 4060, 8188 MiB, driver 617.42. Python 3.12.10 and Git 2.53 are installed. **`uv` is not installed.**
+- Ollama is already installed and shared with the ai-answerme project. Installed: `qwen3.5:9b` (ID `56671c2ab938`, 6.6 GB), `qwen3:8b` (ID `500a1f067a9f`, 5.2 GB), `qwen3-embedding:0.6b`. The ID shown by `ollama list` is a short digest; record the full one from `ollama show` when choosing.
+- While ai-answerme was using it, `qwen3.5:9b` at a 16K context ran 12% on CPU, 88% on GPU, with 7.2 GB of VRAM in use. So the 32K-on-8-GB assumption behind entry 10 likely **does not hold for this tag**. It is larger than the 5.3 GB Q4 figure in `RESEARCH.md`. Measure before choosing; a smaller quantisation or `qwen3:8b` may be needed.
+- **The two projects share one GPU.** Runs here at the same time as ai-answerme runs would slow both and distort the seconds-per-trial measurement. Schedule them apart and record in each run whether the GPU was shared.
+
+## Gaps in `EXPERIMENTS.md` to settle before it is LOCKED
+
+Found while reviewing it on 17 Dec 2026. Nothing has been changed; the file is yours to edit. The sample-size table and the trial budget arithmetic were rechecked and are correct.
+
+1. **Gate 2 pass rule is ambiguous.** "A drop of 10 points or more with a 95% interval that excludes zero" could mean the point estimate is ≥10, or the interval's lower bound is ≥10. These give very different pass rates. Say which.
+2. **Gate 1 with group culprits.** The simple rule blames one tool. If the confirmed culprit is a pair or triple, is the rule "right" when its tool is in the group, or only when the group has one tool? Decide before seeing cases.
+3. **"Most similar tool" needs a fixed measure.** Name it (for example TF-IDF cosine on name plus description, which needs no new dependency) and the text it compares, before gate 1.
+4. **"Smallest group" needs a definition of minimal.** ddmin-style searches guarantee only 1-minimal (removing any one tool from the group breaks the recovery), not the globally smallest group. Exhaustive search over triples does give smallest-by-size for ≤3 tools; say which the culprit definition means.
+5. **Two models, one pass.** Gate 2 passes if *either* model passes, which raises the false-pass chance. Accept it knowingly, or require the interval at 97.5% for each model.
+6. **Proposed extra baselines for E2 and E4**, from `prior-art.md` section 5: Monte Carlo Shapley with task success as the value (AgentSHAP-style), and "keep only the tools the base tasks need" pruning (LOTS-style).
+
+## Open questions
+
+- Which local model, and at what exact version? See the measurements above before choosing.
+- Which small cloud model, and what spending limit?
+- Which real servers provide natural overlap under a licence that allows republishing their definitions?
+- Who can be the second labeller?
+- What should the project be called?

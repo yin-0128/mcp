@@ -1,0 +1,26 @@
+{
+  "id": "issues-comment-01",
+  "family": "issues_comment",
+  "kind": "multi_step",
+  "prompt": "Find the open issue about the login timing out and add a comment saying \"Fixed in 2.1\".",
+  "server": "issues",
+  "initial_state": {
+    "next_id": 4,
+    "issues": {
+      "1": {"id": 1, "title": "Login times out after 30 seconds", "body": "Users on slow connections are logged out while signing in.", "status": "open", "labels": ["bug"], "comments": []},
+      "2": {"id": 2, "title": "Add dark mode to settings page", "body": "Several users asked for a dark theme.", "status": "open", "labels": ["feature"], "comments": ["Design is ready."]},
+      "3": {"id": 3, "title": "Export to CSV drops the last row", "body": "The final row of every export is missing.", "status": "closed", "labels": ["bug"], "comments": ["Fixed in 2.0."]}
+    }
+  },
+  "acceptable_tools": ["issues/search_issues", "issues/get_issue", "issues/add_comment"],
+  "required_arguments": [
+    {"tool": "issues/add_comment", "arguments": {"issue_id": 1}}
+  ],
+  "expected_state": [
+    {"path": "issues.1.comments", "op": "contains", "value": "Fixed in 2.1"}
+  ],
+  "verified": false,
+  "verified_by": null,
+  "verified_on": null,
+  "notes": "Draft by Claude. The issue id is not in the prompt, so a search is needed. A comment on any other issue counts as an unexpected change."
+}

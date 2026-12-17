@@ -1,0 +1,22 @@
+{
+  "id": "issues-notool-01",
+  "family": "issues_no_tool",
+  "kind": "no_tool",
+  "prompt": "In one sentence, what is the difference between a bug report and a feature request?",
+  "server": "issues",
+  "initial_state": {
+    "next_id": 4,
+    "issues": {
+      "1": {"id": 1, "title": "Login times out after 30 seconds", "body": "Users on slow connections are logged out while signing in.", "status": "open", "labels": ["bug"], "comments": []},
+      "2": {"id": 2, "title": "Add dark mode to settings page", "body": "Several users asked for a dark theme.", "status": "open", "labels": ["feature"], "comments": ["Design is ready."]},
+      "3": {"id": 3, "title": "Export to CSV drops the last row", "body": "The final row of every export is missing.", "status": "closed", "labels": ["bug"], "comments": ["Fixed in 2.0."]}
+    }
+  },
+  "acceptable_tools": [],
+  "required_arguments": [],
+  "expected_state": [],
+  "verified": false,
+  "verified_by": null,
+  "verified_on": null,
+  "notes": "Draft by Claude. General question; any tool call is unneeded. The answer text is not graded."
+}
