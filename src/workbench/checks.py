@@ -10,11 +10,20 @@ _MISSING = object()
 
 
 def get_path(data: Any, path: str) -> Any:
-    node = data
-    for part in path.split("."):
-        if isinstance(node, dict) and part in node:
-            node = node[part]
-        elif isinstance(node, list) and part.isdigit() and int(part) < len(node):
+    """Follow a dotted path. A dict key may itself contain dots (file names such as
+    `notes/plan.md`): at each step the longest key matching the rest of the path wins."""
+    node, rest = data, path
+    while rest:
+        if isinstance(node, dict):
+            keys = [k for k in node if rest == str(k) or rest.startswith(f"{k}.")]
+            if not keys:
+                return _MISSING
+            key = max(keys, key=lambda k: len(str(k)))
+            node, rest = node[key], rest[len(str(key)) + 1 :]
+        elif isinstance(node, list):
+            part, _, rest = rest.partition(".")
+            if not (part.isdigit() and int(part) < len(node)):
+                return _MISSING
             node = node[int(part)]
         else:
             return _MISSING
@@ -75,15 +84,22 @@ def _covered(path: str, checks: list[StateCheck]) -> bool:
 
 
 def check_state(
-    initial: dict[str, Any], final: dict[str, Any], checks: list[StateCheck]
+    initial: dict[str, Any],
+    final: dict[str, Any],
+    checks: list[StateCheck],
+    volatile: tuple[str, ...] = (),
 ) -> tuple[bool, list[str]]:
     """Every check must hold, and nothing outside the checked paths may change.
 
     The second rule catches side effects such as an extra issue or a comment on the wrong
-    issue, which a list of positive checks alone would miss.
+    issue, which a list of positive checks alone would miss. `volatile` names paths a mock
+    updates as bookkeeping on any write (such as modification times); changes under them
+    are not counted, because the write itself shows up elsewhere.
     """
     failures = [msg for c in checks if (msg := _check_one(final, c))]
     for path in changed_paths(initial, final):
+        if any(path == v or path.startswith(v + ".") for v in volatile):
+            continue
         if not _covered(path, checks):
             failures.append(f"unexpected change at {path}")
     return not failures, failures

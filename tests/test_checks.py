@@ -67,3 +67,14 @@ def test_classify():
     assert _classify(_task(), good, True, infrastructure_error=True) == "infrastructure_error"
     assert _classify(_task("no_tool"), [], True) == "success"
     assert _classify(_task("no_tool"), good, True) == "unneeded_call"
+
+
+def test_get_path_handles_keys_that_contain_dots():
+    from workbench.checks import get_path
+
+    data = {"files": {"notes/plan.md": {"content": "x"}, "notes": {"a": 1}}, "l": [{"b": 2}]}
+    assert get_path(data, "files.notes/plan.md.content") == "x"
+    assert get_path(data, "files.notes.a") == 1
+    assert get_path(data, "l.0.b") == 2
+    assert get_path(data, "files.notes/other.md") is not None  # _MISSING sentinel
+    assert get_path(data, "files.notes/other.md") is get_path(data, "nope")

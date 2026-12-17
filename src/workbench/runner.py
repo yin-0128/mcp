@@ -21,7 +21,7 @@ from typing import Any
 from mcp import Client
 from pydantic import BaseModel
 
-from mock_servers import github_jira, issues, slack_teams
+from mock_servers import github_jira, issues, obsidian_filesystem, slack_teams
 from mock_servers.common import MockState
 from workbench.budget import check_fit
 from workbench.checks import arguments_ok, check_state, classify
@@ -55,6 +55,7 @@ class MockServerSpec:
     servers: list[ServerInfo]  # the real (or own) servers whose tools this mock serves
     build: Callable[[MockState], Any]
     server_of: Callable[[str], str]  # tool name -> one of `servers`, for tool keys
+    volatile: tuple[str, ...] = ()  # bookkeeping paths ignored by the unexpected-change rule
 
 
 MOCK_SERVERS: dict[str, MockServerSpec] = {
@@ -79,6 +80,12 @@ MOCK_SERVERS: dict[str, MockServerSpec] = {
         servers=[server_info("github"), server_info("jira")],
         build=github_jira.build_server,
         server_of=github_jira.server_of,
+    ),
+    obsidian_filesystem.SERVER_NAME: MockServerSpec(
+        servers=[server_info("obsidian"), server_info("filesystem")],
+        build=obsidian_filesystem.build_server,
+        server_of=obsidian_filesystem.server_of,
+        volatile=obsidian_filesystem.VOLATILE,
     ),
 }
 
@@ -268,7 +275,9 @@ async def run_trial(
     if state.internal_errors:
         infra, error = True, f"mock server error: {state.internal_errors}"
 
-    final_ok, failures = check_state(task.initial_state, state.data, task.expected_state)
+    final_ok, failures = check_state(
+        task.initial_state, state.data, task.expected_state, spec.volatile
+    )
     outcome = classify(
         task,
         calls,
