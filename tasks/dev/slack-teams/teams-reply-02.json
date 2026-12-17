@@ -1,0 +1,172 @@
+{
+  "id": "teams-reply-02",
+  "family": "teams_threads",
+  "kind": "multi_step",
+  "prompt": "Add a reply to the thread titled \"Q1 roadmap review\": \"Backend items are in.\"",
+  "server": "slack-teams",
+  "initial_state": {
+    "slack": {
+      "users": {
+        "U01AMIRA": {
+          "id": "U01AMIRA",
+          "name": "amira",
+          "real_name": "Amira Haddad",
+          "title": "Engineering manager"
+        },
+        "U02BEN": {
+          "id": "U02BEN",
+          "name": "ben",
+          "real_name": "Ben Okafor",
+          "title": "Backend engineer"
+        },
+        "U03CHEN": {
+          "id": "U03CHEN",
+          "name": "chen",
+          "real_name": "Chen Wei",
+          "title": "Designer"
+        },
+        "U04DANA": {
+          "id": "U04DANA",
+          "name": "dana",
+          "real_name": "Dana Kowalski",
+          "title": "QA lead"
+        },
+        "U05ELI": {
+          "id": "U05ELI",
+          "name": "eli",
+          "real_name": "Eli Moreno",
+          "title": "Office manager"
+        }
+      },
+      "channels": {
+        "C07DEPLOYS": {
+          "id": "C07DEPLOYS",
+          "name": "deploys",
+          "messages": [
+            {
+              "ts": "1765962000.000100",
+              "user": "U02BEN",
+              "text": "Deploying api v2.4.0 to staging now.",
+              "reactions": [],
+              "replies": []
+            },
+            {
+              "ts": "1765965600.000200",
+              "user": "U04DANA",
+              "text": "Staging smoke tests failed on the payments service.",
+              "reactions": [],
+              "replies": [
+                {
+                  "ts": "1765965900.000300",
+                  "user": "U02BEN",
+                  "text": "Looking into it."
+                }
+              ]
+            }
+          ]
+        },
+        "C07GENERAL": {
+          "id": "C07GENERAL",
+          "name": "general",
+          "messages": [
+            {
+              "ts": "1765951200.000100",
+              "user": "U01AMIRA",
+              "text": "The new office Wi-Fi details are in the wiki.",
+              "reactions": [],
+              "replies": []
+            }
+          ]
+        },
+        "C07RANDOM": {
+          "id": "C07RANDOM",
+          "name": "random",
+          "messages": [
+            {
+              "ts": "1765954800.000100",
+              "user": "U05ELI",
+              "text": "Who wants to join the Friday quiz?",
+              "reactions": [],
+              "replies": []
+            }
+          ]
+        }
+      }
+    },
+    "teams": {
+      "members": {
+        "M01": {
+          "id": "M01",
+          "name": "Amira Haddad",
+          "email": "amira@northwind.example"
+        },
+        "M02": {
+          "id": "M02",
+          "name": "Ben Okafor",
+          "email": "ben@northwind.example"
+        },
+        "M03": {
+          "id": "M03",
+          "name": "Chen Wei",
+          "email": "chen@northwind.example"
+        },
+        "M04": {
+          "id": "M04",
+          "name": "Dana Kowalski",
+          "email": "dana@northwind.example"
+        },
+        "M05": {
+          "id": "M05",
+          "name": "Eli Moreno",
+          "email": "eli@northwind.example"
+        }
+      },
+      "threads": {
+        "1765958400123": {
+          "thread_id": "1765958400123",
+          "title": "Q1 roadmap review",
+          "content": "Please add your comments on the draft roadmap before Friday.",
+          "mentions": [],
+          "replies": [
+            {
+              "message_id": "1765958700456",
+              "content": "Design items are in.",
+              "mentions": []
+            }
+          ]
+        },
+        "1765962000789": {
+          "thread_id": "1765962000789",
+          "title": "Office move",
+          "content": "The office move is planned for 9 January.",
+          "mentions": [],
+          "replies": []
+        }
+      }
+    }
+  },
+  "acceptable_tools": [
+    "teams/list_threads",
+    "teams/read_thread",
+    "teams/update_thread"
+  ],
+  "required_arguments": [
+    {
+      "tool": "teams/update_thread",
+      "arguments": {
+        "thread_id": "1765958400123"
+      }
+    }
+  ],
+  "expected_state": [
+    {
+      "path": "teams.threads.1765958400123.replies.1.content",
+      "op": "contains",
+      "value": "Backend items are in"
+    }
+  ],
+  "verified": false,
+  "verified_by": null,
+  "verified_on": null,
+  "notes": "Draft by Claude. Case: base Teams, added Slack. Cue for the right system: no system named; only Teams threads have titles. State rules: docs/mock-slack-teams.md."
+}

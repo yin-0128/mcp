@@ -168,7 +168,7 @@ Next steps, in order:
 1. ~~Pin each repository to a commit.~~ Done; see above.
 2. ~~Copy the definitions exactly, with their licence notices.~~ Done: `definitions/` (see its README).
 3. ~~Measure their token size against the model's context.~~ Done; see below.
-4. Only then draft tasks, all `verified: false`.
+4. Draft tasks, all `verified: false`. Slack/Teams: 10 drafts in `tasks/dev/slack-teams/` (17 Dec 2026). GitHub/Jira and Obsidian/filesystem wait for the context-size decision.
 
 ### Size (estimate, 17 Dec 2026)
 

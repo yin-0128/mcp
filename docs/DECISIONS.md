@@ -27,6 +27,7 @@ Entries 1–10 are starting proposals from the research phase. Change any you di
 | 19 | 2026-12-17 | Definitions are copied where the source stores them as data (GitHub snapshots, Slack and Obsidian literals) and rebuilt from source where the server generates them at run time (Jira, Teams, filesystem); each `source.json` says which | Running third-party servers to list their tools is forbidden. Rebuilt definitions were checked against the projects' own docs or tests |
 | 20 | 2026-12-17 | Jira uses 11 of its ~60 tools, matching the jobs in GitHub's `issues` toolset; the other servers use their whole toolset or (GitHub) the `issues` toolset | Keeps the pair comparable and within the context limit. Claude's choice; change it if you prefer another subset |
 | 21 | 2026-12-17 | Only `name`, `description` and `inputSchema` are kept; `annotations`, `_meta`, `title` and `outputSchema` are dropped | The runner shows the model only these three (as Ollama `tools`) |
+| 22 | 2026-12-17 | Slack/Teams tasks share one invented world and one mock server, `slack-teams`, whose write rules are fixed in `docs/mock-slack-teams.md` before the mock is built; the tasks live in `tasks/dev/slack-teams/` | The runner takes one mock server per run, and a wrong-system write must show up as an unexpected change. Fixing the rules first lets the checks be tested now |
 
 ## Facts observed on this machine (17 Dec 2026, by Claude, read-only)
 
