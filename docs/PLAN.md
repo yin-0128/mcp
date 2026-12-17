@@ -49,7 +49,7 @@ Work on one milestone at a time. Tick a box only when the check has actually pas
 
 - [ ] 4–5 mock servers using real tool definitions, with source and licence recorded
 - [ ] Base toolsets and overlapping added toolsets that fit the model's context
-- [ ] 40 tasks across at least 8 families and all four kinds
+- [x] 40 tasks across at least 8 families and all four kinds (pair tasks in `tasks/dev/<pair>/`, drafts until verified)
 - [ ] Every task checked and marked verified **by me**
 - [ ] A second person has labelled about 30 tasks independently, with agreement recorded. If nobody is available, I relabel them after two weeks and say so
 - [x] Planted faults covering every type in `EXPERIMENTS.md` (Slack/Teams, `docs/planted-faults.md`; coverage is tested)

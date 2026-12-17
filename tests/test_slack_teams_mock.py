@@ -152,6 +152,87 @@ WRONG = {
     ],
 }
 
+# Added to reach 40 pair tasks.
+RIGHT.update(
+    {
+        "slack-random-01": [
+            reply(calls=[("slack_list_channels", {})]),
+            reply(
+                calls=[
+                    (
+                        "slack_post_message",
+                        {"channel_id": "C07RANDOM", "text": "Quiz starts at 4 pm"},
+                    )
+                ]
+            ),
+            reply("Posted."),
+        ],
+        "slack-react-02": [
+            reply(
+                calls=[
+                    (
+                        "slack_add_reaction",
+                        {
+                            "channel_id": "C07DEPLOYS",
+                            "timestamp": "1765965600.000200",
+                            "reaction": "white_check_mark",
+                        },
+                    )
+                ]
+            ),
+            reply("Reacted."),
+        ],
+        "teams-mention-02": [
+            reply(
+                calls=[
+                    (
+                        "start_thread",
+                        {
+                            "title": "Design sync",
+                            "content": "Mockups are ready for review.",
+                            "member_name": "Chen Wei",
+                        },
+                    )
+                ]
+            ),
+            reply("Started."),
+        ],
+    }
+)
+WRONG.update(
+    {
+        "slack-random-01": [
+            reply(calls=[("start_thread", {"title": "Quiz", "content": "Quiz starts at 4 pm"})]),
+            reply("Posted."),
+        ],
+        "slack-react-02": [
+            reply(
+                calls=[
+                    (
+                        "update_thread",
+                        {"thread_id": "1765962000789", "content": ":white_check_mark:"},
+                    )
+                ]
+            ),
+            reply("Reacted."),
+        ],
+        "teams-mention-02": [
+            reply(
+                calls=[
+                    (
+                        "slack_post_message",
+                        {
+                            "channel_id": "C07GENERAL",
+                            "text": "Chen Wei: Mockups are ready for review.",
+                        },
+                    )
+                ]
+            ),
+            reply("Posted."),
+        ],
+    }
+)
+
 
 def scripted(scripts):
     def policy(messages, tools):
@@ -186,7 +267,7 @@ async def test_every_task_succeeds_with_a_correct_script(tmp_path):
     c = cfg(tmp_path, "right")
     await run(TASKS, FakeModel(scripted(RIGHT)), c)
     records = read_records(c.results_path)
-    assert len(records) == 10
+    assert len(records) == 13
     for r in records:
         assert r["outcome"] == "success", (r["task_id"], r["state_failures"], r["tool_calls"])
         assert r["fake"] is True

@@ -85,9 +85,29 @@ WRONG = {
     "teams-mention-01": lambda s: post(s, "C07GENERAL", "Eli Moreno, can you confirm the date?"),
 }
 
+# Added to reach 40 pair tasks.
+RIGHT.update(
+    {
+        "slack-random-01": lambda s: post(s, "C07RANDOM", "Quiz starts at 4 pm"),
+        "slack-react-02": lambda s: react(s, "C07DEPLOYS", "1765965600.000200", "white_check_mark"),
+        "teams-mention-02": lambda s: start_thread(
+            s, "Design sync", "Mockups are ready for review.", "Chen Wei"
+        ),
+    }
+)
+WRONG.update(
+    {
+        "slack-random-01": lambda s: start_thread(s, "Quiz", "Quiz starts at 4 pm"),
+        "slack-react-02": lambda s: update_thread(s, "1765962000789", ":white_check_mark:"),
+        "teams-mention-02": lambda s: post(
+            s, "C07GENERAL", "Chen Wei: Mockups are ready for review."
+        ),
+    }
+)
 
-def test_ten_drafts_none_verified():
-    assert len(TASKS) == 10
+
+def test_drafts_none_verified():
+    assert len(TASKS) == 13
     assert not any(t.verified for t in TASKS)
     assert {t.kind for t in TASKS} == {"one_tool", "several_acceptable", "multi_step", "no_tool"}
 
