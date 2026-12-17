@@ -1,6 +1,6 @@
 # Obsidian/filesystem mock: state rules
 
-17 Dec 2026, by Claude. Server `obsidian-filesystem`, in `src/mock_servers/obsidian_filesystem.py`, checked by `tests/test_obsidian_filesystem_mock.py`. It serves the copied definitions unchanged (`definitions/obsidian/`: 15 tools; `definitions/filesystem/`: 16 tools), with tool keys `obsidian/<name>` and `filesystem/<name>`. Its snapshot id equals `toolsets/obsidian-filesystem.json` (tested). No real file is read or written: both the vault and the disk live in the trial's state. Tasks for this pair are not written yet.
+17 Dec 2026, by Claude. Server `obsidian-filesystem`, in `src/mock_servers/obsidian_filesystem.py`, checked by `tests/test_obsidian_filesystem_mock.py`. It serves the copied definitions unchanged (`definitions/obsidian/`: 15 tools; `definitions/filesystem/`: 16 tools), with tool keys `obsidian/<name>` and `filesystem/<name>`. Its snapshot id equals `toolsets/obsidian-filesystem.json` (tested). No real file is read or written: both the vault and the disk live in the trial's state. Draft tasks for this pair are in `tasks/dev/obsidian-filesystem/` (10, all `verified: false`), checked by `tests/test_obsidian_filesystem_tasks.py`.
 
 The sample world (`SAMPLE_DATA`) is invented and overlaps on purpose: the vault and `/workspace` both hold a 15 December design review and a "Draft sitemap" to-do.
 

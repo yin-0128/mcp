@@ -340,6 +340,9 @@
     }
   },
   "acceptable_tools": [
+    "jira/jira_search",
+    "jira/jira_get_project_issues",
+    "jira/jira_get_issue",
     "jira/jira_update_issue"
   ],
   "required_arguments": [

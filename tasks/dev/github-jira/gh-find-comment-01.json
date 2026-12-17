@@ -340,6 +340,9 @@
     }
   },
   "acceptable_tools": [
+    "github/search_issues",
+    "github/list_issues",
+    "github/issue_read",
     "github/add_issue_comment"
   ],
   "required_arguments": [

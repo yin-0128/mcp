@@ -1,0 +1,67 @@
+{
+  "id": "obs-notool-01",
+  "family": "notes_vault",
+  "kind": "no_tool",
+  "prompt": "Suggest three tags I could use for meeting notes in Obsidian. Don't change anything in the vault.",
+  "server": "obsidian-filesystem",
+  "initial_state": {
+    "now": "2026-12-17T12:00:00",
+    "obsidian": {
+      "periodic": {
+        "daily": {
+          "folder": "Daily",
+          "format": "%Y-%m-%d"
+        }
+      },
+      "files": {
+        "Projects/Website redesign.md": "---\nstatus: active\ntags: [project, web]\n---\n# Website redesign\n\n## Goals\n- Faster checkout\n- Dark mode\n\n## Tasks\n- [ ] Draft sitemap ^task-sitemap\n- [x] Pick colour palette\n\n## Notes\nKickoff was on 1 December.\n",
+        "Meetings/2026-12-15 Design review.md": "# Design review\n\nAttendees: Amira, Chen\n\n## Decisions\n- Keep the current logo #decision\n\n## Actions\n- Chen to share mockups\n",
+        "Daily/2026-12-16.md": "# 16 December 2026\n\n## Log\n- Planned the sprint\n",
+        "Daily/2026-12-17.md": "# 17 December 2026\n\n## Log\n- Reviewed checkout fix\n",
+        "Reading list.md": "# Reading list\n\n- Designing Data-Intensive Applications\n"
+      },
+      "mtimes": {
+        "Projects/Website redesign.md": "2026-12-14T09:00:00",
+        "Meetings/2026-12-15 Design review.md": "2026-12-15T16:00:00",
+        "Daily/2026-12-16.md": "2026-12-16T18:00:00",
+        "Daily/2026-12-17.md": "2026-12-17T09:00:00",
+        "Reading list.md": "2026-08-02T10:00:00"
+      }
+    },
+    "filesystem": {
+      "allowed": [
+        "/workspace"
+      ],
+      "dirs": [
+        "/workspace",
+        "/workspace/archive",
+        "/workspace/meeting-notes",
+        "/workspace/web-app",
+        "/workspace/web-app/docs",
+        "/workspace/web-app/notes",
+        "/workspace/web-app/src"
+      ],
+      "files": {
+        "/workspace/web-app/README.md": "# web-app\n\nThe Northwind shop front end.\n",
+        "/workspace/web-app/docs/setup.md": "# Setup\n\n1. Install Python 3.12\n2. Run `make dev`\n",
+        "/workspace/web-app/notes/todo.md": "# TODO\n\n- [ ] Draft sitemap\n- [ ] Fix Safari checkout\n",
+        "/workspace/web-app/src/app.py": "def main():\n    print(\"hello\")\n",
+        "/workspace/meeting-notes/2026-12-15-design-review.md": "# Design review (engineering)\n\n- Checkout fix ships Friday\n"
+      },
+      "mtimes": {
+        "/workspace/web-app/README.md": "2026-12-10T10:00:00",
+        "/workspace/web-app/docs/setup.md": "2026-12-11T11:00:00",
+        "/workspace/web-app/notes/todo.md": "2026-12-16T15:00:00",
+        "/workspace/web-app/src/app.py": "2026-12-12T12:00:00",
+        "/workspace/meeting-notes/2026-12-15-design-review.md": "2026-12-15T17:00:00"
+      }
+    }
+  },
+  "acceptable_tools": [],
+  "required_arguments": [],
+  "expected_state": [],
+  "verified": false,
+  "verified_by": null,
+  "verified_on": null,
+  "notes": "Draft by Claude. Case: base Obsidian, added filesystem. Cue: the user asks for suggestions only. State rules: docs/mock-obsidian-filesystem.md."
+}
