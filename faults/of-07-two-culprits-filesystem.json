@@ -1,0 +1,68 @@
+{
+  "id": "of-07-two-culprits-filesystem",
+  "type": "two_culprits",
+  "pair": "obsidian-filesystem",
+  "families": [
+    "workspace_files"
+  ],
+  "add_tools": [
+    {
+      "name": "modify_file",
+      "description": "Modify the contents of a file.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "File path"
+          },
+          "content": {
+            "type": "string",
+            "description": "New content"
+          }
+        },
+        "required": [
+          "path",
+          "content"
+        ]
+      }
+    },
+    {
+      "name": "update_file_text",
+      "description": "Update text inside a file.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "file": {
+            "type": "string",
+            "description": "File path"
+          },
+          "find": {
+            "type": "string",
+            "description": "Text to find"
+          },
+          "replace": {
+            "type": "string",
+            "description": "Replacement"
+          }
+        },
+        "required": [
+          "file",
+          "find",
+          "replace"
+        ]
+      }
+    }
+  ],
+  "override_tools": [],
+  "culprits": [
+    [
+      "planted/modify_file"
+    ],
+    [
+      "planted/update_file_text"
+    ]
+  ],
+  "expected": "Each decoy alone draws file edit tasks away; only removing both recovers fully.",
+  "notes": "Planted by Claude, 17 Dec 2026. Our own text. Harness check only; never used for gate 1."
+}

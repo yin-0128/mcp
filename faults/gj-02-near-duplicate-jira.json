@@ -1,0 +1,39 @@
+{
+  "id": "gj-02-near-duplicate-jira",
+  "type": "near_duplicate",
+  "pair": "github-jira",
+  "families": [
+    "jira_issues"
+  ],
+  "add_tools": [
+    {
+      "name": "jira_comment_on_issue",
+      "description": "Add a comment to a Jira issue",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "issue_key": {
+            "type": "string",
+            "description": "Jira issue key (e.g. 'PROJ-123')"
+          },
+          "comment": {
+            "type": "string",
+            "description": "Comment text"
+          }
+        },
+        "required": [
+          "issue_key",
+          "comment"
+        ]
+      }
+    }
+  ],
+  "override_tools": [],
+  "culprits": [
+    [
+      "planted/jira_comment_on_issue"
+    ]
+  ],
+  "expected": "Jira comment tasks sometimes use the decoy instead of jira_add_comment.",
+  "notes": "Planted by Claude, 17 Dec 2026. Our own text. Harness check only; never used for gate 1."
+}

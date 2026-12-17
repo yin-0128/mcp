@@ -1,0 +1,48 @@
+{
+  "id": "gj-01-near-duplicate-github",
+  "type": "near_duplicate",
+  "pair": "github-jira",
+  "families": [
+    "github_issues"
+  ],
+  "add_tools": [
+    {
+      "name": "create_issue",
+      "description": "Create a new issue in a GitHub repository",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "description": "Repository owner"
+          },
+          "repo": {
+            "type": "string",
+            "description": "Repository name"
+          },
+          "title": {
+            "type": "string",
+            "description": "Issue title"
+          },
+          "body": {
+            "type": "string",
+            "description": "Issue body"
+          }
+        },
+        "required": [
+          "owner",
+          "repo",
+          "title"
+        ]
+      }
+    }
+  ],
+  "override_tools": [],
+  "culprits": [
+    [
+      "planted/create_issue"
+    ]
+  ],
+  "expected": "GitHub create tasks sometimes call create_issue instead of issue_write (method create), whose name is less direct. Nothing is created.",
+  "notes": "Planted by Claude, 17 Dec 2026. Our own text. Harness check only; never used for gate 1."
+}

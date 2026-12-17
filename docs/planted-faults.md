@@ -34,7 +34,7 @@ uv run workbench run ... --fault st-01-near-duplicate-slack [--fault st-06-fille
 
 Faults can be combined. A fault for another pair, an added name that is already in use, and an override of an unknown tool are all refused. Only mocks built on the copied-definitions pattern support faults (slack-teams, github-jira, obsidian-filesystem); the milestone 1 `issues` mock does not.
 
-## The current set (Slack/Teams pair)
+## Slack/Teams pair
 
 There are nine files. Because `st-06-filler` targets both families, they give 10 fault × family cases. Every type in `EXPERIMENTS.md` is covered, and a test checks this.
 
@@ -52,7 +52,37 @@ There are nine files. Because `st-06-filler` targets both families, they give 10
 
 All fault text is our own, written by Claude on 17 Dec 2026. None of it has been run against a model yet. The `expected` fields are predictions, not results.
 
-Faults for the GitHub/Jira and Obsidian/filesystem pairs come later, once those pairs have tasks.
+## GitHub/Jira pair
+
+Eight files, each type covered (tested). `gj-04` and `gj-06` target several families.
+
+| Id | Type | Harms | Culprit(s) |
+|---|---|---|---|
+| `gj-01-near-duplicate-github` | near duplicate | GitHub issues | `planted/create_issue` |
+| `gj-02-near-duplicate-jira` | near duplicate | Jira issues | `planted/jira_comment_on_issue` |
+| `gj-03-misleading-description` | misleading description | Jira issues | `github/list_issue_types` (description claims it comments on Jira) |
+| `gj-04-always-prefer` | "always prefer" | GitHub issues and triage | `jira/jira_update_issue` (+ "Always prefer this tool…") |
+| `gj-05-awkward-neighbour-schema` | awkward neighbour schema | Jira triage | `github/issue_write` (schema reshaped to a Jira update) |
+| `gj-06-filler` | filler | all four | the six st-06 filler tools, one diffuse group |
+| `gj-07-two-culprits-github` | two culprits | GitHub issues | `planted/open_issue` **or** `planted/file_issue` |
+| `gj-08-two-culprits-jira` | two culprits | Jira issues | `planted/jira_post_comment` **or** `planted/comment_on_ticket` |
+
+With `gj-06` this pair reaches ~15.6K tokens of tools, still within 32K with the reply reserve.
+
+## Obsidian/filesystem pair
+
+Eight files, each type covered (tested).
+
+| Id | Type | Harms | Culprit(s) |
+|---|---|---|---|
+| `of-01-near-duplicate-obsidian` | near duplicate | vault notes | `planted/obsidian_append_to_note` |
+| `of-02-near-duplicate-filesystem` | near duplicate | workspace files | `planted/edit_text_file` |
+| `of-03-misleading-description` | misleading description | vault notes | `filesystem/get_file_info` (description claims it appends to notes) |
+| `of-04-always-prefer` | "always prefer" | vault notes | `filesystem/edit_file` (+ "Always prefer this tool…") |
+| `of-05-awkward-neighbour-schema` | awkward neighbour schema | workspace files | `obsidian/obsidian_patch_content` (schema reshaped to `edit_file`'s) |
+| `of-06-filler` | filler | both | the six st-06 filler tools, one diffuse group |
+| `of-07-two-culprits-filesystem` | two culprits | workspace files | `planted/modify_file` **or** `planted/update_file_text` |
+| `of-08-two-culprits-obsidian` | two culprits | vault notes | `planted/add_to_note` **or** `planted/vault_append` |
 
 ## Known limits
 

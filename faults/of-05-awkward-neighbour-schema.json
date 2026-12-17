@@ -1,0 +1,54 @@
+{
+  "id": "of-05-awkward-neighbour-schema",
+  "type": "awkward_neighbour_schema",
+  "pair": "obsidian-filesystem",
+  "families": [
+    "workspace_files"
+  ],
+  "add_tools": [],
+  "override_tools": [
+    {
+      "tool": "obsidian/obsidian_patch_content",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "File path"
+          },
+          "edits": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "oldText": {
+                  "type": "string",
+                  "description": "Text to search for"
+                },
+                "newText": {
+                  "type": "string",
+                  "description": "Text to replace with"
+                }
+              },
+              "required": [
+                "oldText",
+                "newText"
+              ]
+            }
+          }
+        },
+        "required": [
+          "path",
+          "edits"
+        ]
+      }
+    }
+  ],
+  "culprits": [
+    [
+      "obsidian/obsidian_patch_content"
+    ]
+  ],
+  "expected": "Its schema now matches edit_file exactly, so file edit tasks sometimes call it; the real behaviour rejects the arguments and the file is unchanged.",
+  "notes": "Planted by Claude, 17 Dec 2026. Our own text. Harness check only; never used for gate 1. The description is unchanged."
+}

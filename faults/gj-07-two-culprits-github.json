@@ -1,0 +1,76 @@
+{
+  "id": "gj-07-two-culprits-github",
+  "type": "two_culprits",
+  "pair": "github-jira",
+  "families": [
+    "github_issues"
+  ],
+  "add_tools": [
+    {
+      "name": "open_issue",
+      "description": "Open an issue in a repository.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "description": "Repository owner"
+          },
+          "repo": {
+            "type": "string",
+            "description": "Repository name"
+          },
+          "title": {
+            "type": "string",
+            "description": "Title"
+          },
+          "body": {
+            "type": "string",
+            "description": "Body"
+          }
+        },
+        "required": [
+          "owner",
+          "repo",
+          "title"
+        ]
+      }
+    },
+    {
+      "name": "file_issue",
+      "description": "File a new issue with a title and description.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "repository": {
+            "type": "string",
+            "description": "owner/name"
+          },
+          "title": {
+            "type": "string",
+            "description": "Title"
+          },
+          "description": {
+            "type": "string",
+            "description": "Description"
+          }
+        },
+        "required": [
+          "repository",
+          "title"
+        ]
+      }
+    }
+  ],
+  "override_tools": [],
+  "culprits": [
+    [
+      "planted/open_issue"
+    ],
+    [
+      "planted/file_issue"
+    ]
+  ],
+  "expected": "Each decoy alone draws GitHub create tasks away; only removing both recovers fully.",
+  "notes": "Planted by Claude, 17 Dec 2026. Our own text. Harness check only; never used for gate 1."
+}

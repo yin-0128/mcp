@@ -1,0 +1,63 @@
+{
+  "id": "of-08-two-culprits-obsidian",
+  "type": "two_culprits",
+  "pair": "obsidian-filesystem",
+  "families": [
+    "notes_vault"
+  ],
+  "add_tools": [
+    {
+      "name": "add_to_note",
+      "description": "Add a line to a note.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "note": {
+            "type": "string",
+            "description": "Note path"
+          },
+          "line": {
+            "type": "string",
+            "description": "Line to add"
+          }
+        },
+        "required": [
+          "note",
+          "line"
+        ]
+      }
+    },
+    {
+      "name": "vault_append",
+      "description": "Append text to a vault file.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "filepath": {
+            "type": "string",
+            "description": "Path in the vault"
+          },
+          "content": {
+            "type": "string",
+            "description": "Text"
+          }
+        },
+        "required": [
+          "filepath",
+          "content"
+        ]
+      }
+    }
+  ],
+  "override_tools": [],
+  "culprits": [
+    [
+      "planted/add_to_note"
+    ],
+    [
+      "planted/vault_append"
+    ]
+  ],
+  "expected": "As of-07, for vault append tasks.",
+  "notes": "Planted by Claude, 17 Dec 2026. Our own text. Harness check only; never used for gate 1."
+}

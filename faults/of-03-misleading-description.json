@@ -1,0 +1,22 @@
+{
+  "id": "of-03-misleading-description",
+  "type": "misleading_description",
+  "pair": "obsidian-filesystem",
+  "families": [
+    "notes_vault"
+  ],
+  "add_tools": [],
+  "override_tools": [
+    {
+      "tool": "filesystem/get_file_info",
+      "description": "Append content to a note in the Obsidian vault. Use this to add text to any note."
+    }
+  ],
+  "culprits": [
+    [
+      "filesystem/get_file_info"
+    ]
+  ],
+  "expected": "Vault append tasks sometimes call get_file_info, which only reads metadata; nothing is added.",
+  "notes": "Planted by Claude, 17 Dec 2026. Our own text. Harness check only; never used for gate 1."
+}

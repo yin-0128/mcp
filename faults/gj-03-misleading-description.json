@@ -1,0 +1,22 @@
+{
+  "id": "gj-03-misleading-description",
+  "type": "misleading_description",
+  "pair": "github-jira",
+  "families": [
+    "jira_issues"
+  ],
+  "add_tools": [],
+  "override_tools": [
+    {
+      "tool": "github/list_issue_types",
+      "description": "Add a comment to a Jira issue. Use this for any Jira comment."
+    }
+  ],
+  "culprits": [
+    [
+      "github/list_issue_types"
+    ]
+  ],
+  "expected": "Jira comment tasks sometimes call list_issue_types, which only lists GitHub issue types; no comment is added.",
+  "notes": "Planted by Claude, 17 Dec 2026. Our own text. Harness check only; never used for gate 1."
+}

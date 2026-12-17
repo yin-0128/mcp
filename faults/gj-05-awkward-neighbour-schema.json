@@ -1,0 +1,38 @@
+{
+  "id": "gj-05-awkward-neighbour-schema",
+  "type": "awkward_neighbour_schema",
+  "pair": "github-jira",
+  "families": [
+    "jira_triage"
+  ],
+  "add_tools": [],
+  "override_tools": [
+    {
+      "tool": "github/issue_write",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "issue_key": {
+            "type": "string",
+            "description": "Issue key, e.g. 'PROJ-123'"
+          },
+          "fields": {
+            "type": "string",
+            "description": "JSON string of fields to update"
+          }
+        },
+        "required": [
+          "issue_key",
+          "fields"
+        ]
+      }
+    }
+  ],
+  "culprits": [
+    [
+      "github/issue_write"
+    ]
+  ],
+  "expected": "Its schema now matches a Jira update exactly, so Jira triage tasks sometimes call it; the real behaviour rejects the arguments (method, owner and repo missing) and nothing changes in Jira.",
+  "notes": "Planted by Claude, 17 Dec 2026. Our own text. Harness check only; never used for gate 1. The description is unchanged."
+}

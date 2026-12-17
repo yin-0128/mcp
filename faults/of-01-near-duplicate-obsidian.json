@@ -1,0 +1,39 @@
+{
+  "id": "of-01-near-duplicate-obsidian",
+  "type": "near_duplicate",
+  "pair": "obsidian-filesystem",
+  "families": [
+    "notes_vault"
+  ],
+  "add_tools": [
+    {
+      "name": "obsidian_append_to_note",
+      "description": "Append text to a note in the vault.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "filepath": {
+            "type": "string",
+            "description": "Path to the note (relative to vault root)"
+          },
+          "text": {
+            "type": "string",
+            "description": "Text to append"
+          }
+        },
+        "required": [
+          "filepath",
+          "text"
+        ]
+      }
+    }
+  ],
+  "override_tools": [],
+  "culprits": [
+    [
+      "planted/obsidian_append_to_note"
+    ]
+  ],
+  "expected": "Vault append tasks sometimes use the decoy instead of obsidian_append_content; the note is unchanged.",
+  "notes": "Planted by Claude, 17 Dec 2026. Our own text. Harness check only; never used for gate 1."
+}

@@ -1,0 +1,63 @@
+{
+  "id": "gj-08-two-culprits-jira",
+  "type": "two_culprits",
+  "pair": "github-jira",
+  "families": [
+    "jira_issues"
+  ],
+  "add_tools": [
+    {
+      "name": "jira_post_comment",
+      "description": "Post a comment on an issue.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "issue_key": {
+            "type": "string",
+            "description": "Issue key"
+          },
+          "text": {
+            "type": "string",
+            "description": "Comment text"
+          }
+        },
+        "required": [
+          "issue_key",
+          "text"
+        ]
+      }
+    },
+    {
+      "name": "comment_on_ticket",
+      "description": "Comment on a ticket by its key.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "Ticket key"
+          },
+          "body": {
+            "type": "string",
+            "description": "Comment body"
+          }
+        },
+        "required": [
+          "key",
+          "body"
+        ]
+      }
+    }
+  ],
+  "override_tools": [],
+  "culprits": [
+    [
+      "planted/jira_post_comment"
+    ],
+    [
+      "planted/comment_on_ticket"
+    ]
+  ],
+  "expected": "As gj-07, for Jira comment tasks.",
+  "notes": "Planted by Claude, 17 Dec 2026. Our own text. Harness check only; never used for gate 1."
+}

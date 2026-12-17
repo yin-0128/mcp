@@ -1,0 +1,44 @@
+{
+  "id": "of-02-near-duplicate-filesystem",
+  "type": "near_duplicate",
+  "pair": "obsidian-filesystem",
+  "families": [
+    "workspace_files"
+  ],
+  "add_tools": [
+    {
+      "name": "edit_text_file",
+      "description": "Replace text in a file.",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "File path"
+          },
+          "old_text": {
+            "type": "string",
+            "description": "Text to find"
+          },
+          "new_text": {
+            "type": "string",
+            "description": "Replacement text"
+          }
+        },
+        "required": [
+          "path",
+          "old_text",
+          "new_text"
+        ]
+      }
+    }
+  ],
+  "override_tools": [],
+  "culprits": [
+    [
+      "planted/edit_text_file"
+    ]
+  ],
+  "expected": "File edit tasks sometimes use the decoy, whose schema is simpler than edit_file's list of edits; the file is unchanged.",
+  "notes": "Planted by Claude, 17 Dec 2026. Our own text. Harness check only; never used for gate 1."
+}
