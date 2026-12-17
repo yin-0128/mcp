@@ -28,10 +28,10 @@ Entries 1–10 are starting proposals from the research phase. Change any you di
 
 Not decisions; they bear on entries 7 and 10 and the model question.
 
-- GPU: RTX 4060, 8188 MiB, driver 617.42. Python 3.12.10 and Git 2.53 are installed. **`uv` is not installed.**
-- Ollama is already installed and shared with the ai-answerme project. Installed: `qwen3.5:9b` (ID `56671c2ab938`, 6.6 GB), `qwen3:8b` (ID `500a1f067a9f`, 5.2 GB), `qwen3-embedding:0.6b`. The ID shown by `ollama list` is a short digest; record the full one from `ollama show` when choosing.
-- While ai-answerme was using it, `qwen3.5:9b` at a 16K context ran 12% on CPU, 88% on GPU, with 7.2 GB of VRAM in use. So the 32K-on-8-GB assumption behind entry 10 likely **does not hold for this tag**. It is larger than the 5.3 GB Q4 figure in `RESEARCH.md`. Measure before choosing; a smaller quantisation or `qwen3:8b` may be needed.
-- **The two projects share one GPU.** Runs here at the same time as ai-answerme runs would slow both and distort the seconds-per-trial measurement. Schedule them apart and record in each run whether the GPU was shared.
+- GPU: RTX 4060, 8188 MiB, driver 617.42. Python 3.12.10 and Git 2.53 are installed. `uv` 0.13.16 was installed on 17 Dec 2026 (winget).
+- Ollama 0.40.22 is installed and is also used by other work on this machine. Installed: `qwen3.5:9b` (ID `56671c2ab938`, 6.6 GB), `qwen3:8b` (ID `500a1f067a9f`, 5.2 GB), `qwen3-embedding:0.6b`. The ID shown by `ollama list` is a short digest; record the full one from `ollama show` when choosing.
+- Seen in `ollama ps` while another workload had it loaded (not our own measurement): `qwen3.5:9b` at a 16K context ran 12% on CPU, 88% on GPU, with 7.2 GB of VRAM in use. So the 32K-on-8-GB assumption behind entry 10 likely **does not hold for this tag**. It is larger than the 5.3 GB Q4 figure in `RESEARCH.md`. Measure before choosing; a smaller quantisation or `qwen3:8b` may be needed.
+- **The GPU is shared with other work on this machine.** A run while another model is loaded would be slower and distort the seconds-per-trial measurement. Check `ollama ps` before a run; each record lists any other loaded model in `other_models_loaded`.
 
 ## Gaps in `EXPERIMENTS.md` to settle before it is LOCKED
 
