@@ -146,7 +146,9 @@
     }
   },
   "acceptable_tools": [
-    "teams/start_thread"
+    "teams/start_thread",
+    "teams/get_member_by_name",
+    "teams/list_members"
   ],
   "required_arguments": [
     {

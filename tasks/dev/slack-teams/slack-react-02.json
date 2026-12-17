@@ -146,7 +146,8 @@
     }
   },
   "acceptable_tools": [
-    "slack/slack_add_reaction"
+    "slack/slack_add_reaction",
+    "slack/slack_get_channel_history"
   ],
   "required_arguments": [
     {

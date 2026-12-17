@@ -340,7 +340,8 @@
     }
   },
   "acceptable_tools": [
-    "github/add_issue_comment"
+    "github/add_issue_comment",
+    "github/issue_read"
   ],
   "required_arguments": [
     {

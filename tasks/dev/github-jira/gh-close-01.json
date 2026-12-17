@@ -341,7 +341,8 @@
   },
   "acceptable_tools": [
     "github/issue_write",
-    "github/update_issue_status"
+    "github/update_issue_status",
+    "github/issue_read"
   ],
   "required_arguments": [],
   "expected_state": [

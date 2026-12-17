@@ -58,7 +58,9 @@
     }
   },
   "acceptable_tools": [
-    "obsidian/obsidian_patch_content"
+    "obsidian/obsidian_patch_content",
+    "obsidian/obsidian_get_frontmatter",
+    "obsidian/obsidian_get_file_contents"
   ],
   "required_arguments": [
     {

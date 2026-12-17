@@ -58,7 +58,8 @@
     }
   },
   "acceptable_tools": [
-    "filesystem/move_file"
+    "filesystem/move_file",
+    "filesystem/list_directory"
   ],
   "required_arguments": [
     {
