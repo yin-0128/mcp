@@ -166,6 +166,18 @@ You chose pairs **1 (GitHub issues vs Jira)**, **2 (Slack vs Teams)** and **3 (O
 Next steps, in order:
 
 1. ~~Pin each repository to a commit.~~ Done; see above.
-2. Copy the definitions exactly, with their licence notices.
-3. Measure their token size against the model's context.
+2. ~~Copy the definitions exactly, with their licence notices.~~ Done: `definitions/` (see its README).
+3. ~~Measure their token size against the model's context.~~ Done; see below.
 4. Only then draft tasks, all `verified: false`.
+
+### Size (estimate, 17 Dec 2026)
+
+From `scripts/build_toolsets.py`, using the runner's own estimate (3 characters per token, which errs high) and the CLI defaults of 8 steps with 1,024 reply tokens reserved per step.
+
+| Toolset | Tools | Tools alone | With prompt and template | Plus reply reserve | 16K | 32K |
+|---|---|---|---|---|---|---|
+| `github-jira` | 22 | ~13,270 | ~13,614 | ~21,806 | No | Yes |
+| `slack-teams` | 14 | ~2,120 | ~2,474 | ~10,666 | Yes | Yes |
+| `obsidian-filesystem` | 31 | ~8,071 | ~8,411 | ~16,603 | No (just over) | Yes |
+
+What this means: the pair runs need about 32K context, or a smaller reserve (fewer steps or shorter replies), or fewer tools per pair. On this 8 GB card, 32K may not fit in VRAM (see DECISIONS, facts observed), so measure before choosing. GitHub's `issue_read` (~1,309) and Jira's `jira_update_issue` (~1,809) are the largest single tools.

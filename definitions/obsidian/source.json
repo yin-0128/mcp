@@ -1,0 +1,15 @@
+{
+  "server": "obsidian",
+  "repository": "https://github.com/MarkusPfundstein/mcp-obsidian",
+  "commit": "5ee0b84fa8319fd2fdf0db0ee1febb065e712a15",
+  "licence": "MIT",
+  "licence_file": "LICENSE",
+  "files": [
+    "src/mcp_obsidian/tools.py"
+  ],
+  "selection": "All 15 tools registered in server.py.",
+  "method": "copied",
+  "method_note": "Static Tool(...) literals evaluated from the AST by scripts/extract_definitions.py --static; no text changed.",
+  "captured_on": "2026-12-17",
+  "captured_by": "Claude (read from GitHub at the pinned commit; no third-party code was run)"
+}

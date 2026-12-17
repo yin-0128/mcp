@@ -24,6 +24,9 @@ Entries 1–10 are starting proposals from the research phase. Change any you di
 | 16 | 2026-12-17 | A resumed run must use the same configuration (model digest, settings, toolset, tasks, seed, prompt); otherwise it is refused | Mixing configurations in one results file would silently corrupt a comparison |
 | 17 | 2026-12-17 | Thinking is off by default (`--think` to turn on), and is recorded | Thinking multiplies time per trial. Whether to use it is open; decide before the gate runs |
 | 18 | 2026-12-17 | Milestone 2 uses three server pairs: GitHub issues vs Jira, Slack vs Teams, Obsidian vs filesystem | Chosen by you from `server-pairs.md`. All are MIT or Apache-2.0, and each has overlap a careful person can still resolve |
+| 19 | 2026-12-17 | Definitions are copied where the source stores them as data (GitHub snapshots, Slack and Obsidian literals) and rebuilt from source where the server generates them at run time (Jira, Teams, filesystem); each `source.json` says which | Running third-party servers to list their tools is forbidden. Rebuilt definitions were checked against the projects' own docs or tests |
+| 20 | 2026-12-17 | Jira uses 11 of its ~60 tools, matching the jobs in GitHub's `issues` toolset; the other servers use their whole toolset or (GitHub) the `issues` toolset | Keeps the pair comparable and within the context limit. Claude's choice; change it if you prefer another subset |
+| 21 | 2026-12-17 | Only `name`, `description` and `inputSchema` are kept; `annotations`, `_meta`, `title` and `outputSchema` are dropped | The runner shows the model only these three (as Ollama `tools`) |
 
 ## Facts observed on this machine (17 Dec 2026, by Claude, read-only)
 

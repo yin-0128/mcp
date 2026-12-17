@@ -1,0 +1,17 @@
+{
+  "server": "jira",
+  "repository": "https://github.com/sooperset/mcp-atlassian",
+  "commit": "e6a11a5ef4545895d3faced186ab15404ba8b349",
+  "licence": "MIT",
+  "licence_file": "LICENSE",
+  "files": [
+    "src/mcp_atlassian/servers/jira.py",
+    "src/mcp_atlassian/jira/constants.py"
+  ],
+  "selection": "11 of about 60 Jira tools, chosen by Claude to cover the same jobs as the GitHub issues toolset: read, search, create, update, comment, edit comment, transitions, project issues, issue types, fields. Names carry the `jira_` prefix the server adds (namespace=\"jira\").",
+  "method": "reconstructed",
+  "method_note": "FastMCP builds these schemas at run time. Rebuilt by scripts/extract_definitions.py: AST read of the source, pydantic schema of the parameters, ctx removed, titles removed, nullable anyOf collapsed as the server's _sanitize_schema_for_compatibility does, default settings (markup translation on, default key patterns). Description = the full docstring. Checked: parameter names, types and required flags match the project's generated docs (docs/tools/*.mdx) for all 11 tools. May differ from the live server in small details (key order, docstring handling in FastMCP 3).",
+  "command": "uv run python -I scripts/extract_definitions.py jira.py --prefix jira_ --nullable-collapse --tools get_issue,search,create_issue,update_issue,add_comment,edit_comment,transition_issue,get_transitions,get_project_issues,get_project_issue_types,search_fields --const \"DEFAULT_READ_JIRA_FIELDS={'summary','description','status','assignee','reporter','labels','versions','priority','created','updated','issuetype'}\" --const _MARKUP_TRANSLATION_DISABLED=False",
+  "captured_on": "2026-12-17",
+  "captured_by": "Claude (read from GitHub at the pinned commit; no third-party code was run)"
+}

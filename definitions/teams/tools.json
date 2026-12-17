@@ -1,0 +1,192 @@
+[
+  {
+    "name": "start_thread",
+    "description": "Start a new thread with a given title and content",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "description": "The thread title",
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        },
+        "content": {
+          "description": "The thread content",
+          "minLength": 1,
+          "title": "Content",
+          "type": "string"
+        },
+        "member_name": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Member name to mention in the thread",
+          "title": "Member Name"
+        }
+      },
+      "required": [
+        "title",
+        "content"
+      ],
+      "title": "start_threadArguments"
+    }
+  },
+  {
+    "name": "update_thread",
+    "description": "Update an existing thread with new content",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "thread_id": {
+          "description": "The thread ID as a string in the format '1743086901347'",
+          "minLength": 1,
+          "title": "Thread Id",
+          "type": "string"
+        },
+        "content": {
+          "description": "The content to update in the thread",
+          "minLength": 1,
+          "title": "Content",
+          "type": "string"
+        },
+        "member_name": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Member name to mention in the thread",
+          "title": "Member Name"
+        }
+      },
+      "required": [
+        "thread_id",
+        "content"
+      ],
+      "title": "update_threadArguments"
+    }
+  },
+  {
+    "name": "read_thread",
+    "description": "Read replies in a thread",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "thread_id": {
+          "description": "The thread ID as a string in the format '1743086901347'",
+          "minLength": 1,
+          "title": "Thread Id",
+          "type": "string"
+        },
+        "limit": {
+          "default": 50,
+          "description": "Maximum number of replies to retrieve or page size",
+          "maximum": 50,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "cursor": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Pagination cursor for the next page of results",
+          "title": "Cursor"
+        }
+      },
+      "required": [
+        "thread_id"
+      ],
+      "title": "read_threadArguments"
+    }
+  },
+  {
+    "name": "list_threads",
+    "description": "List threads in channel with pagination",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "limit": {
+          "default": 50,
+          "description": "Maximum number of items to retrieve or page size",
+          "maximum": 50,
+          "minimum": 1,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "cursor": {
+          "anyOf": [
+            {
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Pagination cursor for the next page of results",
+          "title": "Cursor"
+        }
+      },
+      "title": "list_threadsArguments"
+    }
+  },
+  {
+    "name": "get_member_by_name",
+    "description": "Get a member by its name",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "description": "Member name",
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "get_member_by_nameArguments"
+    }
+  },
+  {
+    "name": "list_members",
+    "description": "List all members in the team",
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "page_size": {
+          "default": 100,
+          "description": "Number of members to retrieve per request",
+          "maximum": 100,
+          "minimum": 1,
+          "title": "Page Size",
+          "type": "integer"
+        }
+      },
+      "title": "list_membersArguments"
+    }
+  }
+]

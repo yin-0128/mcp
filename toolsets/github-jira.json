@@ -1,0 +1,1167 @@
+{
+  "id": "a0ad21472f837ebace9e035ab2d262478cb6da67e38086fe8df0ee3bd932dfbd",
+  "servers": [
+    {
+      "name": "github",
+      "source": "https://github.com/github/github-mcp-server (copied; see definitions/github/source.json)",
+      "version": "02c1b651d4bb8f72d94929743d69968ed351700b",
+      "licence": "MIT",
+      "captured_on": "2026-12-17"
+    },
+    {
+      "name": "jira",
+      "source": "https://github.com/sooperset/mcp-atlassian (reconstructed; see definitions/jira/source.json)",
+      "version": "e6a11a5ef4545895d3faced186ab15404ba8b349",
+      "licence": "MIT",
+      "captured_on": "2026-12-17"
+    }
+  ],
+  "tools": [
+    {
+      "server": "github",
+      "name": "add_issue_comment",
+      "visible_name": "add_issue_comment",
+      "description": "Add a comment and/or reaction to a specific issue or issue comment in a GitHub repository. Use this tool with pull requests as well (in this case pass pull request number as issue_number), but only if user is not asking specifically to add or react to review comments. At least one of body or reaction is required.",
+      "input_schema": {
+        "properties": {
+          "body": {
+            "description": "Comment content. Required unless reaction is provided.",
+            "minLength": 1,
+            "type": "string"
+          },
+          "comment_id": {
+            "description": "The numeric ID of the issue or pull request comment to react to. Use this for reactions to comments; omit it to react to the issue or pull request itself. Cannot be combined with body.",
+            "minimum": 1,
+            "type": "integer"
+          },
+          "issue_number": {
+            "description": "Issue or pull request number to comment on or react to.",
+            "type": "number"
+          },
+          "owner": {
+            "description": "Repository owner",
+            "type": "string"
+          },
+          "reaction": {
+            "description": "Emoji reaction to add. Required unless body is provided.",
+            "enum": [
+              "+1",
+              "-1",
+              "laugh",
+              "confused",
+              "heart",
+              "hooray",
+              "rocket",
+              "eyes"
+            ],
+            "type": "string"
+          },
+          "repo": {
+            "description": "Repository name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "owner",
+          "repo",
+          "issue_number"
+        ],
+        "type": "object"
+      },
+      "hash": "d22f8b929d5e149b91cfb676823f88c10b754a0e504bcb80c44a778d3b2ef710"
+    },
+    {
+      "server": "github",
+      "name": "get_label",
+      "visible_name": "get_label",
+      "description": "Get a specific label from a repository.",
+      "input_schema": {
+        "properties": {
+          "name": {
+            "description": "Label name.",
+            "type": "string"
+          },
+          "owner": {
+            "description": "Repository owner (username or organization name)",
+            "type": "string"
+          },
+          "repo": {
+            "description": "Repository name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "owner",
+          "repo",
+          "name"
+        ],
+        "type": "object"
+      },
+      "hash": "179509d91130b452ea96abae6bb68c774d1bf8e55acb1c64999afd209a1e26c6"
+    },
+    {
+      "server": "github",
+      "name": "issue_read",
+      "visible_name": "issue_read",
+      "description": "Get information about a specific issue in a GitHub repository.",
+      "input_schema": {
+        "properties": {
+          "issue_number": {
+            "description": "The number of the issue",
+            "type": "number"
+          },
+          "method": {
+            "description": "The read operation to perform on a single issue.\nOptions are:\n1. get - Get issue details. Also returns best-effort hierarchy flags (`has_parent`, `has_children`); `parent` and `sub_issues_summary` are optional relationship summaries, and `closed_by_pull_requests` summarizes the pull requests configured to close the issue as `total_count` plus up to 5 `references`.\n2. get_comments - Get issue comments.\n3. get_sub_issues - Get sub-issues (children) of the issue.\n4. get_parent - Get the parent issue, if this issue is a sub-issue of another.\n5. get_labels - Get labels assigned to the issue.\n",
+            "enum": [
+              "get",
+              "get_comments",
+              "get_sub_issues",
+              "get_parent",
+              "get_labels"
+            ],
+            "type": "string"
+          },
+          "owner": {
+            "description": "The owner of the repository",
+            "type": "string"
+          },
+          "page": {
+            "description": "Page number for pagination (min 1)",
+            "minimum": 1,
+            "type": "number"
+          },
+          "perPage": {
+            "description": "Results per page for pagination (min 1, max 100)",
+            "maximum": 100,
+            "minimum": 1,
+            "type": "number"
+          },
+          "repo": {
+            "description": "The name of the repository",
+            "type": "string"
+          }
+        },
+        "required": [
+          "method",
+          "owner",
+          "repo",
+          "issue_number"
+        ],
+        "type": "object"
+      },
+      "hash": "c55dfbc47c8c086c0b5fc7e68af37fc15e2b671dc96e66a6e12ba576a48a1210"
+    },
+    {
+      "server": "github",
+      "name": "issue_write",
+      "visible_name": "issue_write",
+      "description": "Create a new or update an existing issue in a GitHub repository.",
+      "input_schema": {
+        "properties": {
+          "assignees": {
+            "description": "Usernames to assign to this issue",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "body": {
+            "description": "Issue body content",
+            "type": "string"
+          },
+          "duplicate_of": {
+            "description": "Issue number that this issue is a duplicate of. Required when state_reason is 'duplicate'.",
+            "type": "number"
+          },
+          "issue_fields": {
+            "description": "Issue field values to set or clear. Each item requires 'field_name' and exactly one of 'value', 'field_option_name', or 'delete: true'.",
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "delete": {
+                  "description": "Set to true to clear this field's current value on the issue. When false or omitted, this property is ignored. Cannot be true when 'value' or 'field_option_name' is provided.",
+                  "type": "boolean"
+                },
+                "field_name": {
+                  "description": "Issue field name (case-insensitive). Must match a field returned by list_issue_fields for this repository or its organization.",
+                  "type": "string"
+                },
+                "field_option_name": {
+                  "description": "Option name for single-select fields. Validated against the field's options before the API call. Cannot be combined with 'value' or 'delete: true'.",
+                  "type": "string"
+                },
+                "value": {
+                  "description": "Value to set. Use for text, number, and date fields (date as YYYY-MM-DD). For single-select fields, prefer 'field_option_name' so the option is validated before the API call. Cannot be combined with 'field_option_name' or 'delete: true'.",
+                  "type": [
+                    "string",
+                    "number",
+                    "boolean"
+                  ]
+                }
+              },
+              "required": [
+                "field_name"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "issue_number": {
+            "description": "Issue number to update",
+            "type": "number"
+          },
+          "labels": {
+            "description": "Labels to apply to this issue",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "method": {
+            "description": "Write operation to perform on a single issue.\nOptions are:\n- 'create' - creates a new issue.\n- 'update' - updates an existing issue.\n",
+            "enum": [
+              "create",
+              "update"
+            ],
+            "type": "string"
+          },
+          "milestone": {
+            "description": "Milestone number",
+            "type": "number"
+          },
+          "owner": {
+            "description": "Repository owner",
+            "type": "string"
+          },
+          "parent_issue_number": {
+            "description": "Issue number of the parent issue. Only used when method is 'create' and cannot be combined with issue_fields. The new issue is created and attached to this parent in the same operation.",
+            "minimum": 1,
+            "type": "number"
+          },
+          "parent_owner": {
+            "description": "Repository owner of the parent issue. Must be provided with parent_repo. Omit both to use owner and repo. Only used when method is 'create' and parent_issue_number is provided.",
+            "type": "string"
+          },
+          "parent_repo": {
+            "description": "Repository name of the parent issue. Must be provided with parent_owner. Omit both to use owner and repo. Only used when method is 'create' and parent_issue_number is provided.",
+            "type": "string"
+          },
+          "repo": {
+            "description": "Repository name",
+            "type": "string"
+          },
+          "state": {
+            "description": "New state",
+            "enum": [
+              "open",
+              "closed"
+            ],
+            "type": "string"
+          },
+          "state_reason": {
+            "description": "Reason for the state change. Ignored unless state is changed.",
+            "enum": [
+              "completed",
+              "not_planned",
+              "duplicate"
+            ],
+            "type": "string"
+          },
+          "status": {
+            "description": "Initial planning status (create only). Only open statuses are supported. Draft and Backlog are backlog; Todo is planned; In progress and In review are started. Omit to use the default status, Backlog.",
+            "enum": [
+              "Draft",
+              "Backlog",
+              "Todo",
+              "In progress",
+              "In review"
+            ],
+            "type": "string"
+          },
+          "title": {
+            "description": "Issue title",
+            "type": "string"
+          },
+          "type": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Type of this issue. For updates, pass null to remove the current type. Only use if issue types are enabled for this repository. Use list_issue_types to get valid type values for this repository or its owner organization. If the repository doesn't support issue types, omit this parameter."
+          }
+        },
+        "required": [
+          "method",
+          "owner",
+          "repo"
+        ],
+        "type": "object"
+      },
+      "hash": "fb96dc9bf8c287940ee10e52d2df7ed3bf32ebbce99904da384072dbafcdcc70"
+    },
+    {
+      "server": "github",
+      "name": "list_issue_fields",
+      "visible_name": "list_issue_fields",
+      "description": "List issue fields for a repository or organization. Returns field definitions including name, type (text, number, date, single_select), and for single_select fields the list of valid option names. When repo is omitted, returns org-level fields directly.",
+      "input_schema": {
+        "properties": {
+          "owner": {
+            "description": "The account owner of the repository or organization. The name is not case sensitive.",
+            "type": "string"
+          },
+          "repo": {
+            "description": "The name of the repository. When provided, returns fields for this specific repository (inherited from its organization). When omitted, returns org-level fields directly.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "owner"
+        ],
+        "type": "object"
+      },
+      "hash": "521a3820de74a0aedea120876afa5848bf634bf65403b084064dc1f5a8847bbc"
+    },
+    {
+      "server": "github",
+      "name": "list_issue_types",
+      "visible_name": "list_issue_types",
+      "description": "List supported issue types for a repository or its owner organization. When repo is omitted, returns org-level issue types directly.",
+      "input_schema": {
+        "properties": {
+          "owner": {
+            "description": "The account owner of the repository or organization.",
+            "type": "string"
+          },
+          "repo": {
+            "description": "The name of the repository. When provided, returns issue types for this specific repository. When omitted, returns org-level issue types directly.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "owner"
+        ],
+        "type": "object"
+      },
+      "hash": "556ce12dac29623388868d1247d6f4179a5a88b6000e078ce5265c6b816d8063"
+    },
+    {
+      "server": "github",
+      "name": "list_issues",
+      "visible_name": "list_issues",
+      "description": "List issues in a GitHub repository. For pagination, use the 'endCursor' from the previous response's 'pageInfo' in the 'after' parameter.",
+      "input_schema": {
+        "properties": {
+          "after": {
+            "description": "Cursor for pagination. Use the cursor from the previous response.",
+            "type": "string"
+          },
+          "direction": {
+            "description": "Order direction. If provided, the 'orderBy' also needs to be provided.",
+            "enum": [
+              "ASC",
+              "DESC"
+            ],
+            "type": "string"
+          },
+          "field_filters": {
+            "description": "Filter by custom issue field values. Each entry takes a field_name and a value; the server looks up the field and coerces the value to its type (single-select option name, text, number, or YYYY-MM-DD date).",
+            "items": {
+              "properties": {
+                "field_name": {
+                  "description": "Name of the custom field (e.g. \"Priority\"). Case-insensitive.",
+                  "type": "string"
+                },
+                "value": {
+                  "description": "Value to filter on. For single-select fields, the option name (e.g. \"P1\"). For dates, YYYY-MM-DD. For numbers, the numeric value as a string. For text, the text value.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "field_name",
+                "value"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "fields": {
+            "description": "Subset of fields to return for each issue. If omitted, all fields are returned. Use this to reduce response size when you only need specific fields; omitting 'body' and 'field_values' in particular drops the largest per-result data.",
+            "items": {
+              "enum": [
+                "number",
+                "title",
+                "body",
+                "state",
+                "user",
+                "labels",
+                "assignees",
+                "comments",
+                "created_at",
+                "updated_at",
+                "field_values"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "labels": {
+            "description": "Filter by labels",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "orderBy": {
+            "description": "Order issues by field. If provided, the 'direction' also needs to be provided.",
+            "enum": [
+              "CREATED_AT",
+              "UPDATED_AT",
+              "COMMENTS"
+            ],
+            "type": "string"
+          },
+          "owner": {
+            "description": "Repository owner",
+            "type": "string"
+          },
+          "perPage": {
+            "description": "Results per page for pagination (min 1, max 100)",
+            "maximum": 100,
+            "minimum": 1,
+            "type": "number"
+          },
+          "repo": {
+            "description": "Repository name",
+            "type": "string"
+          },
+          "since": {
+            "description": "Filter by date (ISO 8601 timestamp)",
+            "type": "string"
+          },
+          "state": {
+            "description": "Filter by state, by default both open and closed issues are returned when not provided",
+            "enum": [
+              "OPEN",
+              "CLOSED"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "owner",
+          "repo"
+        ],
+        "type": "object"
+      },
+      "hash": "63bed2478f145536625ab08642cc6d06bdd4d87d07dca6ef6f1fb58975095a7c"
+    },
+    {
+      "server": "github",
+      "name": "search_issues",
+      "visible_name": "search_issues",
+      "description": "Search issues using natural-language semantic matching. Best for conceptual or paraphrased queries (e.g. \"login fails after password reset\"). Already scoped to is:issue. Filter by planning status with the status: qualifier, for example status:\"In progress\". Statuses: Draft, Backlog, Todo, In progress, In review, Done, Not planned, Duplicate.",
+      "input_schema": {
+        "properties": {
+          "fields": {
+            "description": "Subset of fields to return for each issue result. If omitted, all fields are returned. Use this to reduce response size when you only need specific fields; omitting 'body', 'reactions', and 'labels' in particular drops the largest per-result data.",
+            "items": {
+              "enum": [
+                "number",
+                "title",
+                "body",
+                "state",
+                "state_reason",
+                "draft",
+                "locked",
+                "html_url",
+                "user",
+                "author_association",
+                "labels",
+                "assignee",
+                "assignees",
+                "milestone",
+                "comments",
+                "reactions",
+                "created_at",
+                "updated_at",
+                "closed_at",
+                "closed_by",
+                "type",
+                "repository_url",
+                "pull_request",
+                "field_values"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "order": {
+            "description": "Sort order",
+            "enum": [
+              "asc",
+              "desc"
+            ],
+            "type": "string"
+          },
+          "owner": {
+            "description": "Optional repository owner. If provided with repo, only issues for this repository are listed.",
+            "type": "string"
+          },
+          "page": {
+            "description": "Page number for pagination (min 1)",
+            "minimum": 1,
+            "type": "number"
+          },
+          "perPage": {
+            "description": "Results per page for pagination (min 1, max 100)",
+            "maximum": 100,
+            "minimum": 1,
+            "type": "number"
+          },
+          "query": {
+            "description": "The search query, as natural language. When the user gives alternative wordings, include them as plain words rather than joining them with OR.",
+            "type": "string"
+          },
+          "repo": {
+            "description": "Optional repository name. If provided with owner, only issues for this repository are listed.",
+            "type": "string"
+          },
+          "sort": {
+            "description": "Sort field by number of matches of categories, defaults to best match",
+            "enum": [
+              "comments",
+              "reactions",
+              "reactions-+1",
+              "reactions--1",
+              "reactions-smile",
+              "reactions-thinking_face",
+              "reactions-heart",
+              "reactions-tada",
+              "interactions",
+              "created",
+              "updated"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      },
+      "hash": "7d3f5c5dd641d23c217e4691e46403439bd6ad717a23d7ba893587335a96d740"
+    },
+    {
+      "server": "github",
+      "name": "sub_issue_write",
+      "visible_name": "sub_issue_write",
+      "description": "Add a sub-issue to a parent issue in a GitHub repository.",
+      "input_schema": {
+        "properties": {
+          "after_id": {
+            "description": "The ID of the sub-issue to be prioritized after (either after_id OR before_id should be specified)",
+            "type": "number"
+          },
+          "before_id": {
+            "description": "The ID of the sub-issue to be prioritized before (either after_id OR before_id should be specified)",
+            "type": "number"
+          },
+          "issue_number": {
+            "description": "The number of the parent issue",
+            "type": "number"
+          },
+          "method": {
+            "description": "The action to perform on a single sub-issue\nOptions are:\n- 'add' - add a sub-issue to a parent issue in a GitHub repository.\n- 'remove' - remove a sub-issue from a parent issue in a GitHub repository.\n- 'reprioritize' - change the order of sub-issues within a parent issue in a GitHub repository. Use either 'after_id' or 'before_id' to specify the new position.\nWrites issue hierarchy. To move a sub-issue to a new parent, use `add` with `replace_parent=true`; there is no writable parent field.\n",
+            "type": "string"
+          },
+          "owner": {
+            "description": "Repository owner",
+            "type": "string"
+          },
+          "replace_parent": {
+            "description": "When true, replaces the sub-issue's current parent issue. Use with 'add' method only.",
+            "type": "boolean"
+          },
+          "repo": {
+            "description": "Repository name",
+            "type": "string"
+          },
+          "sub_issue_id": {
+            "description": "The ID of the sub-issue to add. ID is not the same as issue number",
+            "type": "number"
+          }
+        },
+        "required": [
+          "method",
+          "owner",
+          "repo",
+          "issue_number",
+          "sub_issue_id"
+        ],
+        "type": "object"
+      },
+      "hash": "33ec85dae9f6df5f95f7d6a23507cf542f3d277f53ebd9f4de082a93282fc28a"
+    },
+    {
+      "server": "github",
+      "name": "update_issue_comment",
+      "visible_name": "update_issue_comment",
+      "description": "Update the body of an existing issue or pull request conversation comment. This tool cannot update pull request review comments.",
+      "input_schema": {
+        "properties": {
+          "body": {
+            "description": "New comment content",
+            "minLength": 1,
+            "type": "string"
+          },
+          "comment_id": {
+            "description": "The numeric ID of the issue or pull request conversation comment to update. Do not use a pull request review comment ID.",
+            "minimum": 1,
+            "type": "integer"
+          },
+          "owner": {
+            "description": "Repository owner",
+            "type": "string"
+          },
+          "repo": {
+            "description": "Repository name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "owner",
+          "repo",
+          "comment_id",
+          "body"
+        ],
+        "type": "object"
+      },
+      "hash": "f6c09947af58345d611f02fe1343e3afad19be46f237aefea758f3e4871175f8"
+    },
+    {
+      "server": "github",
+      "name": "update_issue_status",
+      "visible_name": "update_issue_status",
+      "description": "Set an issue's planning status (not a GitHub Projects Status field). Read it with issue_read (method: get). Done, Not planned, and Duplicate close the issue; other statuses keep it open or reopen it. For Duplicate, set duplicate_of to the canonical issue number in the same repository. Status cannot be cleared.",
+      "input_schema": {
+        "properties": {
+          "duplicate_of": {
+            "description": "The canonical issue number. Required only for Duplicate.",
+            "minimum": 1,
+            "type": "number"
+          },
+          "issue_number": {
+            "description": "The issue number to update",
+            "minimum": 1,
+            "type": "number"
+          },
+          "owner": {
+            "description": "Repository owner (username or organization)",
+            "type": "string",
+            "x-mcp-header": "owner"
+          },
+          "repo": {
+            "description": "Repository name",
+            "type": "string",
+            "x-mcp-header": "repo"
+          },
+          "status": {
+            "description": "The planning status to assign.",
+            "enum": [
+              "Draft",
+              "Backlog",
+              "Todo",
+              "In progress",
+              "In review",
+              "Done",
+              "Not planned",
+              "Duplicate"
+            ],
+            "type": "string"
+          }
+        },
+        "required": [
+          "owner",
+          "repo",
+          "issue_number",
+          "status"
+        ],
+        "type": "object"
+      },
+      "hash": "009cb8498d49f0dae7b203338bffa4c9ccefaff2c1e1d2c0870a05690feb5116"
+    },
+    {
+      "server": "jira",
+      "name": "jira_add_comment",
+      "visible_name": "jira_add_comment",
+      "description": "Add a comment to a Jira issue.\n\nArgs:\n    ctx: The FastMCP context.\n    issue_key: Jira issue key.\n    body: Comment text, in the markup format the parameter schema states.\n    visibility: (Optional) Comment visibility as JSON string.\n    public: (Optional) For JSM requests. True = customer-visible,\n        False = internal/agent-only. Uses ServiceDesk API; on an\n        issue that is not a JSM customer request the ordinary\n        comment path is used, with an internal-note property for\n        False (and for an omitted value in an internal-only project,\n        where True is refused).\n\nReturns:\n    JSON string representing the added comment object.\n\nRaises:\n    ValueError: If in read-only mode, Jira client unavailable, or\n        the issue's project is listed in JIRA_INTERNAL_ONLY_PROJECTS\n        and public is not exactly False.",
+      "input_schema": {
+        "properties": {
+          "issue_key": {
+            "description": "Jira issue key (e.g., 'PROJ-123', 'ACV2-642')",
+            "pattern": "^[A-Z][A-Z0-9_]+-\\d+(?:-\\d+)*$",
+            "type": "string"
+          },
+          "body": {
+            "description": "Comment text in Markdown format",
+            "type": "string"
+          },
+          "visibility": {
+            "default": null,
+            "description": "(Optional) Comment visibility as JSON string (e.g. '{\"type\":\"group\",\"value\":\"jira-users\"}')",
+            "type": "string"
+          },
+          "public": {
+            "default": null,
+            "description": "(Optional) For JSM customer requests. Set to true for customer-visible comment, false for internal agent-only comment. Posted via the ServiceDesk API as a raw string; Jira Cloud renders it server-side and stores ADF (markdown observed to render on Cloud, without the client-side markdown-to-ADF guarantees of the regular comment path). Cannot be combined with visibility on a request. On an issue that is not a JSM customer request (e.g. a plain Jira Task) an ordinary comment is posted; false also marks it internal (comment property sd.public.comment), so it stays internal if the issue later becomes a request, unless visibility is also set, which then applies instead. If the issue's project is listed in JIRA_INTERNAL_ONLY_PROJECTS, only public=false is accepted on a request — public=true or omitting this field is rejected; on a non-request there, public=true is rejected too and omitting it marks the comment internal.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "issue_key",
+          "body"
+        ],
+        "type": "object"
+      },
+      "hash": "7ba233648bdabb378f0790da651ee7811f5d6211253e9d84b400bf4965865740"
+    },
+    {
+      "server": "jira",
+      "name": "jira_create_issue",
+      "visible_name": "jira_create_issue",
+      "description": "Create a new Jira issue with optional Epic link or parent for subtasks.\n\nArgs:\n    ctx: The FastMCP context.\n    project_key: The JIRA project key.\n    summary: Summary/title of the issue.\n    issue_type: Issue type (e.g., 'Task', 'Bug', 'Story', 'Epic', 'Subtask').\n    assignee: Assignee's user identifier (string): Email, display name, or account ID (e.g., 'user@example.com', 'John Doe', 'accountid:...').\n    description: Issue description, in the markup format the parameter schema states.\n    components: Comma-separated list of component names.\n    additional_fields: JSON string of additional fields.\n\nReturns:\n    JSON string representing the created issue object.\n\nRaises:\n    ValueError: If in read-only mode or Jira client is unavailable.",
+      "input_schema": {
+        "properties": {
+          "project_key": {
+            "description": "The JIRA project key (e.g. 'PROJ', 'DEV', 'ACV2'). This is the prefix of issue keys in your project. Never assume what it might be, always ask the user.",
+            "pattern": "^[A-Z][A-Z0-9_]+$",
+            "type": "string"
+          },
+          "summary": {
+            "description": "Summary/title of the issue",
+            "type": "string"
+          },
+          "issue_type": {
+            "description": "Issue type (e.g. 'Task', 'Bug', 'Story', 'Epic', 'Subtask'). The available types depend on your project configuration. For subtasks, use 'Subtask' (not 'Sub-task') and include parent in additional_fields.",
+            "type": "string"
+          },
+          "assignee": {
+            "default": null,
+            "description": "(Optional) Assignee's user identifier (string): Email, display name, or account ID (e.g., 'user@example.com', 'John Doe', 'accountid:...')",
+            "type": "string"
+          },
+          "description": {
+            "default": null,
+            "description": "Issue description in Markdown format. On Jira Cloud, use '{expand:Title}...{expand}' for a collapsible section and '{status:color=green|title=Done}' for an inline status lozenge.",
+            "type": "string"
+          },
+          "components": {
+            "default": null,
+            "description": "(Optional) Comma-separated list of component names to assign (e.g., 'Frontend,API')",
+            "type": "string"
+          },
+          "additional_fields": {
+            "default": null,
+            "description": "(Optional) JSON string of additional fields to set. Examples:\n- Set priority: {\"priority\": {\"name\": \"High\"}}\n- Add labels: {\"labels\": [\"frontend\", \"urgent\"]}\n- Link to parent (for any issue type): {\"parent\": \"PROJ-123\"}\n- Link to epic: {\"epicKey\": \"EPIC-123\"} or {\"epic_link\": \"EPIC-123\"}\n- Set Fix Version/s: {\"fixVersions\": [{\"id\": \"10020\"}]}\n- Custom fields: {\"customfield_10010\": \"value\"}",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_key",
+          "summary",
+          "issue_type"
+        ],
+        "type": "object"
+      },
+      "hash": "f3993b244f0d5d23de9c6b2ee52f7c53ed3836adad153189a39cf3674031ac00"
+    },
+    {
+      "server": "jira",
+      "name": "jira_edit_comment",
+      "visible_name": "jira_edit_comment",
+      "description": "Edit an existing comment on a Jira issue.\n\nArgs:\n    ctx: The FastMCP context.\n    issue_key: Jira issue key.\n    comment_id: The ID of the comment to edit.\n    body: Updated comment text, in the markup format the parameter schema states.\n    visibility: (Optional) Comment visibility as JSON string.\n\nReturns:\n    JSON string representing the updated comment object.\n\nRaises:\n    ValueError: If in read-only mode, Jira client unavailable, or\n        the issue's project is listed in JIRA_INTERNAL_ONLY_PROJECTS\n        and the target comment is currently public (customer-visible)\n        — editing public comments there is blocked server-side.",
+      "input_schema": {
+        "properties": {
+          "issue_key": {
+            "description": "Jira issue key (e.g., 'PROJ-123', 'ACV2-642')",
+            "pattern": "^[A-Z][A-Z0-9_]+-\\d+(?:-\\d+)*$",
+            "type": "string"
+          },
+          "comment_id": {
+            "description": "The ID of the comment to edit",
+            "pattern": "^\\d+$",
+            "type": "string"
+          },
+          "body": {
+            "description": "Updated comment text in Markdown format",
+            "type": "string"
+          },
+          "visibility": {
+            "default": null,
+            "description": "(Optional) Comment visibility as JSON string (e.g. '{\"type\":\"group\",\"value\":\"jira-users\"}')",
+            "type": "string"
+          }
+        },
+        "required": [
+          "issue_key",
+          "comment_id",
+          "body"
+        ],
+        "type": "object"
+      },
+      "hash": "3633217ebc9f22bac102f0a2668339356bba7074fa116d302de41331d0fb3035"
+    },
+    {
+      "server": "jira",
+      "name": "jira_get_issue",
+      "visible_name": "jira_get_issue",
+      "description": "Get details of a specific Jira issue.\n\nIncludes Epic links and relationship information. Use the\n``include`` parameter to inline enrichments (remote_links,\ntransitions, watchers, changelog, comments, worklogs, epic_summary)\nso that separate tool calls are not needed. The ``epic_summary``\nsection only applies when the issue is an Epic and adds child-issue\naggregations (counts by status, assignee, and type, plus a\ncompletion percentage); it is aggregate-only unless\n``epic_summary_children`` is set.\n\nArgs:\n    ctx: The FastMCP context.\n    issue_key: Jira issue key.\n    fields: Comma-separated fields to return.\n    expand: Optional fields to expand.\n    comment_limit: Maximum number of comments.\n    properties: Issue properties to return.\n    update_history: Whether to update issue view history.\n    include: Comma-separated enrichment sections to inline.\n    epic_summary_children: Inline a compact child list with\n        ``epic_summary`` (aggregate-only by default).\n    max_epic_children: Cap on children aggregated for ``epic_summary``.\n    use_display_names: Opt into human-readable custom field keys.\n\nReturns:\n    JSON string representing the Jira issue object.\n\nRaises:\n    ValueError: If the Jira client is not configured.",
+      "input_schema": {
+        "properties": {
+          "issue_key": {
+            "description": "Jira issue key (e.g., 'PROJ-123', 'ACV2-642')",
+            "pattern": "^[A-Z][A-Z0-9_]+-\\d+(?:-\\d+)*$",
+            "type": "string"
+          },
+          "fields": {
+            "default": "assignee,created,description,issuetype,labels,priority,reporter,status,summary,updated,versions",
+            "description": "(Optional) Comma-separated list of fields to return (e.g., 'summary,status,customfield_10010'). You may also provide a single field as a string (e.g., 'duedate'). Use '*all' for all fields (including custom fields), or omit for essential fields only.",
+            "type": "string"
+          },
+          "expand": {
+            "default": null,
+            "description": "(Optional) Fields to expand. Examples: 'renderedFields' (for rendered content), 'transitions' (for available status transitions), 'changelog' (for history)",
+            "type": "string"
+          },
+          "comment_limit": {
+            "default": 10,
+            "description": "Maximum number of comments to include (0 or null for no comments)",
+            "maximum": 100,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "properties": {
+            "default": null,
+            "description": "(Optional) A comma-separated list of issue properties to return",
+            "type": "string"
+          },
+          "update_history": {
+            "default": true,
+            "description": "Whether to update the issue view history for the requesting user",
+            "type": "boolean"
+          },
+          "include": {
+            "default": null,
+            "description": "(Optional) Comma-separated sections to inline in the response, avoiding extra tool calls. Supported: all, remote_links, transitions, watchers, changelog, comments, worklogs, epic_summary. 'epic_summary' only applies when the issue is an Epic: it adds child-issue aggregations (counts by status, assignee, and type, plus a completion percentage). By default the summary is aggregate-only; set 'epic_summary_children=true' to also inline a compact child list. Note: transitions inlined via include are lightweight (no required_fields). Use jira_get_transitions with expand_fields=true for full field metadata.",
+            "type": "string"
+          },
+          "epic_summary_children": {
+            "default": false,
+            "description": "When true and 'epic_summary' is included on an Epic, also inline a compact list of child issues (key, status, assignee) alongside the aggregates. Ignored unless 'epic_summary' is requested and the issue is an Epic.",
+            "type": "boolean"
+          },
+          "max_epic_children": {
+            "default": 100,
+            "description": "Maximum number of child issues to aggregate for 'epic_summary' (1-500). If the cap is reached the summary sets 'truncated': true.",
+            "maximum": 500,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "use_display_names": {
+            "default": false,
+            "description": "When true, custom field keys in the output use human-readable display names (e.g. 'Story Points') instead of opaque IDs (e.g. 'customfield_10243'). The 'names' expansion is added automatically. Standard fields are unaffected.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "issue_key"
+        ],
+        "type": "object"
+      },
+      "hash": "27b47ead4b85fe60f3775a57ed1a8330d6f4994460f925a027f91e197f4a1888"
+    },
+    {
+      "server": "jira",
+      "name": "jira_get_project_issue_types",
+      "visible_name": "jira_get_project_issue_types",
+      "description": "Get available issue types for a Jira project.\n\nReturns the list of issue types (Bug, Task, Story, Epic, etc.) that can\nbe created in the specified project. Use the returned issue type IDs with\nget_create_fields to discover what fields each type requires.\n\nArgs:\n    ctx: The FastMCP context.\n    project_key: The project key.\n\nReturns:\n    JSON string with list of issue types (id, name, description, subtask).",
+      "input_schema": {
+        "properties": {
+          "project_key": {
+            "description": "Jira project key (e.g., 'PROJ', 'JTEST')",
+            "pattern": "^[A-Z][A-Z0-9_]+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "project_key"
+        ],
+        "type": "object"
+      },
+      "hash": "5ea2bb8d4e60f662a93f0fbb09cc668b777173dd70f6ea0883365d450ae64180"
+    },
+    {
+      "server": "jira",
+      "name": "jira_get_project_issues",
+      "visible_name": "jira_get_project_issues",
+      "description": "Get all issues for a specific Jira project.\n\nArgs:\n    ctx: The FastMCP context.\n    project_key: The project key.\n    limit: Maximum number of results.\n    start_at: Starting index for pagination.\n\nReturns:\n    JSON string representing the search results including pagination info.",
+      "input_schema": {
+        "properties": {
+          "project_key": {
+            "description": "Jira project key (e.g., 'PROJ', 'ACV2')",
+            "pattern": "^[A-Z][A-Z0-9_]+$",
+            "type": "string"
+          },
+          "limit": {
+            "default": 10,
+            "description": "Maximum number of results (1-50)",
+            "maximum": 50,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "start_at": {
+            "default": 0,
+            "description": "Starting index for pagination (0-based)",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "project_key"
+        ],
+        "type": "object"
+      },
+      "hash": "477d67386c5e319536aab51c4cceecd34d462db5babb8d65c63519944dda15a2"
+    },
+    {
+      "server": "jira",
+      "name": "jira_get_transitions",
+      "visible_name": "jira_get_transitions",
+      "description": "Get available status transitions for a Jira issue.\n\nArgs:\n    ctx: The FastMCP context.\n    issue_key: Jira issue key.\n    expand_fields: Whether to include required field metadata.\n\nReturns:\n    JSON string representing a list of available transitions.",
+      "input_schema": {
+        "properties": {
+          "issue_key": {
+            "description": "Jira issue key (e.g., 'PROJ-123', 'ACV2-642')",
+            "pattern": "^[A-Z][A-Z0-9_]+-\\d+(?:-\\d+)*$",
+            "type": "string"
+          },
+          "expand_fields": {
+            "default": false,
+            "description": "Whether to expand transition field metadata. When true, requests required field details (allowed values, schema) for each transition. Defaults to false (lightweight).",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "issue_key"
+        ],
+        "type": "object"
+      },
+      "hash": "f7bd831490fb6b916fbc2487a411af6d0e8a058c3fff6278f3162cd6b0e57a2f"
+    },
+    {
+      "server": "jira",
+      "name": "jira_search",
+      "visible_name": "jira_search",
+      "description": "Search Jira issues using JQL (Jira Query Language).\n\nArgs:\n    ctx: The FastMCP context.\n    jql: JQL query string.\n    fields: Comma-separated fields to return.\n    limit: Maximum number of results.\n    start_at: Starting index for pagination.\n    projects_filter: Comma-separated list of project keys to filter by.\n    expand: Optional fields to expand.\n    page_token: Pagination token from a previous search result (Cloud only).\n    use_display_names: Opt into human-readable custom field keys.\n\nReturns:\n    JSON string representing the search results including pagination info.",
+      "input_schema": {
+        "properties": {
+          "jql": {
+            "description": "JQL query string (Jira Query Language). Examples:\n- Find Epics: \"issuetype = Epic AND project = PROJ\"\n- Find issues in Epic: \"parent = PROJ-123\"\n- Find by status: \"status = 'In Progress' AND project = PROJ\"\n- Find by assignee: \"assignee = currentUser()\"\n- Find recently updated: \"updated >= -7d AND project = PROJ\"\n- Find by label: \"labels = frontend AND project = PROJ\"\n- Find by priority: \"priority = High AND project = PROJ\"",
+            "type": "string"
+          },
+          "fields": {
+            "default": "assignee,created,description,issuetype,labels,priority,reporter,status,summary,updated,versions",
+            "description": "(Optional) Comma-separated fields to return in the results. Use '*all' for all fields, or specify individual fields like 'summary,status,assignee,priority'",
+            "type": "string"
+          },
+          "limit": {
+            "default": 10,
+            "description": "Maximum number of results (1-50)",
+            "minimum": 1,
+            "type": "integer"
+          },
+          "start_at": {
+            "default": 0,
+            "description": "Starting index for pagination (0-based)",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "projects_filter": {
+            "default": null,
+            "description": "(Optional) Comma-separated list of project keys to filter results by. Overrides the environment variable JIRA_PROJECTS_FILTER if provided.",
+            "type": "string"
+          },
+          "expand": {
+            "default": null,
+            "description": "(Optional) fields to expand. Examples: 'renderedFields', 'transitions', 'changelog'",
+            "type": "string"
+          },
+          "page_token": {
+            "default": null,
+            "description": "(Optional) Pagination token from a previous search result. Cloud only — Server/DC uses start_at for pagination.",
+            "type": "string"
+          },
+          "use_display_names": {
+            "default": false,
+            "description": "When true, custom field keys in the output use human-readable display names (e.g. 'Story Points') instead of opaque IDs (e.g. 'customfield_10243'). The 'names' expansion is added automatically. Standard fields are unaffected.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "jql"
+        ],
+        "type": "object"
+      },
+      "hash": "68843a8481dcd47ec4f7d099b3ca148b95928f2a56f9cd69abfdb8aac959a0ff"
+    },
+    {
+      "server": "jira",
+      "name": "jira_search_fields",
+      "visible_name": "jira_search_fields",
+      "description": "Search Jira fields by keyword with fuzzy match.\n\nArgs:\n    ctx: The FastMCP context.\n    keyword: Keyword for fuzzy search.\n    limit: Maximum number of results.\n    refresh: Whether to force refresh the field list.\n\nReturns:\n    JSON string representing a list of matching field definitions.",
+      "input_schema": {
+        "properties": {
+          "keyword": {
+            "default": "",
+            "description": "Keyword for fuzzy search. If left empty, lists the first 'limit' available fields in their default order.",
+            "type": "string"
+          },
+          "limit": {
+            "default": 10,
+            "description": "Maximum number of results",
+            "minimum": 1,
+            "type": "integer"
+          },
+          "refresh": {
+            "default": false,
+            "description": "Whether to force refresh the field list",
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "hash": "6b1b2567228cd56c2713398511674693741b14c4da66d05c3fb471693b35a884"
+    },
+    {
+      "server": "jira",
+      "name": "jira_transition_issue",
+      "visible_name": "jira_transition_issue",
+      "description": "Transition a Jira issue to a new status.\n\nArgs:\n    ctx: The FastMCP context.\n    issue_key: Jira issue key.\n    transition_id: ID or name of the transition.\n    fields: Optional JSON string of fields to update during transition.\n    comment: Optional transition comment, in the markup format the parameter schema states.\n    update_data: Optional JSON string of Jira update operations\n        (e.g., worklog) for the transition.\n\nReturns:\n    JSON string representing the updated issue object.\n\nRaises:\n    ValueError: If required fields missing, invalid input, in read-only mode,\n        Jira client unavailable, or a comment is provided for an issue whose\n        project is listed in JIRA_INTERNAL_ONLY_PROJECTS.",
+      "input_schema": {
+        "properties": {
+          "issue_key": {
+            "description": "Jira issue key (e.g., 'PROJ-123', 'ACV2-642')",
+            "pattern": "^[A-Z][A-Z0-9_]+-\\d+(?:-\\d+)*$",
+            "type": "string"
+          },
+          "transition_id": {
+            "description": "ID or name of the transition to perform (case-insensitive name match, e.g. 'In Progress', 'Done'). Use the jira_get_transitions tool first to see the available transitions for the issue. Example values: '11', '21', '31', 'In Progress'",
+            "type": "string"
+          },
+          "fields": {
+            "default": null,
+            "description": "(Optional) JSON string of fields to update during the transition. Some transitions require specific fields to be set (e.g., resolution). Example: '{\"resolution\": {\"name\": \"Fixed\"}}'",
+            "type": "string"
+          },
+          "comment": {
+            "default": null,
+            "description": "(Optional) Comment to add during the transition in Markdown format. This will be visible in the issue history. Rejected for projects listed in JIRA_INTERNAL_ONLY_PROJECTS (a transition comment may be customer-visible on JSM and cannot be forced internal): transition without a comment, then post an internal note with jira_add_comment(public=false). On Jira Cloud, the workflow transition's screen must include a Comment field; if Jira omits the comment, add it separately with jira_add_comment.",
+            "type": "string"
+          },
+          "update_data": {
+            "default": null,
+            "description": "(Optional) JSON string of Jira update operations to include in the transition. Use this for worklogs and other transition-time operations. On Jira Cloud, text in comment bodies and worklog comments is treated as Markdown and converted to ADF. Example: '{\"worklog\": [{\"add\": {\"timeSpent\": \"1h\"}}]}'",
+            "type": "string"
+          }
+        },
+        "required": [
+          "issue_key",
+          "transition_id"
+        ],
+        "type": "object"
+      },
+      "hash": "161733a49a0574789b31a4df815f297d84dd0ae0888a93d2dd272d0d6e5d34ea"
+    },
+    {
+      "server": "jira",
+      "name": "jira_update_issue",
+      "visible_name": "jira_update_issue",
+      "description": "Update an issue and optionally transition, comment, and log work.\n\nArgs:\n    ctx: The FastMCP context.\n    issue_key: Jira issue key.\n    fields: Optional JSON string of fields to update. Text fields like\n        'description' use the markup format the parameter schema states. On\n        Jira Cloud only, use ``{\"parent\": null}`` to clear an issue's parent.\n        On Server/DC, update the Epic Link custom field directly, such as\n        ``{\"customfield_10014\": null}``.\n    additional_fields: Optional JSON string of additional fields. The same\n        Cloud-only parent clearing and Server/DC Epic Link guidance applies.\n    components: Comma-separated list of component names.\n    attachments: Optional JSON array string or comma-separated list of file paths.\n    attachments_base64: Optional JSON array string of {'filename',\n        'content_base64'} objects uploaded without server filesystem access.\n    transition: Optional transition name or ID.\n    comment: Optional issue comment, in the markup format the parameter schema states.\n    comment_visibility: Optional JSON string restricting comment visibility.\n    worklog: Optional time spent to log.\n    worklog_started: Optional ISO datetime when the worklog started.\n    return_fields: Fields to include in the returned issue. Comma-separated list to trim the response and save tokens, or '*all' (default) for the full issue.\n\nReturns:\n    JSON string representing the updated issue object and attachment results.\n\nRaises:\n    ValueError: If in read-only mode or Jira client unavailable, or invalid input.",
+      "input_schema": {
+        "properties": {
+          "issue_key": {
+            "description": "Jira issue key (e.g., 'PROJ-123', 'ACV2-642')",
+            "pattern": "^[A-Z][A-Z0-9_]+-\\d+(?:-\\d+)*$",
+            "type": "string"
+          },
+          "fields": {
+            "default": null,
+            "description": "JSON string of fields to update. For 'assignee', provide a string identifier (email, name, or accountId). For 'description', provide text in Markdown format; on Jira Cloud, use '{expand:Title}...{expand}' for a collapsible section and '{status:color=green|title=Done}' for an inline status lozenge. On Jira Cloud only, for 'parent', provide an issue key or {\"key\": \"PROJ-123\"} to set the parent, or null to clear it. On Server/DC, clear an Epic Link by updating its custom field directly, such as {\"customfield_10014\": null}. Example: '{\"assignee\": \"user@example.com\", \"summary\": \"New Summary\", \"description\": \"## Updated\\nMarkdown text\"}'",
+            "type": "string"
+          },
+          "additional_fields": {
+            "default": null,
+            "description": "(Optional) JSON string of additional fields to update. Use this for custom fields or more complex updates. Link to epic: {\"epicKey\": \"EPIC-123\"} or {\"epic_link\": \"EPIC-123\"}. On Jira Cloud, set a parent with {\"parent\": \"PROJ-123\"} and clear it with {\"parent\": null}. On Server/DC, clear an Epic Link by updating its custom field directly, such as {\"customfield_10014\": null}.",
+            "type": "string"
+          },
+          "components": {
+            "default": null,
+            "description": "(Optional) Comma-separated list of component names (e.g., 'Frontend,API')",
+            "type": "string"
+          },
+          "attachments": {
+            "default": null,
+            "description": "(Optional) JSON string array or comma-separated list of file paths to attach to the issue. Example: '/path/to/file1.txt,/path/to/file2.txt' or ['/path/to/file1.txt','/path/to/file2.txt']. Requires the server to be able to read the paths; for remote or containerized servers use 'attachments_base64' instead.",
+            "type": "string"
+          },
+          "attachments_base64": {
+            "default": null,
+            "description": "(Optional) JSON string array of files to attach as base64-encoded content, without the server reading from disk. Use this when the server cannot access host file paths (e.g. a remote or containerized MCP server). Each entry needs 'filename' and 'content_base64'. Example: '[{\"filename\": \"hello.txt\", \"content_base64\": \"SGVsbG8=\"}]'. Can be combined with 'attachments'.",
+            "type": "string"
+          },
+          "transition": {
+            "default": null,
+            "description": "(Optional) Transition name or ID. Transition names are resolved case-insensitively.",
+            "type": "string"
+          },
+          "comment": {
+            "default": null,
+            "description": "(Optional) Comment text in Markdown format.",
+            "type": "string"
+          },
+          "comment_visibility": {
+            "default": null,
+            "description": "(Optional) Comment visibility as a JSON string, for example '{\"type\":\"group\",\"value\":\"jira-users\"}'.",
+            "type": "string"
+          },
+          "worklog": {
+            "default": null,
+            "description": "(Optional) Time spent to log, such as '1h 30m'.",
+            "type": "string"
+          },
+          "worklog_started": {
+            "default": null,
+            "description": "(Optional) ISO datetime when the worklog started.",
+            "type": "string"
+          },
+          "return_fields": {
+            "default": "*all",
+            "description": "(Optional) Controls which fields of the updated issue are returned, to reduce response size and token usage. Defaults to '*all' (the complete issue, which can be very large). TOKEN-SAVING TIP: after an update you usually do NOT need the whole issue back. Pass a comma-separated list of just the field(s) you care about (e.g., 'summary,duedate'), or a single light field such as 'status' for a minimal confirmation - this can cut the response by thousands of tokens. The issue 'key' is always returned regardless. If you later need other fields, fetch them on demand with jira_get_issue (which also supports field filtering). Use '*all' only when you genuinely need the full updated issue.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "issue_key"
+        ],
+        "type": "object"
+      },
+      "hash": "b458ef9fda83da00fb5e62ce2f16f9690513c4fedcbad340e3beef09e3006aa8"
+    }
+  ]
+}

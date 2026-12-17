@@ -16,6 +16,7 @@ Checked 17 December 2026.
 | Ollama 0.40.22 | MIT [?] | Not checked today | We only run it |
 | `uv` 0.13.16 | MIT or Apache-2.0 [?] | Not checked today | We only run it |
 | `mock_servers/issues.py`, tasks in `tasks/dev/` | Our own work | Written in this repository | No restriction |
+| Tool definitions in `definitions/` (GitHub, Jira, Slack, Obsidian: MIT; Teams: Apache-2.0; filesystem: MIT or Apache-2.0) | Each its own | The licence file in each source repository, copied next to the definitions | Copy and publish with the notice kept. See `definitions/README.md` |
 
 All runtime dependencies are permissive. None is copyleft (GPL or AGPL), so publishing this code later is not restricted by them. Recheck with the command below after adding a dependency:
 

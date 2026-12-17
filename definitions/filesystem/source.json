@@ -1,0 +1,15 @@
+{
+  "server": "filesystem",
+  "repository": "https://github.com/modelcontextprotocol/servers",
+  "commit": "172e0d52ae4add9ce7bbade3bfa842fce34157ce",
+  "licence": "MIT or Apache-2.0 (per contribution; project in transition, see LICENSE)",
+  "licence_file": "LICENSE (copied from src/filesystem/LICENSE)",
+  "files": [
+    "src/filesystem/server.ts"
+  ],
+  "selection": "All 16 tools (default mode, not read-only).",
+  "method": "reconstructed",
+  "method_note": "zod schemas converted by scripts/extract_filesystem_ts.py following the rendering pinned in the server's own tests. Checked: read_text_file, read_file, edit_file and list_allowed_directories match __tests__/server-tools.test.ts exactly. Uncertain: directory_tree.depth (rendered as exclusiveMinimum 0 plus the safe-integer maximum; the test pins only exclusiveMinimum).",
+  "captured_on": "2026-12-17",
+  "captured_by": "Claude (read from GitHub at the pinned commit; no third-party code was run)"
+}

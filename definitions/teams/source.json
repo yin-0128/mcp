@@ -1,0 +1,16 @@
+{
+  "server": "teams",
+  "repository": "https://github.com/InditexTech/mcp-teams-server",
+  "commit": "cbadd878698c139d8fafc194995ddef5e20d6dd0",
+  "licence": "Apache-2.0",
+  "licence_file": "LICENSE (copied from LICENSE.txt) and NOTICE",
+  "files": [
+    "src/mcp_teams_server/__init__.py"
+  ],
+  "selection": "All 6 tools.",
+  "method": "rebuilt with the same SDK",
+  "method_note": "The server uses mcp==2.3.0 MCPServer, as we do. scripts/extract_definitions.py --mcpserver registers empty stubs with the same decorator arguments and parameters on our own MCPServer and lists them, so the schemas are what that SDK produces. Their function bodies are never run.",
+  "command": "uv run python -I scripts/extract_definitions.py __init__.py --mcpserver --const DEFAULT_MEMBER_PAGE_SIZE=100 --tools start_thread,update_thread,read_thread,list_threads,get_member_by_name,list_members",
+  "captured_on": "2026-12-17",
+  "captured_by": "Claude (read from GitHub at the pinned commit; no third-party code was run)"
+}

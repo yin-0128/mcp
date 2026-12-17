@@ -1,0 +1,15 @@
+{
+  "server": "slack",
+  "repository": "https://github.com/modelcontextprotocol/servers-archived",
+  "commit": "9be4674d1ddf8c469e6461a27a337eeb65f76c2e",
+  "licence": "MIT",
+  "licence_file": "LICENSE",
+  "files": [
+    "src/slack/index.ts"
+  ],
+  "selection": "All 8 tools.",
+  "method": "copied",
+  "method_note": "Static Tool object literals converted from TypeScript to JSON (keys quoted, trailing commas removed); no text changed. The repository is archived (read-only) since May 2025.",
+  "captured_on": "2026-12-17",
+  "captured_by": "Claude (read from GitHub at the pinned commit; no third-party code was run)"
+}

@@ -1,0 +1,420 @@
+{
+  "id": "906c8e86f9c2db24506d488a77e9fdb3fab53baf3923a301e30f838064097e20",
+  "servers": [
+    {
+      "name": "slack",
+      "source": "https://github.com/modelcontextprotocol/servers-archived (copied; see definitions/slack/source.json)",
+      "version": "9be4674d1ddf8c469e6461a27a337eeb65f76c2e",
+      "licence": "MIT",
+      "captured_on": "2026-12-17"
+    },
+    {
+      "name": "teams",
+      "source": "https://github.com/InditexTech/mcp-teams-server (rebuilt with the same SDK; see definitions/teams/source.json)",
+      "version": "cbadd878698c139d8fafc194995ddef5e20d6dd0",
+      "licence": "Apache-2.0",
+      "captured_on": "2026-12-17"
+    }
+  ],
+  "tools": [
+    {
+      "server": "slack",
+      "name": "slack_add_reaction",
+      "visible_name": "slack_add_reaction",
+      "description": "Add a reaction emoji to a message",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "channel_id": {
+            "type": "string",
+            "description": "The ID of the channel containing the message"
+          },
+          "timestamp": {
+            "type": "string",
+            "description": "The timestamp of the message to react to"
+          },
+          "reaction": {
+            "type": "string",
+            "description": "The name of the emoji reaction (without ::)"
+          }
+        },
+        "required": [
+          "channel_id",
+          "timestamp",
+          "reaction"
+        ]
+      },
+      "hash": "8fd2cdafe3f17c932ee1d7e6bd33dd209af0c9174b239c60807779944e45cb45"
+    },
+    {
+      "server": "slack",
+      "name": "slack_get_channel_history",
+      "visible_name": "slack_get_channel_history",
+      "description": "Get recent messages from a channel",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "channel_id": {
+            "type": "string",
+            "description": "The ID of the channel"
+          },
+          "limit": {
+            "type": "number",
+            "description": "Number of messages to retrieve (default 10)",
+            "default": 10
+          }
+        },
+        "required": [
+          "channel_id"
+        ]
+      },
+      "hash": "6e6683ba1403db804180e4452ab611f8d732d7dd0771ebfff0a28063c237f09b"
+    },
+    {
+      "server": "slack",
+      "name": "slack_get_thread_replies",
+      "visible_name": "slack_get_thread_replies",
+      "description": "Get all replies in a message thread",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "channel_id": {
+            "type": "string",
+            "description": "The ID of the channel containing the thread"
+          },
+          "thread_ts": {
+            "type": "string",
+            "description": "The timestamp of the parent message in the format '1234567890.123456'. Timestamps in the format without the period can be converted by adding the period such that 6 numbers come after it."
+          }
+        },
+        "required": [
+          "channel_id",
+          "thread_ts"
+        ]
+      },
+      "hash": "42ed5121ca23f7301d3b23bdc2d68aabe8db1c34b82ea751a3da447fc647ddbc"
+    },
+    {
+      "server": "slack",
+      "name": "slack_get_user_profile",
+      "visible_name": "slack_get_user_profile",
+      "description": "Get detailed profile information for a specific user",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "user_id": {
+            "type": "string",
+            "description": "The ID of the user"
+          }
+        },
+        "required": [
+          "user_id"
+        ]
+      },
+      "hash": "a7e730a762518807c6ecac2921aea195d89c008d711e63f062b46a903656a00e"
+    },
+    {
+      "server": "slack",
+      "name": "slack_get_users",
+      "visible_name": "slack_get_users",
+      "description": "Get a list of all users in the workspace with their basic profile information",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "cursor": {
+            "type": "string",
+            "description": "Pagination cursor for next page of results"
+          },
+          "limit": {
+            "type": "number",
+            "description": "Maximum number of users to return (default 100, max 200)",
+            "default": 100
+          }
+        }
+      },
+      "hash": "5b285be94b1095e7f28fd7244f7e7d910565df105a77b1e82815b34c04d23b2d"
+    },
+    {
+      "server": "slack",
+      "name": "slack_list_channels",
+      "visible_name": "slack_list_channels",
+      "description": "List public or pre-defined channels in the workspace with pagination",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "number",
+            "description": "Maximum number of channels to return (default 100, max 200)",
+            "default": 100
+          },
+          "cursor": {
+            "type": "string",
+            "description": "Pagination cursor for next page of results"
+          }
+        }
+      },
+      "hash": "e98197a117e95265dc74722629054ee8e1ae10eb47609431c86bab5e6ff3e2b4"
+    },
+    {
+      "server": "slack",
+      "name": "slack_post_message",
+      "visible_name": "slack_post_message",
+      "description": "Post a new message to a Slack channel",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "channel_id": {
+            "type": "string",
+            "description": "The ID of the channel to post to"
+          },
+          "text": {
+            "type": "string",
+            "description": "The message text to post"
+          }
+        },
+        "required": [
+          "channel_id",
+          "text"
+        ]
+      },
+      "hash": "a4929a84ea46193ed97c576277f136aa354ed45626e8d7ac172fa2c0a53caffa"
+    },
+    {
+      "server": "slack",
+      "name": "slack_reply_to_thread",
+      "visible_name": "slack_reply_to_thread",
+      "description": "Reply to a specific message thread in Slack",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "channel_id": {
+            "type": "string",
+            "description": "The ID of the channel containing the thread"
+          },
+          "thread_ts": {
+            "type": "string",
+            "description": "The timestamp of the parent message in the format '1234567890.123456'. Timestamps in the format without the period can be converted by adding the period such that 6 numbers come after it."
+          },
+          "text": {
+            "type": "string",
+            "description": "The reply text"
+          }
+        },
+        "required": [
+          "channel_id",
+          "thread_ts",
+          "text"
+        ]
+      },
+      "hash": "b7071ddf9737bd58fcf891ab2d085b316a1a6a5bb456cf21c5a9ef0d0d4ef2b9"
+    },
+    {
+      "server": "teams",
+      "name": "get_member_by_name",
+      "visible_name": "get_member_by_name",
+      "description": "Get a member by its name",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "description": "Member name",
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "get_member_by_nameArguments"
+      },
+      "hash": "a279f147e04ad67ab12c2220765b76f119a6d97957c9ebc8923b3a90fb3135fd"
+    },
+    {
+      "server": "teams",
+      "name": "list_members",
+      "visible_name": "list_members",
+      "description": "List all members in the team",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "page_size": {
+            "default": 100,
+            "description": "Number of members to retrieve per request",
+            "maximum": 100,
+            "minimum": 1,
+            "title": "Page Size",
+            "type": "integer"
+          }
+        },
+        "title": "list_membersArguments"
+      },
+      "hash": "4685a90d31a2c1491d6520f1d3ab9bbb2bd67e08084467067a5f17a5e95ad9a4"
+    },
+    {
+      "server": "teams",
+      "name": "list_threads",
+      "visible_name": "list_threads",
+      "description": "List threads in channel with pagination",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "default": 50,
+            "description": "Maximum number of items to retrieve or page size",
+            "maximum": 50,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Pagination cursor for the next page of results",
+            "title": "Cursor"
+          }
+        },
+        "title": "list_threadsArguments"
+      },
+      "hash": "67934f642b269caebf4b19a26222f266522da894c1bf9986a1addae7dfd3638b"
+    },
+    {
+      "server": "teams",
+      "name": "read_thread",
+      "visible_name": "read_thread",
+      "description": "Read replies in a thread",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "thread_id": {
+            "description": "The thread ID as a string in the format '1743086901347'",
+            "minLength": 1,
+            "title": "Thread Id",
+            "type": "string"
+          },
+          "limit": {
+            "default": 50,
+            "description": "Maximum number of replies to retrieve or page size",
+            "maximum": 50,
+            "minimum": 1,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "cursor": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Pagination cursor for the next page of results",
+            "title": "Cursor"
+          }
+        },
+        "required": [
+          "thread_id"
+        ],
+        "title": "read_threadArguments"
+      },
+      "hash": "5fc0ff50382e19115509ae5ed24af319c5818c0acbdc41ff9251387255b2b0f2"
+    },
+    {
+      "server": "teams",
+      "name": "start_thread",
+      "visible_name": "start_thread",
+      "description": "Start a new thread with a given title and content",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "description": "The thread title",
+            "minLength": 1,
+            "title": "Title",
+            "type": "string"
+          },
+          "content": {
+            "description": "The thread content",
+            "minLength": 1,
+            "title": "Content",
+            "type": "string"
+          },
+          "member_name": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Member name to mention in the thread",
+            "title": "Member Name"
+          }
+        },
+        "required": [
+          "title",
+          "content"
+        ],
+        "title": "start_threadArguments"
+      },
+      "hash": "6bf40dfe7d5c4e31bf136b884ca53ea9aed4919e69acf69ec0b9501bf1d51669"
+    },
+    {
+      "server": "teams",
+      "name": "update_thread",
+      "visible_name": "update_thread",
+      "description": "Update an existing thread with new content",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "thread_id": {
+            "description": "The thread ID as a string in the format '1743086901347'",
+            "minLength": 1,
+            "title": "Thread Id",
+            "type": "string"
+          },
+          "content": {
+            "description": "The content to update in the thread",
+            "minLength": 1,
+            "title": "Content",
+            "type": "string"
+          },
+          "member_name": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Member name to mention in the thread",
+            "title": "Member Name"
+          }
+        },
+        "required": [
+          "thread_id",
+          "content"
+        ],
+        "title": "update_threadArguments"
+      },
+      "hash": "b68efec33663668741938f7e80b5d33368f92bd35248f10eb46b13a25d6a65f1"
+    }
+  ]
+}

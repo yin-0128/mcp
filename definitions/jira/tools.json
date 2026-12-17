@@ -1,0 +1,436 @@
+[
+  {
+    "name": "jira_get_issue",
+    "description": "Get details of a specific Jira issue.\n\nIncludes Epic links and relationship information. Use the\n``include`` parameter to inline enrichments (remote_links,\ntransitions, watchers, changelog, comments, worklogs, epic_summary)\nso that separate tool calls are not needed. The ``epic_summary``\nsection only applies when the issue is an Epic and adds child-issue\naggregations (counts by status, assignee, and type, plus a\ncompletion percentage); it is aggregate-only unless\n``epic_summary_children`` is set.\n\nArgs:\n    ctx: The FastMCP context.\n    issue_key: Jira issue key.\n    fields: Comma-separated fields to return.\n    expand: Optional fields to expand.\n    comment_limit: Maximum number of comments.\n    properties: Issue properties to return.\n    update_history: Whether to update issue view history.\n    include: Comma-separated enrichment sections to inline.\n    epic_summary_children: Inline a compact child list with\n        ``epic_summary`` (aggregate-only by default).\n    max_epic_children: Cap on children aggregated for ``epic_summary``.\n    use_display_names: Opt into human-readable custom field keys.\n\nReturns:\n    JSON string representing the Jira issue object.\n\nRaises:\n    ValueError: If the Jira client is not configured.",
+    "input_schema": {
+      "properties": {
+        "issue_key": {
+          "description": "Jira issue key (e.g., 'PROJ-123', 'ACV2-642')",
+          "pattern": "^[A-Z][A-Z0-9_]+-\\d+(?:-\\d+)*$",
+          "type": "string"
+        },
+        "fields": {
+          "default": "assignee,created,description,issuetype,labels,priority,reporter,status,summary,updated,versions",
+          "description": "(Optional) Comma-separated list of fields to return (e.g., 'summary,status,customfield_10010'). You may also provide a single field as a string (e.g., 'duedate'). Use '*all' for all fields (including custom fields), or omit for essential fields only.",
+          "type": "string"
+        },
+        "expand": {
+          "default": null,
+          "description": "(Optional) Fields to expand. Examples: 'renderedFields' (for rendered content), 'transitions' (for available status transitions), 'changelog' (for history)",
+          "type": "string"
+        },
+        "comment_limit": {
+          "default": 10,
+          "description": "Maximum number of comments to include (0 or null for no comments)",
+          "maximum": 100,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "properties": {
+          "default": null,
+          "description": "(Optional) A comma-separated list of issue properties to return",
+          "type": "string"
+        },
+        "update_history": {
+          "default": true,
+          "description": "Whether to update the issue view history for the requesting user",
+          "type": "boolean"
+        },
+        "include": {
+          "default": null,
+          "description": "(Optional) Comma-separated sections to inline in the response, avoiding extra tool calls. Supported: all, remote_links, transitions, watchers, changelog, comments, worklogs, epic_summary. 'epic_summary' only applies when the issue is an Epic: it adds child-issue aggregations (counts by status, assignee, and type, plus a completion percentage). By default the summary is aggregate-only; set 'epic_summary_children=true' to also inline a compact child list. Note: transitions inlined via include are lightweight (no required_fields). Use jira_get_transitions with expand_fields=true for full field metadata.",
+          "type": "string"
+        },
+        "epic_summary_children": {
+          "default": false,
+          "description": "When true and 'epic_summary' is included on an Epic, also inline a compact list of child issues (key, status, assignee) alongside the aggregates. Ignored unless 'epic_summary' is requested and the issue is an Epic.",
+          "type": "boolean"
+        },
+        "max_epic_children": {
+          "default": 100,
+          "description": "Maximum number of child issues to aggregate for 'epic_summary' (1-500). If the cap is reached the summary sets 'truncated': true.",
+          "maximum": 500,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "use_display_names": {
+          "default": false,
+          "description": "When true, custom field keys in the output use human-readable display names (e.g. 'Story Points') instead of opaque IDs (e.g. 'customfield_10243'). The 'names' expansion is added automatically. Standard fields are unaffected.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "issue_key"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "jira_search",
+    "description": "Search Jira issues using JQL (Jira Query Language).\n\nArgs:\n    ctx: The FastMCP context.\n    jql: JQL query string.\n    fields: Comma-separated fields to return.\n    limit: Maximum number of results.\n    start_at: Starting index for pagination.\n    projects_filter: Comma-separated list of project keys to filter by.\n    expand: Optional fields to expand.\n    page_token: Pagination token from a previous search result (Cloud only).\n    use_display_names: Opt into human-readable custom field keys.\n\nReturns:\n    JSON string representing the search results including pagination info.",
+    "input_schema": {
+      "properties": {
+        "jql": {
+          "description": "JQL query string (Jira Query Language). Examples:\n- Find Epics: \"issuetype = Epic AND project = PROJ\"\n- Find issues in Epic: \"parent = PROJ-123\"\n- Find by status: \"status = 'In Progress' AND project = PROJ\"\n- Find by assignee: \"assignee = currentUser()\"\n- Find recently updated: \"updated >= -7d AND project = PROJ\"\n- Find by label: \"labels = frontend AND project = PROJ\"\n- Find by priority: \"priority = High AND project = PROJ\"",
+          "type": "string"
+        },
+        "fields": {
+          "default": "assignee,created,description,issuetype,labels,priority,reporter,status,summary,updated,versions",
+          "description": "(Optional) Comma-separated fields to return in the results. Use '*all' for all fields, or specify individual fields like 'summary,status,assignee,priority'",
+          "type": "string"
+        },
+        "limit": {
+          "default": 10,
+          "description": "Maximum number of results (1-50)",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "start_at": {
+          "default": 0,
+          "description": "Starting index for pagination (0-based)",
+          "minimum": 0,
+          "type": "integer"
+        },
+        "projects_filter": {
+          "default": null,
+          "description": "(Optional) Comma-separated list of project keys to filter results by. Overrides the environment variable JIRA_PROJECTS_FILTER if provided.",
+          "type": "string"
+        },
+        "expand": {
+          "default": null,
+          "description": "(Optional) fields to expand. Examples: 'renderedFields', 'transitions', 'changelog'",
+          "type": "string"
+        },
+        "page_token": {
+          "default": null,
+          "description": "(Optional) Pagination token from a previous search result. Cloud only — Server/DC uses start_at for pagination.",
+          "type": "string"
+        },
+        "use_display_names": {
+          "default": false,
+          "description": "When true, custom field keys in the output use human-readable display names (e.g. 'Story Points') instead of opaque IDs (e.g. 'customfield_10243'). The 'names' expansion is added automatically. Standard fields are unaffected.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "jql"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "jira_create_issue",
+    "description": "Create a new Jira issue with optional Epic link or parent for subtasks.\n\nArgs:\n    ctx: The FastMCP context.\n    project_key: The JIRA project key.\n    summary: Summary/title of the issue.\n    issue_type: Issue type (e.g., 'Task', 'Bug', 'Story', 'Epic', 'Subtask').\n    assignee: Assignee's user identifier (string): Email, display name, or account ID (e.g., 'user@example.com', 'John Doe', 'accountid:...').\n    description: Issue description, in the markup format the parameter schema states.\n    components: Comma-separated list of component names.\n    additional_fields: JSON string of additional fields.\n\nReturns:\n    JSON string representing the created issue object.\n\nRaises:\n    ValueError: If in read-only mode or Jira client is unavailable.",
+    "input_schema": {
+      "properties": {
+        "project_key": {
+          "description": "The JIRA project key (e.g. 'PROJ', 'DEV', 'ACV2'). This is the prefix of issue keys in your project. Never assume what it might be, always ask the user.",
+          "pattern": "^[A-Z][A-Z0-9_]+$",
+          "type": "string"
+        },
+        "summary": {
+          "description": "Summary/title of the issue",
+          "type": "string"
+        },
+        "issue_type": {
+          "description": "Issue type (e.g. 'Task', 'Bug', 'Story', 'Epic', 'Subtask'). The available types depend on your project configuration. For subtasks, use 'Subtask' (not 'Sub-task') and include parent in additional_fields.",
+          "type": "string"
+        },
+        "assignee": {
+          "default": null,
+          "description": "(Optional) Assignee's user identifier (string): Email, display name, or account ID (e.g., 'user@example.com', 'John Doe', 'accountid:...')",
+          "type": "string"
+        },
+        "description": {
+          "default": null,
+          "description": "Issue description in Markdown format. On Jira Cloud, use '{expand:Title}...{expand}' for a collapsible section and '{status:color=green|title=Done}' for an inline status lozenge.",
+          "type": "string"
+        },
+        "components": {
+          "default": null,
+          "description": "(Optional) Comma-separated list of component names to assign (e.g., 'Frontend,API')",
+          "type": "string"
+        },
+        "additional_fields": {
+          "default": null,
+          "description": "(Optional) JSON string of additional fields to set. Examples:\n- Set priority: {\"priority\": {\"name\": \"High\"}}\n- Add labels: {\"labels\": [\"frontend\", \"urgent\"]}\n- Link to parent (for any issue type): {\"parent\": \"PROJ-123\"}\n- Link to epic: {\"epicKey\": \"EPIC-123\"} or {\"epic_link\": \"EPIC-123\"}\n- Set Fix Version/s: {\"fixVersions\": [{\"id\": \"10020\"}]}\n- Custom fields: {\"customfield_10010\": \"value\"}",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project_key",
+        "summary",
+        "issue_type"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "jira_update_issue",
+    "description": "Update an issue and optionally transition, comment, and log work.\n\nArgs:\n    ctx: The FastMCP context.\n    issue_key: Jira issue key.\n    fields: Optional JSON string of fields to update. Text fields like\n        'description' use the markup format the parameter schema states. On\n        Jira Cloud only, use ``{\"parent\": null}`` to clear an issue's parent.\n        On Server/DC, update the Epic Link custom field directly, such as\n        ``{\"customfield_10014\": null}``.\n    additional_fields: Optional JSON string of additional fields. The same\n        Cloud-only parent clearing and Server/DC Epic Link guidance applies.\n    components: Comma-separated list of component names.\n    attachments: Optional JSON array string or comma-separated list of file paths.\n    attachments_base64: Optional JSON array string of {'filename',\n        'content_base64'} objects uploaded without server filesystem access.\n    transition: Optional transition name or ID.\n    comment: Optional issue comment, in the markup format the parameter schema states.\n    comment_visibility: Optional JSON string restricting comment visibility.\n    worklog: Optional time spent to log.\n    worklog_started: Optional ISO datetime when the worklog started.\n    return_fields: Fields to include in the returned issue. Comma-separated list to trim the response and save tokens, or '*all' (default) for the full issue.\n\nReturns:\n    JSON string representing the updated issue object and attachment results.\n\nRaises:\n    ValueError: If in read-only mode or Jira client unavailable, or invalid input.",
+    "input_schema": {
+      "properties": {
+        "issue_key": {
+          "description": "Jira issue key (e.g., 'PROJ-123', 'ACV2-642')",
+          "pattern": "^[A-Z][A-Z0-9_]+-\\d+(?:-\\d+)*$",
+          "type": "string"
+        },
+        "fields": {
+          "default": null,
+          "description": "JSON string of fields to update. For 'assignee', provide a string identifier (email, name, or accountId). For 'description', provide text in Markdown format; on Jira Cloud, use '{expand:Title}...{expand}' for a collapsible section and '{status:color=green|title=Done}' for an inline status lozenge. On Jira Cloud only, for 'parent', provide an issue key or {\"key\": \"PROJ-123\"} to set the parent, or null to clear it. On Server/DC, clear an Epic Link by updating its custom field directly, such as {\"customfield_10014\": null}. Example: '{\"assignee\": \"user@example.com\", \"summary\": \"New Summary\", \"description\": \"## Updated\\nMarkdown text\"}'",
+          "type": "string"
+        },
+        "additional_fields": {
+          "default": null,
+          "description": "(Optional) JSON string of additional fields to update. Use this for custom fields or more complex updates. Link to epic: {\"epicKey\": \"EPIC-123\"} or {\"epic_link\": \"EPIC-123\"}. On Jira Cloud, set a parent with {\"parent\": \"PROJ-123\"} and clear it with {\"parent\": null}. On Server/DC, clear an Epic Link by updating its custom field directly, such as {\"customfield_10014\": null}.",
+          "type": "string"
+        },
+        "components": {
+          "default": null,
+          "description": "(Optional) Comma-separated list of component names (e.g., 'Frontend,API')",
+          "type": "string"
+        },
+        "attachments": {
+          "default": null,
+          "description": "(Optional) JSON string array or comma-separated list of file paths to attach to the issue. Example: '/path/to/file1.txt,/path/to/file2.txt' or ['/path/to/file1.txt','/path/to/file2.txt']. Requires the server to be able to read the paths; for remote or containerized servers use 'attachments_base64' instead.",
+          "type": "string"
+        },
+        "attachments_base64": {
+          "default": null,
+          "description": "(Optional) JSON string array of files to attach as base64-encoded content, without the server reading from disk. Use this when the server cannot access host file paths (e.g. a remote or containerized MCP server). Each entry needs 'filename' and 'content_base64'. Example: '[{\"filename\": \"hello.txt\", \"content_base64\": \"SGVsbG8=\"}]'. Can be combined with 'attachments'.",
+          "type": "string"
+        },
+        "transition": {
+          "default": null,
+          "description": "(Optional) Transition name or ID. Transition names are resolved case-insensitively.",
+          "type": "string"
+        },
+        "comment": {
+          "default": null,
+          "description": "(Optional) Comment text in Markdown format.",
+          "type": "string"
+        },
+        "comment_visibility": {
+          "default": null,
+          "description": "(Optional) Comment visibility as a JSON string, for example '{\"type\":\"group\",\"value\":\"jira-users\"}'.",
+          "type": "string"
+        },
+        "worklog": {
+          "default": null,
+          "description": "(Optional) Time spent to log, such as '1h 30m'.",
+          "type": "string"
+        },
+        "worklog_started": {
+          "default": null,
+          "description": "(Optional) ISO datetime when the worklog started.",
+          "type": "string"
+        },
+        "return_fields": {
+          "default": "*all",
+          "description": "(Optional) Controls which fields of the updated issue are returned, to reduce response size and token usage. Defaults to '*all' (the complete issue, which can be very large). TOKEN-SAVING TIP: after an update you usually do NOT need the whole issue back. Pass a comma-separated list of just the field(s) you care about (e.g., 'summary,duedate'), or a single light field such as 'status' for a minimal confirmation - this can cut the response by thousands of tokens. The issue 'key' is always returned regardless. If you later need other fields, fetch them on demand with jira_get_issue (which also supports field filtering). Use '*all' only when you genuinely need the full updated issue.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "issue_key"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "jira_add_comment",
+    "description": "Add a comment to a Jira issue.\n\nArgs:\n    ctx: The FastMCP context.\n    issue_key: Jira issue key.\n    body: Comment text, in the markup format the parameter schema states.\n    visibility: (Optional) Comment visibility as JSON string.\n    public: (Optional) For JSM requests. True = customer-visible,\n        False = internal/agent-only. Uses ServiceDesk API; on an\n        issue that is not a JSM customer request the ordinary\n        comment path is used, with an internal-note property for\n        False (and for an omitted value in an internal-only project,\n        where True is refused).\n\nReturns:\n    JSON string representing the added comment object.\n\nRaises:\n    ValueError: If in read-only mode, Jira client unavailable, or\n        the issue's project is listed in JIRA_INTERNAL_ONLY_PROJECTS\n        and public is not exactly False.",
+    "input_schema": {
+      "properties": {
+        "issue_key": {
+          "description": "Jira issue key (e.g., 'PROJ-123', 'ACV2-642')",
+          "pattern": "^[A-Z][A-Z0-9_]+-\\d+(?:-\\d+)*$",
+          "type": "string"
+        },
+        "body": {
+          "description": "Comment text in Markdown format",
+          "type": "string"
+        },
+        "visibility": {
+          "default": null,
+          "description": "(Optional) Comment visibility as JSON string (e.g. '{\"type\":\"group\",\"value\":\"jira-users\"}')",
+          "type": "string"
+        },
+        "public": {
+          "default": null,
+          "description": "(Optional) For JSM customer requests. Set to true for customer-visible comment, false for internal agent-only comment. Posted via the ServiceDesk API as a raw string; Jira Cloud renders it server-side and stores ADF (markdown observed to render on Cloud, without the client-side markdown-to-ADF guarantees of the regular comment path). Cannot be combined with visibility on a request. On an issue that is not a JSM customer request (e.g. a plain Jira Task) an ordinary comment is posted; false also marks it internal (comment property sd.public.comment), so it stays internal if the issue later becomes a request, unless visibility is also set, which then applies instead. If the issue's project is listed in JIRA_INTERNAL_ONLY_PROJECTS, only public=false is accepted on a request — public=true or omitting this field is rejected; on a non-request there, public=true is rejected too and omitting it marks the comment internal.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "issue_key",
+        "body"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "jira_edit_comment",
+    "description": "Edit an existing comment on a Jira issue.\n\nArgs:\n    ctx: The FastMCP context.\n    issue_key: Jira issue key.\n    comment_id: The ID of the comment to edit.\n    body: Updated comment text, in the markup format the parameter schema states.\n    visibility: (Optional) Comment visibility as JSON string.\n\nReturns:\n    JSON string representing the updated comment object.\n\nRaises:\n    ValueError: If in read-only mode, Jira client unavailable, or\n        the issue's project is listed in JIRA_INTERNAL_ONLY_PROJECTS\n        and the target comment is currently public (customer-visible)\n        — editing public comments there is blocked server-side.",
+    "input_schema": {
+      "properties": {
+        "issue_key": {
+          "description": "Jira issue key (e.g., 'PROJ-123', 'ACV2-642')",
+          "pattern": "^[A-Z][A-Z0-9_]+-\\d+(?:-\\d+)*$",
+          "type": "string"
+        },
+        "comment_id": {
+          "description": "The ID of the comment to edit",
+          "pattern": "^\\d+$",
+          "type": "string"
+        },
+        "body": {
+          "description": "Updated comment text in Markdown format",
+          "type": "string"
+        },
+        "visibility": {
+          "default": null,
+          "description": "(Optional) Comment visibility as JSON string (e.g. '{\"type\":\"group\",\"value\":\"jira-users\"}')",
+          "type": "string"
+        }
+      },
+      "required": [
+        "issue_key",
+        "comment_id",
+        "body"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "jira_transition_issue",
+    "description": "Transition a Jira issue to a new status.\n\nArgs:\n    ctx: The FastMCP context.\n    issue_key: Jira issue key.\n    transition_id: ID or name of the transition.\n    fields: Optional JSON string of fields to update during transition.\n    comment: Optional transition comment, in the markup format the parameter schema states.\n    update_data: Optional JSON string of Jira update operations\n        (e.g., worklog) for the transition.\n\nReturns:\n    JSON string representing the updated issue object.\n\nRaises:\n    ValueError: If required fields missing, invalid input, in read-only mode,\n        Jira client unavailable, or a comment is provided for an issue whose\n        project is listed in JIRA_INTERNAL_ONLY_PROJECTS.",
+    "input_schema": {
+      "properties": {
+        "issue_key": {
+          "description": "Jira issue key (e.g., 'PROJ-123', 'ACV2-642')",
+          "pattern": "^[A-Z][A-Z0-9_]+-\\d+(?:-\\d+)*$",
+          "type": "string"
+        },
+        "transition_id": {
+          "description": "ID or name of the transition to perform (case-insensitive name match, e.g. 'In Progress', 'Done'). Use the jira_get_transitions tool first to see the available transitions for the issue. Example values: '11', '21', '31', 'In Progress'",
+          "type": "string"
+        },
+        "fields": {
+          "default": null,
+          "description": "(Optional) JSON string of fields to update during the transition. Some transitions require specific fields to be set (e.g., resolution). Example: '{\"resolution\": {\"name\": \"Fixed\"}}'",
+          "type": "string"
+        },
+        "comment": {
+          "default": null,
+          "description": "(Optional) Comment to add during the transition in Markdown format. This will be visible in the issue history. Rejected for projects listed in JIRA_INTERNAL_ONLY_PROJECTS (a transition comment may be customer-visible on JSM and cannot be forced internal): transition without a comment, then post an internal note with jira_add_comment(public=false). On Jira Cloud, the workflow transition's screen must include a Comment field; if Jira omits the comment, add it separately with jira_add_comment.",
+          "type": "string"
+        },
+        "update_data": {
+          "default": null,
+          "description": "(Optional) JSON string of Jira update operations to include in the transition. Use this for worklogs and other transition-time operations. On Jira Cloud, text in comment bodies and worklog comments is treated as Markdown and converted to ADF. Example: '{\"worklog\": [{\"add\": {\"timeSpent\": \"1h\"}}]}'",
+          "type": "string"
+        }
+      },
+      "required": [
+        "issue_key",
+        "transition_id"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "jira_get_transitions",
+    "description": "Get available status transitions for a Jira issue.\n\nArgs:\n    ctx: The FastMCP context.\n    issue_key: Jira issue key.\n    expand_fields: Whether to include required field metadata.\n\nReturns:\n    JSON string representing a list of available transitions.",
+    "input_schema": {
+      "properties": {
+        "issue_key": {
+          "description": "Jira issue key (e.g., 'PROJ-123', 'ACV2-642')",
+          "pattern": "^[A-Z][A-Z0-9_]+-\\d+(?:-\\d+)*$",
+          "type": "string"
+        },
+        "expand_fields": {
+          "default": false,
+          "description": "Whether to expand transition field metadata. When true, requests required field details (allowed values, schema) for each transition. Defaults to false (lightweight).",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "issue_key"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "jira_get_project_issues",
+    "description": "Get all issues for a specific Jira project.\n\nArgs:\n    ctx: The FastMCP context.\n    project_key: The project key.\n    limit: Maximum number of results.\n    start_at: Starting index for pagination.\n\nReturns:\n    JSON string representing the search results including pagination info.",
+    "input_schema": {
+      "properties": {
+        "project_key": {
+          "description": "Jira project key (e.g., 'PROJ', 'ACV2')",
+          "pattern": "^[A-Z][A-Z0-9_]+$",
+          "type": "string"
+        },
+        "limit": {
+          "default": 10,
+          "description": "Maximum number of results (1-50)",
+          "maximum": 50,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "start_at": {
+          "default": 0,
+          "description": "Starting index for pagination (0-based)",
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "project_key"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "jira_get_project_issue_types",
+    "description": "Get available issue types for a Jira project.\n\nReturns the list of issue types (Bug, Task, Story, Epic, etc.) that can\nbe created in the specified project. Use the returned issue type IDs with\nget_create_fields to discover what fields each type requires.\n\nArgs:\n    ctx: The FastMCP context.\n    project_key: The project key.\n\nReturns:\n    JSON string with list of issue types (id, name, description, subtask).",
+    "input_schema": {
+      "properties": {
+        "project_key": {
+          "description": "Jira project key (e.g., 'PROJ', 'JTEST')",
+          "pattern": "^[A-Z][A-Z0-9_]+$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "project_key"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "jira_search_fields",
+    "description": "Search Jira fields by keyword with fuzzy match.\n\nArgs:\n    ctx: The FastMCP context.\n    keyword: Keyword for fuzzy search.\n    limit: Maximum number of results.\n    refresh: Whether to force refresh the field list.\n\nReturns:\n    JSON string representing a list of matching field definitions.",
+    "input_schema": {
+      "properties": {
+        "keyword": {
+          "default": "",
+          "description": "Keyword for fuzzy search. If left empty, lists the first 'limit' available fields in their default order.",
+          "type": "string"
+        },
+        "limit": {
+          "default": 10,
+          "description": "Maximum number of results",
+          "minimum": 1,
+          "type": "integer"
+        },
+        "refresh": {
+          "default": false,
+          "description": "Whether to force refresh the field list",
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    }
+  }
+]
