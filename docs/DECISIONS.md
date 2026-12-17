@@ -23,6 +23,7 @@ Entries 1–10 are starting proposals from the research phase. Change any you di
 | 15 | 2026-12-17 | Mock servers record their own crashes, which become `infrastructure_error`, separate from tool errors meant for the model | The SDK returns both as `is_error=True`, so the result alone cannot tell a harness bug from a model mistake |
 | 16 | 2026-12-17 | A resumed run must use the same configuration (model digest, settings, toolset, tasks, seed, prompt); otherwise it is refused | Mixing configurations in one results file would silently corrupt a comparison |
 | 17 | 2026-12-17 | Thinking is off by default (`--think` to turn on), and is recorded | Thinking multiplies time per trial. Whether to use it is open; decide before the gate runs |
+| 18 | 2026-12-17 | Milestone 2 uses three server pairs: GitHub issues vs Jira, Slack vs Teams, Obsidian vs filesystem | Chosen by you from `server-pairs.md`. All are MIT or Apache-2.0, and each has overlap a careful person can still resolve |
 
 ## Facts observed on this machine (17 Dec 2026, by Claude, read-only)
 
@@ -48,6 +49,5 @@ Found while reviewing it on 17 Dec 2026. Nothing has been changed; the file is y
 
 - Which local model, and at what exact version? See the measurements above before choosing.
 - Which small cloud model, and what spending limit?
-- Which real servers provide natural overlap under a licence that allows republishing their definitions?
 - Who can be the second labeller?
 - What should the project be called?
