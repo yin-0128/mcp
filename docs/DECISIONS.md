@@ -66,6 +66,35 @@ Mock problems seen in the raw outputs, **fixed 21 Dec 2026** (with tests; tool d
 - Practice mock: a search needed every word and returned blank text when nothing matched. It now ranks by matching words and returns an explicit empty list. All four `issues-comment-01` failures began with this; not rerun on the model yet.
 - Jira mock: `labels` given as plain text was split into single letters. An earlier note here said real Jira would refuse such text; that was wrong. The pinned server source reads it as a comma-separated list, and the mock now does the same. Seen once (`jira-label-01`); that trial fails either way, because it dropped the existing label.
 
+## Base success (measured 22 Dec 2026, by Claude)
+
+40 verified tasks x 5 repeats, each task seeing only its own app's tools (`--condition base`). `qwen3:8b`, 24K context, temperature 0.7, seed 1, thinking off, code `f72a38c`, no other model loaded, no infrastructure errors. Raw records: `results/base-qwen3-8b-24k-*.jsonl`. Intervals: 95%, bootstrap over tasks, 10,000 resamples (one-off script, not yet tested code in the workbench).
+
+| Tasks | Success | Rate | 95% interval |
+|---|---|---|---|
+| Slack/Teams | 30/65 | 46.2% | 23-69% |
+| GitHub/Jira | 52/70 | 74.3% | 51-93% |
+| Obsidian/filesystem | 45/65 | 69.2% | 46-91% |
+| **All** | **127/200** | **63.5%** | **49-78%** |
+
+By kind: no tool 30/30, one tool 61/75, several acceptable 27/40, multi-step 9/55. Mean 10.0 s per trial.
+
+- The overall rate is inside the 60-95% base check, near its lower edge; the interval reaches below it.
+- 23 tasks passed 5 of 5 and 12 passed 0 of 5. A task at 0 of 5 cannot show harm from added tools.
+- Most failures come from guessing an ID, channel, path or heading instead of looking it up.
+
+**Four of the 127 passes are false.** Every passing trial that called a tool was replayed on the mock and its real change read:
+
+- `obs-daily-01` (3 passes): the line went into the note's frontmatter, not its body.
+- `obs-task-01` (1 pass): a ticked copy was added above the original, which stayed unticked.
+
+Both checks only ask whether the note contains some text. Counted as failures: 123/200 (61.5%) overall, 41/65 (63.1%) for Obsidian/filesystem. The table keeps the recorded outcomes. Stricter checks change verified tasks, so the owner must approve them again.
+
+Mock behaviour to settle before the gate run (not changed; results above are as measured):
+
+- Slack: posting to a channel by name (`#random`) is refused. Slack's `chat.postMessage` documentation accepts public channel names. All 5 `slack-random-01` failures are this. `slack-welcome-01` also used names, but wrote a placeholder instead of the person's name.
+- Obsidian: paths are case-sensitive, so `Reading List.md` created a second note next to `Reading list.md` in `obs-reading-01`. A vault on Windows or macOS would normally open the existing note; on Linux it would not.
+
 ## Gaps in `EXPERIMENTS.md` to settle before it is LOCKED
 
 Found while reviewing it on 17 Dec 2026. Nothing has been changed; the file is yours to edit. The sample-size table and the trial budget arithmetic were rechecked and are correct.
