@@ -57,7 +57,7 @@ Work on one milestone at a time. Tick a box only when the check has actually pas
 
 **Accepted when**
 
-- [ ] Base success on the local model is between 60% and 95%
+- [x] Base success on the local model is between 60% and 95% (66.5% over all pairs, 95% interval 52-80%; `DECISIONS.md` row 30)
 - [ ] A planted near-duplicate produces a measurable drop, which shows the harness can detect harm
 - [ ] `EXPERIMENTS.md` is marked LOCKED and committed
 
