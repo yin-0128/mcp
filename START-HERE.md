@@ -23,7 +23,7 @@ This file is for you, not for Claude Code.
 
 ## Where the project stands (22 Dec 2026)
 
-Sessions 1 to 3 below are done, except for your own tasks. Your next step is to read `docs/EXPERIMENTS.md` and lock it; then use the prompt for session 4. `docs/PLAN.md` lists what is waiting for you.
+Sessions 1 to 3 below are done, except for your own tasks. `docs/EXPERIMENTS.md` is locked. Your next step is the prompt for session 4. `docs/PLAN.md` lists what is waiting for you.
 
 ## Prompts to paste
 

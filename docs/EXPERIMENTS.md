@@ -1,6 +1,6 @@
 # Experiment Protocol
 
-**Status: DRAFT.** Before the first gate run, review this file, change the status to LOCKED with a date, and commit it. After that, changes go in the log at the bottom with a reason. Old results keep the old rules.
+**Status: LOCKED, 22 Dec 2026.** Before the first gate run, review this file, change the status to LOCKED with a date, and commit it. After that, changes go in the log at the bottom with a reason. Old results keep the old rules.
 
 The thresholds here are judgement calls, not published standards. Their value comes from being fixed *before* the data exists.
 

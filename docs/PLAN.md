@@ -1,6 +1,6 @@
 # Project Plan
 
-**Current milestone: 2, last step** (updated 22 Dec 2026)
+**Current milestone: 3, gate 2 not started** (updated 22 Dec 2026; the rules are locked. One milestone 2 item is still open: the second labeller)
 
 Work on one milestone at a time. Tick a box only when the check has actually passed.
 
@@ -12,10 +12,9 @@ Work on one milestone at a time. Tick a box only when the check has actually pas
 
 **Next steps, in order**
 
-1. You read `EXPERIMENTS.md` once more and lock it: change the status line to LOCKED with the date.
-2. Claude proposes the exact gate 2 commands, and you approve them.
-3. Gate 2 runs, about 1.5 hours on this machine.
-4. We stop and decide.
+1. Claude proposes the exact gate 2 commands, and you approve them.
+2. Gate 2 runs, about 1.5 hours on this machine.
+3. We stop and decide.
 
 ## What counts as success
 
@@ -45,7 +44,6 @@ Only a person can do these. The last column is the latest useful moment.
 
 | Task | Needed by |
 |---|---|
-| Lock `EXPERIMENTS.md` | Before gate 2 |
 | Read some raw outputs yourself: the 15 practice trials, then a few gate trials | Before you trust gate 2 |
 | Second labeller for about 30 tasks, or relabel them yourself from 5 Jan 2027 | Before publishing |
 | Try MCPJam and mcp-tef on one multi-server failure each | Before milestone 4: it is the check that nobody has built this |
@@ -105,7 +103,7 @@ Only a person can do these. The last column is the latest useful moment.
 
 - [x] Base success on the local model is between 60% and 95% (66.5% over all pairs, 95% interval 52-80%; `DECISIONS.md` row 30)
 - [x] A planted near-duplicate produces a measurable drop, which shows the harness can detect harm (40 points, 95% interval 8-73; `docs/near-duplicate-test.md`)
-- [ ] `EXPERIMENTS.md` is marked LOCKED and committed
+- [x] `EXPERIMENTS.md` is marked LOCKED and committed (by you, 22 Dec 2026)
 
 ---
 
