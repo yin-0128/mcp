@@ -53,7 +53,7 @@ Work on one milestone at a time. Tick a box only when the check has actually pas
 - [ ] Every task checked and marked verified **by me**
 - [ ] A second person has labelled about 30 tasks independently, with agreement recorded. If nobody is available, I relabel them after two weeks and say so
 - [x] Planted faults covering every type in `EXPERIMENTS.md` (Slack/Teams, `docs/planted-faults.md`; coverage is tested)
-- [ ] Paired comparison with a confidence interval, tested against known values
+- [x] Paired comparison with a confidence interval, tested against known values (`workbench compare`, `tests/test_compare.py`)
 
 **Accepted when**
 

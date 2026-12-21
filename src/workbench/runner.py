@@ -370,6 +370,15 @@ def config_fingerprint(
     )
 
 
+def refuse_hidden_faults(faults: list[str], task: Task, visible: set[str]) -> None:
+    """A fault whose changed tools are all hidden would test nothing while looking like a run."""
+    for fault in map(planted.load_fault, faults):
+        changed = {f"{planted.PLANTED}/{t.name}" for t in fault.add_tools}
+        changed |= {o.tool for o in fault.override_tools}
+        if not changed & visible:
+            raise StopRun(f"{fault.id} changes only tools that {task.id} does not see")
+
+
 async def run(
     tasks: list[Task],
     model: ModelClient,
@@ -388,6 +397,7 @@ async def run(
     # Refuse oversized toolsets before any model call.
     for task in tasks:
         tools = arrange(snapshot, cfg.condition, task, 0)
+        refuse_hidden_faults(cfg.faults, task, {t.key for t in tools})
         check_fit(tools, SYSTEM_PROMPT, task.prompt, cfg.num_ctx, cfg.reply_tokens, cfg.step_limit)
 
     existing = read_records(cfg.results_path)

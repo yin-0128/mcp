@@ -32,6 +32,8 @@ uv run workbench snapshot --server slack-teams --tasks tasks/dev/slack-teams --o
 uv run workbench run ... --fault st-01-near-duplicate-slack [--fault st-06-filler]
 ```
 
+Planted tools are shown in both conditions (`--condition base` and `added`). A fault that only changes tools the task cannot see, such as a Teams override in a Slack base run, is refused.
+
 Faults can be combined. A fault for another pair, an added name that is already in use, and an override of an unknown tool are all refused. Only mocks built on the copied-definitions pattern support faults (slack-teams, github-jira, obsidian-filesystem); the milestone 1 `issues` mock does not.
 
 ## Slack/Teams pair

@@ -33,12 +33,18 @@ BASE_SERVER = {
 }
 
 
+# Server name of planted tools (mock_servers/planted.py). They are part of the fault being
+# tested, so every condition shows them.
+PLANTED = "planted"
+
+
 class InvalidToolset(ValueError):
     pass
 
 
 class Condition(BaseModel):
-    # base: only the tools of the task's own server. added: every tool in the snapshot.
+    # base: only the tools of the task's own server, plus any planted ones.
+    # added: every tool in the snapshot.
     name: Literal["base", "added"] = "added"
 
 
@@ -56,9 +62,9 @@ def arrange(snapshot: Snapshot, condition: Condition, task: Task, seed: int) -> 
     tools = list(snapshot.tools)
     if condition.name == "base":
         server = BASE_SERVER.get(task.family)
-        tools = [t for t in tools if t.server == server]
-        if not tools:
+        if not any(t.server == server for t in tools):
             raise InvalidToolset(f"{task.id}: no base server for family {task.family!r}")
+        tools = [t for t in tools if t.server in (server, PLANTED)]
 
     names = [t.visible_name for t in tools]
     bad = [n for n in names if not VALID_TOOL_NAME.match(n)]
@@ -71,6 +77,11 @@ def arrange(snapshot: Snapshot, condition: Condition, task: Task, seed: int) -> 
         raise InvalidToolset(f"Two visible tools share a name: {dupes}. Give them prefixes.")
 
     # Sort first so the result depends only on the seed, not on input order.
+    # Planted tools go in last, so the real tools keep the order they have without the fault.
     tools.sort(key=lambda t: t.key)
-    random.Random(seed).shuffle(tools)
-    return tools
+    ordered = [t for t in tools if t.server != PLANTED]
+    rng = random.Random(seed)
+    rng.shuffle(ordered)
+    for tool in (t for t in tools if t.server == PLANTED):
+        ordered.insert(rng.randint(0, len(ordered)), tool)
+    return ordered

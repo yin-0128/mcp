@@ -1,4 +1,4 @@
-"""Command line: `workbench snapshot`, `workbench run`, `workbench summary`."""
+"""Command line: `workbench snapshot`, `workbench run`, `workbench summary`, `workbench compare`."""
 
 from __future__ import annotations
 
@@ -12,6 +12,8 @@ import anyio
 import typer
 
 from workbench.budget import ToolsetTooLarge
+from workbench.compare import NotComparable
+from workbench.compare import compare as compare_records
 from workbench.conditions import Condition, InvalidToolset
 from workbench.models.base import ModelUnavailable
 from workbench.models.ollama import OllamaClient, OllamaSettings
@@ -53,6 +55,7 @@ def run_cmd(
         ..., help="base: only the task's own app. added: both apps of the pair. Required, recorded"
     ),
     tasks: Path = typer.Option(Path("tasks/dev")),
+    task: list[str] = typer.Option([], help="Run only this task id (repeatable)"),
     repeats: int = typer.Option(5),
     seed: int = typer.Option(..., help="Run seed. Required, recorded"),
     run_id: str = typer.Option(None, help="Reuse an id to resume a stopped run"),
@@ -71,6 +74,12 @@ def run_cmd(
     except UnverifiedTasks as exc:
         typer.echo(f"Refused: {exc}", err=True)
         raise typer.Exit(2) from exc
+    unknown = sorted(set(task) - {t.id for t in task_list})
+    if unknown:
+        typer.echo(f"Refused: no such task in {tasks}: {unknown}", err=True)
+        raise typer.Exit(2)
+    if task:
+        task_list = [t for t in task_list if t.id in task]
     rid = run_id or new_run_id()
     cfg = RunConfig(
         run_id=rid,
@@ -140,6 +149,37 @@ def summary(results: Path) -> None:
             f"Skipped {len(cut)} line(s) cut short by a crash (lines {cut}); rerun, not lost."
         )
     typer.echo(json.dumps(dict(counts)))
+
+
+@app.command()
+def compare(
+    before: list[Path] = typer.Option(..., help="Results file of the first condition (repeatable)"),
+    after: list[Path] = typer.Option(..., help="Results file of the second (repeatable)"),
+) -> None:
+    """Drop in success from BEFORE to AFTER on the same tasks, with a 95% interval over tasks."""
+    left = [r for f in before for r in read_records(f)]
+    right = [r for f in after for r in read_records(f)]
+    try:
+        c = compare_records(left, right)
+    except NotComparable as exc:
+        typer.echo(f"Refused: {exc}", err=True)
+        raise typer.Exit(2) from exc
+    if any(r.get("fake") for r in left):
+        typer.echo("FAKE MODEL: these numbers test the code only and are not findings.")
+    for r in c.tasks:
+        typer.echo(
+            f"{r.task_id:24} {r.before:6.0%} -> {r.after:6.0%}  "
+            f"({r.trials} per side, decoy called in {r.decoy_trials})"
+        )
+    typer.echo(f"success {c.before:.1%} -> {c.after:.1%}")
+    typer.echo(
+        f"drop {c.drop * 100:.1f} points, 95% interval {c.low * 100:.1f} to {c.high * 100:.1f} "
+        f"(bootstrap over {len(c.tasks)} tasks)"
+    )
+    typer.echo(
+        f"failed after: {c.failed_after}, of which called a decoy: {c.failed_after_with_decoy}"
+    )
+    typer.echo(f"infrastructure errors, not counted: {c.infrastructure_errors}")
 
 
 if __name__ == "__main__":
