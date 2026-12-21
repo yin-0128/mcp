@@ -97,6 +97,8 @@ Mock behaviour changed on 22 Dec 2026, after the run (the results above are as m
 
 Replaying the recorded tool calls of all 200 trials through the changed mocks and checks (no model involved) gives Slack/Teams 36/65, GitHub/Jira 52/70 and Obsidian/filesystem 45/65. Ten failures become passes (`slack-random-01` 5, `slack-welcome-01` 1, `obs-reading-01` 4) and the four false passes become failures. This is not a new measurement: the model never saw the changed replies. A rerun of the two affected pairs replaces it.
 
+**Slack/Teams rerun (22 Dec 2026, code 8e211ab, `results/base2-qwen3-8b-24k-slack-teams.jsonl`):** 36/65 = 55.4% (95% interval 31-78%, tasks resampled), against 30/65 = 46.2% (23-69%) before. Change: +9.2 points (0 to 26). Only `slack-random-01` (0/5 to 5/5) and `slack-welcome-01` (0/5 to 1/5) changed. Same settings and same seeds as the first run, so this confirms the effect of the fix but is not an independent second estimate. No infrastructure errors, no other model loaded. The rate is below the 60-95% target, and the interval includes 60%. The five tasks at 0/5 fail mostly because the model invents a message or thread ID instead of looking it up. The Obsidian/filesystem rerun is still to do: two of its tasks wait for the owner's approval.
+
 ## Gaps in `EXPERIMENTS.md` to settle before it is LOCKED
 
 Found while reviewing it on 17 Dec 2026. Nothing has been changed; the file is yours to edit. The sample-size table and the trial budget arithmetic were rechecked and are correct.
