@@ -165,8 +165,8 @@
       "value": "Backend items are in"
     }
   ],
-  "verified": false,
-  "verified_by": null,
-  "verified_on": null,
+  "verified": true,
+  "verified_by": "yin-0128",
+  "verified_on": "2026-12-22",
   "notes": "Draft by Claude. Case: base Teams, added Slack. Cue for the right system: no system named; only Teams threads have titles. State rules: docs/mock-slack-teams.md."
 }

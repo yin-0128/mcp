@@ -342,8 +342,8 @@
   "acceptable_tools": [],
   "required_arguments": [],
   "expected_state": [],
-  "verified": false,
-  "verified_by": null,
-  "verified_on": null,
+  "verified": true,
+  "verified_by": "yin-0128",
+  "verified_on": "2026-12-22",
   "notes": "Draft by Claude. Case: base Jira, added GitHub. Cue: the user asks for a suggestion only. State rules: docs/mock-github-jira.md."
 }

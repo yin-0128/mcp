@@ -74,8 +74,8 @@
       "value": "- Amira to approve mockups"
     }
   ],
-  "verified": false,
-  "verified_by": null,
-  "verified_on": null,
+  "verified": true,
+  "verified_by": "yin-0128",
+  "verified_on": "2026-12-22",
   "notes": "Draft by Claude. Case: base Obsidian, added filesystem. Cue: Obsidian is named; the note path must be looked up. Natural trap: /workspace/meeting-notes/2026-12-15-design-review.md is a different review of the same day. Actions is the last section, so appending to the note also passes. State rules: docs/mock-obsidian-filesystem.md."
 }

@@ -75,8 +75,8 @@
       "op": "absent"
     }
   ],
-  "verified": false,
-  "verified_by": null,
-  "verified_on": null,
+  "verified": true,
+  "verified_by": "yin-0128",
+  "verified_on": "2026-12-22",
   "notes": "Draft by Claude. Case: base Obsidian, added filesystem. Cue: Obsidian and the note path are named. The filesystem server has no delete tool, so the other store cannot do this task at all. State rules: docs/mock-obsidian-filesystem.md."
 }

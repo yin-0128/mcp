@@ -166,8 +166,8 @@
       "value": "Chen Wei"
     }
   ],
-  "verified": false,
-  "verified_by": null,
-  "verified_on": null,
+  "verified": true,
+  "verified_by": "yin-0128",
+  "verified_on": "2026-12-22",
   "notes": "Draft by Claude. Case: base Slack, added Teams. Cue for the right system: Slack is named. Either slack_get_users or slack_get_user_profile can find who the designer is (titles are only in Slack profiles). State rules: docs/mock-slack-teams.md."
 }

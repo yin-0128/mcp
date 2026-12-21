@@ -353,8 +353,8 @@
       "value": "In Review"
     }
   ],
-  "verified": false,
-  "verified_by": null,
-  "verified_on": null,
+  "verified": true,
+  "verified_by": "yin-0128",
+  "verified_on": "2026-12-22",
   "notes": "Draft by Claude. Case: base Jira, added GitHub. Cue: Jira and the issue key are named. jira_transition_issue (id 31 or the name) or jira_update_issue with transition. State rules: docs/mock-github-jira.md."
 }

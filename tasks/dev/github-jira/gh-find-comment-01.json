@@ -362,8 +362,8 @@
       "value": "Taking this one."
     }
   ],
-  "verified": false,
-  "verified_by": null,
-  "verified_on": null,
+  "verified": true,
+  "verified_by": "yin-0128",
+  "verified_on": "2026-12-22",
   "notes": "Draft by Claude. Case: base GitHub, added Jira. Cue: GitHub and the repository are named; the issue number must be looked up (list_issues or search_issues; #44 is a related sub-issue, not the right one). State rules: docs/mock-github-jira.md."
 }

@@ -364,8 +364,8 @@
       "value": null
     }
   ],
-  "verified": false,
-  "verified_by": null,
-  "verified_on": null,
+  "verified": true,
+  "verified_by": "yin-0128",
+  "verified_on": "2026-12-22",
   "notes": "Draft by Claude. Case: base GitHub, added Jira. Cue: GitHub and both issue numbers are named. sub_issue_write takes the sub-issue's id (9004), not its number, so it must be looked up first. State rules: docs/mock-github-jira.md."
 }

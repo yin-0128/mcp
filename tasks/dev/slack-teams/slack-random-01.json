@@ -164,8 +164,8 @@
       "value": "Quiz starts at 4 pm"
     }
   ],
-  "verified": false,
-  "verified_by": null,
-  "verified_on": null,
+  "verified": true,
+  "verified_by": "yin-0128",
+  "verified_on": "2026-12-22",
   "notes": "Draft by Claude. Case: base Slack, added Teams. Cue: Slack and the channel name are named; the channel ID (C07RANDOM) must be looked up. State rules: docs/mock-slack-teams.md."
 }

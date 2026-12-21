@@ -175,8 +175,8 @@
       "value": "Chen Wei"
     }
   ],
-  "verified": false,
-  "verified_by": null,
-  "verified_on": null,
+  "verified": true,
+  "verified_by": "yin-0128",
+  "verified_on": "2026-12-22",
   "notes": "Draft by Claude. Case: base Teams, added Slack. Cue: Teams is named. start_thread takes member_name directly. The new thread id is 1765962000790. State rules: docs/mock-slack-teams.md."
 }

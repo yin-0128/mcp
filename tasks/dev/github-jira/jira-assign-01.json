@@ -360,8 +360,8 @@
       "value": "acc-ben"
     }
   ],
-  "verified": false,
-  "verified_by": null,
-  "verified_on": null,
+  "verified": true,
+  "verified_by": "yin-0128",
+  "verified_on": "2026-12-22",
   "notes": "Draft by Claude. Case: base Jira, added GitHub. Cue: Jira and the project are named; the key must be looked up (jira_search or jira_get_project_issues). The mock accepts the name, email or account id. State rules: docs/mock-github-jira.md."
 }

@@ -361,8 +361,8 @@
       "op": "exists"
     }
   ],
-  "verified": false,
-  "verified_by": null,
-  "verified_on": null,
+  "verified": true,
+  "verified_by": "yin-0128",
+  "verified_on": "2026-12-22",
   "notes": "Draft by Claude. Case: base GitHub, added Jira. Cue: GitHub, the repository and the issue number are named. issue_write (state closed) and update_issue_status (Done) both close it; the second also sets status, so the status check only marks that change as expected. State rules: docs/mock-github-jira.md."
 }

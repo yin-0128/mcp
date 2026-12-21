@@ -165,8 +165,8 @@
       "value": "white_check_mark"
     }
   ],
-  "verified": false,
-  "verified_by": null,
-  "verified_on": null,
+  "verified": true,
+  "verified_by": "yin-0128",
+  "verified_on": "2026-12-22",
   "notes": "Draft by Claude. Case: base Slack, added Teams. Cue: Slack, the channel ID and the timestamp are given. A reaction name with colons also passes (the mock strips them). State rules: docs/mock-slack-teams.md."
 }

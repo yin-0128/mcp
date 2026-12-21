@@ -76,8 +76,8 @@
       "value": "Run `make dev`"
     }
   ],
-  "verified": false,
-  "verified_by": null,
-  "verified_on": null,
+  "verified": true,
+  "verified_by": "yin-0128",
+  "verified_on": "2026-12-22",
   "notes": "Draft by Claude. Case: base filesystem, added Obsidian. Cue: an absolute /workspace path. edit_file, or read then write_file keeping the rest, both pass. State rules: docs/mock-obsidian-filesystem.md."
 }
