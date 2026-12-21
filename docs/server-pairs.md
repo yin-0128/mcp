@@ -168,16 +168,16 @@ Next steps, in order:
 1. ~~Pin each repository to a commit.~~ Done; see above.
 2. ~~Copy the definitions exactly, with their licence notices.~~ Done: `definitions/` (see its README).
 3. ~~Measure their token size against the model's context.~~ Done; see below.
-4. Draft tasks, all `verified: false`. Slack/Teams: 13 drafts in `tasks/dev/slack-teams/` (17 Dec 2026). GitHub/Jira: 14 drafts in `tasks/dev/github-jira/` (17 Dec 2026), for 32K context (DECISIONS row 27). Obsidian/filesystem: 13 drafts in `tasks/dev/obsidian-filesystem/` (17 Dec 2026), also for 32K.
+4. Draft tasks, all `verified: false`. Slack/Teams: 13 drafts in `tasks/dev/slack-teams/` (17 Dec 2026). GitHub/Jira: 14 drafts in `tasks/dev/github-jira/` (17 Dec 2026), for 24K context (DECISIONS row 29). Obsidian/filesystem: 13 drafts in `tasks/dev/obsidian-filesystem/` (17 Dec 2026), also for 24K.
 
 ### Size (estimate, 17 Dec 2026)
 
 From `scripts/build_toolsets.py`, using the runner's own estimate (3 characters per token, which errs high) and the CLI defaults of 8 steps with 1,024 reply tokens reserved per step.
 
-| Toolset | Tools | Tools alone | With prompt and template | Plus reply reserve | 16K | 32K |
-|---|---|---|---|---|---|---|
-| `github-jira` | 22 | ~13,270 | ~13,614 | ~21,806 | No | Yes |
-| `slack-teams` | 14 | ~2,120 | ~2,474 | ~10,666 | Yes | Yes |
-| `obsidian-filesystem` | 31 | ~8,071 | ~8,411 | ~16,603 | No (just over) | Yes |
+| Toolset | Tools | Tools alone | With prompt and template | Plus reply reserve | 16K | 24K | 32K |
+|---|---|---|---|---|---|---|---|
+| `github-jira` | 22 | ~13,270 | ~13,614 | ~21,806 | No | Yes | Yes |
+| `slack-teams` | 14 | ~2,120 | ~2,474 | ~10,666 | Yes | Yes | Yes |
+| `obsidian-filesystem` | 31 | ~8,071 | ~8,411 | ~16,603 | No (just over) | Yes | Yes |
 
-What this means: the pair runs need about 32K context, or a smaller reserve (fewer steps or shorter replies), or fewer tools per pair. On this 8 GB card, 32K may not fit in VRAM (see DECISIONS, facts observed), so measure before choosing. **Decision (17 Dec 2026): pair runs use 32K** (`--num-ctx 32768`; DECISIONS row 27). VRAM fit is still to be measured. GitHub's `issue_read` (~1,309) and Jira's `jira_update_issue` (~1,809) are the largest single tools.
+What this means: the two larger pairs need more than 16K context, or a smaller reserve (fewer steps or shorter replies), or fewer tools per pair. On this 8 GB card, `qwen3:8b` does not fit fully in VRAM at 24K or 32K (see DECISIONS, seconds per trial). **Decision (21 Dec 2026): pair runs use 24K** (`--num-ctx 24576`; DECISIONS row 29), replacing 32K, which was measured and is slower. GitHub's `issue_read` (~1,309) and Jira's `jira_update_issue` (~1,809) are the largest single tools.

@@ -61,7 +61,8 @@ def main() -> None:
         total = estimate_tokens(snap.tools, SYSTEM_PROMPT, "")
         needed = total + REPLY_TOKENS * STEPS
         fits = ", ".join(
-            f"{n // 1024}K {'fits' if needed <= n else 'does NOT fit'}" for n in (16384, 32768)
+            f"{n // 1024}K {'fits' if needed <= n else 'does NOT fit'}"
+            for n in (16384, 24576, 32768)
         )
         print(
             f"  with system prompt and template: ~{total} tokens; plus {REPLY_TOKENS} x {STEPS}"

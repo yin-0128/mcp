@@ -34,6 +34,7 @@ Entries 1–10 are starting proposals from the research phase. Change any you di
 | 26 | 2026-12-17 | Planted faults are JSON files in `faults/` applied to a pair's mock at run time: added tools are served as server `planted` and act as decoys that log their calls (an unexpected change, so the task fails); overrides change only a real tool's description or schema, not its behaviour. Fault ids go into the config hash and every trial record. First set: 9 faults on Slack/Teams, every `EXPERIMENTS.md` type | The base toolsets and their ids stay untouched, so natural and planted runs cannot be mixed up. Logging decoy calls makes harm visible through the same state checks as real tools. Behaviour-preserving overrides isolate the effect of the text the model reads |
 | 27 | 2026-12-17 | Pair runs use a 32K context (`--num-ctx 32768`), your choice. GitHub/Jira and Obsidian/filesystem need it; Slack/Teams fits 16K but can use the same 32K so pairs are run alike. First 10 GitHub/Jira draft tasks written (5 GitHub, 5 Jira; all four kinds) | Keeps every tool's full definition, the default 8 steps and 1,024 reply tokens. Not yet measured: whether the chosen model at 32K fits in the 8 GB of VRAM (DECISIONS, facts observed); if it spills to CPU, record the speed and reconsider |
 | 28 | 2026-12-17 | Keep three prompts that do not name the app (`slack-thread-01`, `slack-react-01`: `#channel`; `teams-reply-02`: a thread title), your decision. Lookup tools a model would naturally call first are listed as acceptable in 10 tasks | The implicit cues are still enough for a careful person and are closer to real requests. Success is judged on state; listing lookups only keeps a failed trial from being classed `wrong_tool` because of a harmless read |
+| 29 | 2026-12-21 | Pair runs use a 24K context (`--num-ctx 24576`), your choice. Replaces the 32K in row 27 | About 19% faster in the timing check, and less of the model runs on the CPU (15% against 22%). Every pair fits, with each planted fault on its own; the tightest is `gj-06-filler`, ~23.9K of 24.6K by the runner's high estimate |
 
 ## Facts observed on this machine (17 Dec 2026, by Claude, read-only)
 
@@ -56,15 +57,14 @@ A timing check, not an experiment result: the tasks were unverified (`--allow-un
 
 - **32K does not fit in the 8 GB of VRAM** with this model (8.1 GB needed), which answers the open point in row 27. The slower pair runs come from both the CPU share and the much longer prompt; this check cannot separate the two.
 - **The runner's token estimate is high.** GitHub/Jira prompts were 9.1K-9.6K tokens as counted by Ollama, against an estimate of ~13.6K. The estimate plus the reply reserve is ~21.8K, so 24K (`--num-ctx 24576`) passes the size check; the longest prompt was 9,638 tokens at both sizes.
-- **24K is about 19% faster than 32K** (mean 17.0 s against 20.9 s), but still not fully on the GPU (7.4 GB). The mocks' search fix came between the two runs, so a small part of the difference may come from different tool replies; the number of model calls was close (56 against 54). **Proposed: use 24K for pair runs** instead of the 32K in row 27. Yours to decide.
+- **24K is about 19% faster than 32K** (mean 17.0 s against 20.9 s), but still not fully on the GPU (7.4 GB). The mocks' search fix came between the two runs, so a small part of the difference may come from different tool replies; the number of model calls was close (56 against 54). Pair runs now use 24K (row 29).
 - **Time budget at the GitHub/Jira speed** (the largest pair, so probably the slowest): gate 2, 400 trials, ~2.3 h per model; gate 1, 15,000-20,000 trials, ~87-116 h. At 24K: ~1.9 h and ~71-94 h. `EXPERIMENTS.md` assumed 3-6 s and 13-33 h.
 
-Mock problems seen in the raw outputs of the first two runs, **fixed 21 Dec 2026** (with tests; tool definitions and snapshot ids unchanged):
+Mock problems seen in the raw outputs, **fixed 21 Dec 2026** (with tests; tool definitions and snapshot ids unchanged):
 
 - Jira mock: JQL with single-quoted text was refused, and `~` needed exact word parts, so "failing" did not find "Refunds fail". Atlassian documents both quote styles and word stemming. Both `jira-assign-01` failures began with this; at 24K both searches found PAY-3 (one trial then succeeded, one called the wrong tool).
 - Practice mock: a search needed every word and returned blank text when nothing matched. It now ranks by matching words and returns an explicit empty list. All four `issues-comment-01` failures began with this; not rerun on the model yet.
-
-Still open: the Jira mock accepts `labels` given as plain text and splits it into single letters. Real Jira expects a list, so it should refuse. Seen once (`jira-label-01`); that trial fails either way.
+- Jira mock: `labels` given as plain text was split into single letters. An earlier note here said real Jira would refuse such text; that was wrong. The pinned server source reads it as a comma-separated list, and the mock now does the same. Seen once (`jira-label-01`); that trial fails either way, because it dropped the existing label.
 
 ## Gaps in `EXPERIMENTS.md` to settle before it is LOCKED
 

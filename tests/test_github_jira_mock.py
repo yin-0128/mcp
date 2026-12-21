@@ -243,3 +243,24 @@ def test_sample_data_is_not_mutated_by_mock_state():
     before = copy.deepcopy(SAMPLE_DATA)
     MockState(SAMPLE_DATA).data["jira"]["issues"].clear()
     assert before == SAMPLE_DATA
+
+
+@pytest.mark.anyio
+@pytest.mark.parametrize("argument", ["fields", "additional_fields"])
+async def test_jira_labels_and_components_are_read_like_the_real_server(argument):
+    # mcp-atlassian (pinned commit), jira/fields.py: labels may be a list or comma-separated
+    # text; components must be a list; a value of the wrong shape is skipped.
+    async def update(value):
+        s = fresh()
+        args = {"issue_key": "OPS-8", "fields": "{}", argument: json.dumps(value)}
+        _, err = await call(s, "jira_update_issue", args)
+        assert not err, value
+        return s.data["jira"]["issues"]["OPS-8"]
+
+    assert (await update({"labels": "customer-facing"}))["labels"] == ["customer-facing"]
+    assert (await update({"labels": "alerts, new"}))["labels"] == ["alerts", "new"]
+    assert (await update({"labels": ["a", "b"]}))["labels"] == ["a", "b"]
+    assert (await update({"labels": None}))["labels"] == []
+    assert (await update({"labels": {"add": "x"}}))["labels"] == ["alerts"]
+    assert (await update({"components": ["api", {"name": "web"}]}))["components"] == ["api", "web"]
+    assert (await update({"components": "api"}))["components"] == []

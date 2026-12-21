@@ -284,7 +284,7 @@ def cfg(tmp_path, name):
         results_path=tmp_path / f"{name}.jsonl",
         repeats=1,
         seed=1,
-        num_ctx=32768,
+        num_ctx=24576,
         reply_tokens=1024,
     )
 

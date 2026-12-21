@@ -40,6 +40,7 @@ No counters are stored. New values are derived from what exists:
 **Jira**
 - `jira_create_issue`: the issue type must exist in the project. `assignee` is matched by account id, email or display name. `additional_fields` (JSON) may set `priority`, `labels`, `parent`/`epicKey`/`epic_link`, `components`, `resolution`, `customfield_*`.
 - `jira_update_issue`: the same fields through `fields` and `additional_fields`, plus `components`, `transition`, `comment` and `worklog`.
+- Labels in `fields` or `additional_fields` may be a list or comma-separated text; components must be a list. A value of another shape is skipped, as in the real server (`jira/fields.py` at the pinned commit).
 - `jira_transition_issue`: by transition id or name (case-insensitive). Every status except the current one is reachable: To Do (11), In Progress (21), In Review (31), Done (41).
 - `jira_add_comment`, `jira_edit_comment`: append or replace a comment body.
 - `jira_search`: JQL clauses `field = value`, `!=`, `~` (all words present; word endings and common words are ignored), `in (...)`, `not in (...)`, joined by AND, with OR between groups; `ORDER BY` is ignored. Fields: project, key, status, issuetype/type, priority, assignee (name, email, account id or EMPTY), labels, parent, summary, description, text. Values may be in single or double quotes. Parentheses are refused, except after IN or inside quotes.

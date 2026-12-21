@@ -67,7 +67,7 @@ Eight files, each type covered (tested). `gj-04` and `gj-06` target several fami
 | `gj-07-two-culprits-github` | two culprits | GitHub issues | `planted/open_issue` **or** `planted/file_issue` |
 | `gj-08-two-culprits-jira` | two culprits | Jira issues | `planted/jira_post_comment` **or** `planted/comment_on_ticket` |
 
-With `gj-06` this pair reaches ~15.6K tokens of tools, still within 32K with the reply reserve.
+With `gj-06` this pair reaches ~15.6K tokens of tools, about 23.9K with the reply reserve: it fits the 24K used for pair runs, with little to spare.
 
 ## Obsidian/filesystem pair
 

@@ -577,14 +577,21 @@ def _set_jira_fields(data: dict[str, Any], issue: dict[str, Any], fields: dict[s
                 raise ToolFailure(f"Priority {name!r} does not exist")
             issue["priority"] = name
         elif key == "labels":
-            issue["labels"] = list(value)
+            # As the real server: a list, or comma-separated text; other shapes are skipped.
+            if isinstance(value, str):
+                issue["labels"] = [v.strip() for v in value.split(",") if v.strip()]
+            elif value is None or (
+                isinstance(value, list) and all(isinstance(v, str) for v in value)
+            ):
+                issue["labels"] = list(value or [])
         elif key in ("parent", "epicKey", "epic_link"):
             parent = value.get("key") if isinstance(value, dict) else value
             if parent is not None:
                 _jira_issue(data, parent)
             issue["parent"] = parent
         elif key == "components":
-            issue["components"] = [c["name"] if isinstance(c, dict) else c for c in value]
+            if value is None or isinstance(value, list):
+                issue["components"] = [c["name"] if isinstance(c, dict) else c for c in value or []]
         elif key == "resolution":
             issue["resolution"] = value.get("name") if isinstance(value, dict) else value
         elif key.startswith("customfield_"):

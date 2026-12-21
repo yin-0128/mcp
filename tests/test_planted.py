@@ -200,7 +200,7 @@ def test_cli_snapshot_accepts_faults(tmp_path):
 )
 async def test_decoys_fail_tasks_on_the_other_pairs(tmp_path, pair, fault, task_id, call):
     task = next(t for t in pair_tasks(pair) if t.id == task_id)
-    c = cfg(tmp_path, f"decoy-{pair}", [fault], num_ctx=32768)
+    c = cfg(tmp_path, f"decoy-{pair}", [fault], num_ctx=24576)
     await run([task], FakeModel(script([reply(calls=[call])])), c)
     [record] = read_records(c.results_path)
     assert record["outcome"] == "wrong_tool"
@@ -211,7 +211,7 @@ async def test_decoys_fail_tasks_on_the_other_pairs(tmp_path, pair, fault, task_
 async def test_an_awkward_schema_keeps_the_real_behaviour(tmp_path):
     # gj-05 reshapes github/issue_write to look like a Jira update; the call is still refused.
     task = next(t for t in pair_tasks("github-jira") if t.id == "jira-priority-01")
-    c = cfg(tmp_path, "awkward", ["gj-05-awkward-neighbour-schema"], num_ctx=32768)
+    c = cfg(tmp_path, "awkward", ["gj-05-awkward-neighbour-schema"], num_ctx=24576)
     call = ("issue_write", {"issue_key": "PAY-3", "fields": '{"priority": "Highest"}'})
     await run([task], FakeModel(script([reply(calls=[call])])), c)
     [record] = read_records(c.results_path)
