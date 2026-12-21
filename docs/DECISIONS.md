@@ -37,6 +37,9 @@ Entries 1–10 are starting proposals from the research phase. Change any you di
 | 29 | 2026-12-21 | Pair runs use a 24K context (`--num-ctx 24576`), your choice. Replaces the 32K in row 27 | About 19% faster in the timing check, and less of the model runs on the CPU (15% against 22%). Every pair fits, with each planted fault on its own; the tightest is `gj-06-filler`, ~23.9K of 24.6K by the runner's high estimate |
 | 30 | 2026-12-22 | The 60-95% base success check applies to the total over all pairs, not to each pair, your decision | 13-14 tasks per pair leave each pair's rate very uncertain. Decided after the results were known: the total passes (66.5%), Slack/Teams alone does not (55.4%), so report the per-pair rates next to the total. `EXPERIMENTS.md` does not say which is meant; that wording is yours to add |
 | 31 | 2026-12-22 | `obs-reading-01` keeps its check, your decision: a pass may include a web link nobody asked for | The book is added to the right note, which is what the task asks |
+| 32 | 2026-12-22 | `PLAN.md` rewritten by Claude at your request: levels of success, main risks, a list of what waits for you, and what "done" means for later milestones. The gates and the STOP step are unchanged. Two milestone 2 items were reworded to match row 18 (three pairs, not 4-5 servers) | The first plan was written before anything was measured. The main finding of the review: gate 1 needs 15 natural failing cases, and the present tasks can give at most 8 per model (`experiment-choices.md`, choice 7) |
+| 33 | 2026-12-22 | All eight open points of `EXPERIMENTS.md` settled as suggested in `experiment-choices.md` (1A to 8A), your decision; the text was pasted in by Claude at your request. Includes: `qwen3:8b` with thinking off for gate 2 (closes row 17), and gate 1's 15-case rule kept, so Diagnose will probably not be built | Fixed before any gate trial. The file stays DRAFT until you lock it |
+| 34 | 2026-12-22 | When the second app is added, the base tools keep their order and the added tools are slotted in at seeded places. Base runs give the same order as before (tested against a recorded run) | With one shuffle over all tools, the two sides of a pair would differ in order as well as in toolset |
 
 ## Facts observed on this machine (17 Dec 2026, by Claude, read-only)
 
@@ -107,6 +110,8 @@ Replaying the recorded tool calls of all 200 trials through the changed mocks an
 
 ## Gaps in `EXPERIMENTS.md` to settle before it is LOCKED
 
+**Continued in `experiment-choices.md` (22 Dec 2026)**, which turns points 1-5 into choices and adds three. The list below is kept as the original record.
+
 Found while reviewing it on 17 Dec 2026. Nothing has been changed; the file is yours to edit. The sample-size table and the trial budget arithmetic were rechecked and are correct.
 
 1. **Gate 2 pass rule is ambiguous.** "A drop of 10 points or more with a 95% interval that excludes zero" could mean the point estimate is ≥10, or the interval's lower bound is ≥10. These give very different pass rates. Say which.
@@ -118,7 +123,6 @@ Found while reviewing it on 17 Dec 2026. Nothing has been changed; the file is y
 
 ## Open questions
 
-- Which local model, and at what exact version? See the measurements above before choosing.
 - Which small cloud model, and what spending limit?
 - Who can be the second labeller?
 - What should the project be called?

@@ -17,8 +17,13 @@ This file is for you, not for Claude Code.
 | `docs/PLAN.md` | Milestones and acceptance checks | Claude ticks, you confirm |
 | `docs/SPEC.md` | What to build and what not to build | You approve |
 | `docs/EXPERIMENTS.md` | Experiment rules and gates; locked before the first gate run | Only you |
-| `docs/DECISIONS.md` | Choices and reasons | Both |
+| `docs/DECISIONS.md` | Choices, reasons and measurements | Both |
+| `docs/experiment-choices.md` | The reasoning behind the gate rules; settled 22 Dec 2026 | Reference |
 | `docs/RESEARCH.md` | The research report | Reference |
+
+## Where the project stands (22 Dec 2026)
+
+Sessions 1 to 3 below are done, except for your own tasks. Your next step is to read `docs/EXPERIMENTS.md` and lock it; then use the prompt for session 4. `docs/PLAN.md` lists what is waiting for you.
 
 ## Prompts to paste
 
@@ -57,7 +62,7 @@ Suggest pairs of real MCP servers whose tools overlap but are not interchangeabl
 ```
 Read CLAUDE.md, docs/PLAN.md and docs/EXPERIMENTS.md. We are on milestone 3.
 
-Confirm that EXPERIMENTS.md is LOCKED and every task is verified. Recalculate the time budget from our measured speed, then propose the gate 2 run. Do not start it until I approve.
+Confirm that EXPERIMENTS.md is LOCKED and all 40 pair tasks are verified. Recalculate the time budget from our measured speed, then propose the gate 2 run. Do not start it until I approve.
 ```
 
 ### When a session ends

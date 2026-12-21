@@ -77,6 +77,29 @@ async def test_a_planted_tool_is_the_only_difference_order_included(tmp_path, co
 
 
 @pytest.mark.anyio
+@pytest.mark.parametrize("pair", PAIRS)
+async def test_base_tools_keep_their_order_when_the_second_app_is_added(tmp_path, pair):
+    tasks = pair_tasks(pair)
+    base = await records(tmp_path, tasks, "base", repeats=3)
+    added = await records(tmp_path, tasks, "added", repeats=3)
+    firsts = 0
+    for b, a in zip(base, added, strict=True):
+        shared = set(b["tool_order"])
+        assert len(a["tool_order"]) > len(shared)
+        assert [k for k in a["tool_order"] if k in shared] == b["tool_order"]
+        firsts += a["tool_order"][0] in shared
+    assert 0 < firsts < len(added)  # the added tools are mixed in, not put at one end
+
+
+@pytest.mark.anyio
+async def test_base_order_is_the_one_used_in_the_recorded_runs(tmp_path):
+    recorded = read_records(ROOT / "results" / "base2-qwen3-8b-24k-slack-teams.jsonl")
+    want = {(r["task_id"], r["repeat"]): r["tool_order"] for r in recorded}
+    now = await records(tmp_path, pair_tasks("slack-teams"), "base", repeats=5)
+    assert {(r["task_id"], r["repeat"]): r["tool_order"] for r in now} == want
+
+
+@pytest.mark.anyio
 async def test_a_fault_on_a_hidden_tool_is_refused(tmp_path):
     slack = [t for t in pair_tasks("slack-teams") if t.family == "slack_messaging"][:1]
     faults = ["st-03-misleading-description"]  # changes a Teams tool only

@@ -13,7 +13,8 @@ A command-line test workbench for agents that combine several MCP servers. It an
 - `docs/PLAN.md`: current milestone and its acceptance checks. **Start here every session.**
 - `docs/SPEC.md`: what the product does, data formats, exclusions.
 - `docs/EXPERIMENTS.md`: experiment rules and the two gates. Read before touching anything that produces or analyses results.
-- `docs/DECISIONS.md`: choices already made, with reasons.
+- `docs/DECISIONS.md`: choices already made, with reasons, and the measurements so far.
+- `docs/experiment-choices.md`: the reasoning behind the gate rules.
 - `docs/RESEARCH.md`: background and sources. Long; search it rather than reading it all.
 
 If documents disagree, the order is EXPERIMENTS, SPEC, PLAN, RESEARCH.
@@ -63,11 +64,11 @@ Ask before adding any other dependency.
 
 Version 2 changed the API, and most tutorials show version 1.
 
-- Servers use `from mcp.server import MCPServer`, not `FastMCP`.
+- Servers use `from mcp.server import MCPServer`, not `FastMCP`. The pair mocks use the low-level `Server` instead, so that the model sees the copied definitions unchanged (`docs/DECISIONS.md` row 23).
 - Clients use `from mcp import Client`. It accepts a URL, `StdioServerParameters`, or an `MCPServer` object directly, which runs in-process and suits our mock servers.
 - Check https://py.sdk.modelcontextprotocol.io/ before using any part of the SDK you have not already used in this repository.
 
-Checked against the docs and PyPI on 2026-12-17 (latest `mcp` is 2.3.0, 2 Oct 2026). Nothing has been run yet:
+Checked against the docs and PyPI on 2026-12-17 (latest `mcp` is 2.3.0, 2 Oct 2026), and since used by the tests in this repository:
 
 - `FastMCP` is removed, not deprecated. Tools use `@mcp.tool()` on an `MCPServer`.
 - In tests, connect in-process with `async with Client(mcp, raise_exceptions=True) as c:`. Tests use `pytest.mark.anyio` with an `anyio_backend` fixture returning `"asyncio"`.
@@ -90,8 +91,11 @@ uv run ruff check . --fix    # lint
 uv run ruff format .         # format
 uv run workbench snapshot --out toolsets/issues.json      # capture mock tool definitions
 uv run workbench run --model qwen3:8b --num-ctx 24576 --temperature 0.7 --seed 1 --condition base --tasks tasks/dev/slack-teams   # tasks must be verified; base or added
+uv run workbench run ... --task slack-post-01             # only this task (repeatable)
+uv run workbench run ... --fault st-01-near-duplicate-slack   # add a planted fault (never for gates)
 uv run workbench run ... --run-id <id>                    # resume a stopped run
 uv run workbench summary results/<id>.jsonl               # outcomes and seconds per trial
+uv run workbench compare --before a.jsonl --after b.jsonl # drop in success, 95% interval over tasks
 ```
 
 Check that no other project is using the GPU before a live run (`ollama ps`). Records note any other loaded model in `other_models_loaded`.

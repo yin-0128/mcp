@@ -1,6 +1,6 @@
 # GitHub/Jira mock: state rules
 
-17 Dec 2026, by Claude. Server `github-jira`, in `src/mock_servers/github_jira.py`, checked by `tests/test_github_jira_mock.py`. It serves the copied definitions unchanged (`definitions/github/`: the `issues` toolset, 11 tools; `definitions/jira/`: 11 tools), with tool keys `github/<name>` and `jira/<name>`. Its snapshot id equals `toolsets/github-jira.json` (tested). Draft tasks for this pair are in `tasks/dev/github-jira/` (14, all `verified: false`), checked by `tests/test_github_jira_tasks.py`; they check final state at the paths below. The sample world (`SAMPLE_DATA`) is invented: repository `northwind/web-app`, Jira projects `OPS` and `PAY`.
+17 Dec 2026, by Claude. Server `github-jira`, in `src/mock_servers/github_jira.py`, checked by `tests/test_github_jira_mock.py`. It serves the copied definitions unchanged (`definitions/github/`: the `issues` toolset, 11 tools; `definitions/jira/`: 11 tools), with tool keys `github/<name>` and `jira/<name>`. Its snapshot id equals `toolsets/github-jira.json` (tested). Tasks for this pair are in `tasks/dev/github-jira/` (14, all verified by the owner), checked by `tests/test_github_jira_tasks.py`; they check final state at the paths below. The sample world (`SAMPLE_DATA`) is invented: repository `northwind/web-app`, Jira projects `OPS` and `PAY`.
 
 ## State layout
 

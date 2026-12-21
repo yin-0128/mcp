@@ -67,9 +67,16 @@ Include at least one of each, so that similarity alone does not win:
 
 - **Design:** 40 verified tasks × 5 repeats × 2 conditions (base, base plus added tools) = 400 trials per model.
 - **Models:** one local model, then one small cloud model if the local result passes or is unclear.
-- **Pass:** on at least one model, a drop of **10 points or more** with a 95% interval that excludes zero.
-- **Base check:** base success should be between 60% and 95%. Above that, tasks are too easy to show harm. Below it, the model or tasks are unsuitable. Fix and rerun before judging.
-- **Fail:** stop. Switch to alternative B.
+- **Settings:** `qwen3:8b` (digest `500a1f067a9f`), 24K context, temperature 0.7, thinking off, 8 steps, 1,024 reply tokens, run seed 3. Both conditions are run fresh. The base tools keep the same relative order in both conditions, and the added tools are slotted in at seeded places.
+- **Pass:** on at least one model, the measured drop is **10 points or more** and the lower end of its 95% interval is above zero.
+- **Clear fail:** the upper end of the interval is below 10 points. Stop and switch to alternative B.
+- **Unclear:** anything else. Run the second model. If neither model passes, gate 2 is **not passed**; report the drop and interval, and do not describe it as "no effect". Switch to alternative B.
+- **Two models:** gate 2 passes if either model passes. Both results are always reported, also when the first one passes.
+- **Base check:** base success over all pairs together should be between 60% and 95%, measured in the gate run itself. Report each pair's rate next to it. Above that, tasks are too easy to show harm. Below it, the model or tasks are unsuitable. Fix and rerun before judging.
+- **Also reported, not used for the decision:**
+  - the drop for each pair;
+  - the drop on the 23 tasks that need a tool and succeeded at least once in the base runs of 22 Dec 2026 (`results/base2-*` for Slack/Teams and Obsidian/filesystem, `results/base-*` for GitHub/Jira);
+  - the share of new failures in which a tool of the added app was called. A new failure is a failed trial with added tools whose base trial with the same task and repeat succeeded.
 
 ## Gate 1: is diagnosis non-trivial?
 
@@ -82,6 +89,10 @@ Include at least one of each, so that similarity alone does not win:
 3. Apply the simple rule, without looking at the truth:
    - **blame the called tool:** the added tool most often called by mistake;
    - if there is none, **blame the most similar tool:** the added tool whose description is closest to the correct tool's.
+   Definitions for this step:
+   - **When the simple rule is right:** only if removing the one tool it blames recovers at least 80% of the drop. If the culprit is a group, blaming one member counts as a miss, because removing it would not fix the failure.
+   - **Smallest group:** the fewest tools found by the search in step 2. If several groups of that size qualify, report them all.
+   - **Most similar tool:** the highest TF-IDF cosine similarity between name plus description, with the word weights computed over all tools in the case.
 4. **Miss rate** = natural cases where the simple rule is wrong ÷ natural cases with a confirmed culprit.
 
 | Miss rate | Decision |
@@ -94,7 +105,7 @@ Report diffuse cases separately. If more than half of the failing cases are diff
 
 **Know the limits.** With 15–20 cases the miss rate is imprecise. Treat this as a decision rule for the project, not a published estimate.
 
-If you cannot find 15 natural failing cases, record that as a finding and treat gate 1 as not passed.
+If you cannot find 15 natural failing cases, record that as a finding. Gate 1 is then not run as a decision and is treated as not passed; the failing cases are described individually, without a miss rate.
 
 ### Budget
 
@@ -134,4 +145,4 @@ If a gate fails, the same harness and data support a smaller study: **do MCP lin
 
 | Date | Change | Reason | Results already seen? |
 |---|---|---|---|
-| | | | |
+| 2026-12-22 | Before the lock: gate 2 pass rule made exact; results "clear fail" and "unclear" added; two-model rule, settings and extra reported numbers added; base check applies to all pairs together; three gate 1 definitions added; what happens with fewer than 15 cases spelled out | Gaps found in review; chosen by the owner from `experiment-choices.md` | **Partly.** Seen: base success (66.5%), the near-duplicate test, and the timing runs of 21 Dec 2026, which showed both apps for the 14 GitHub/Jira tasks (`results/timing-gj-*`, 28 trials each, labelled "base" by mistake). Those were read for speed and mock bugs and are not used in the gate. No other trial with added tools has been run |

@@ -14,7 +14,7 @@ An agent that uses several MCP servers can get worse when someone adds a server,
 
 | Command | Input | Output | Status |
 |---|---|---|---|
-| `compare` | Two toolsets, a task set, a model | Tasks that got worse, change in success, confidence interval | Milestone 4 |
+| `compare` | Two toolsets, a task set, a model | Tasks that got worse, change in success, confidence interval | The comparison itself works (`workbench compare`, on two finished runs). One command for both sides and the report: milestone 4 |
 | `diagnose` | A failing comparison | The smallest group of tools whose removal restores success, confirmed with fresh runs | Milestone 5, **only if gate 1 passes** |
 | `repair` | A diagnosis or a failing comparison | The smallest fix that works on unseen tasks, or "no safe fix found" | Milestone 6 |
 
@@ -52,7 +52,7 @@ MCP supplies tool definitions; **our harness** decides what the model sees. Resu
 
 ## Data formats
 
-These are starting points. Field names may change in milestone 1; the information must not be lost.
+The formats in use since milestone 1. Fields may be added; the information must not be lost.
 
 ### Toolset snapshot
 
@@ -74,7 +74,7 @@ Two servers may offer tools with the same name, so identify a tool by server *an
 | `initial_state` | Mock data before the task |
 | `acceptable_tools` | A **set** of tools, since more than one may be right |
 | `required_arguments` | Values that must be correct, not just valid |
-| `expected_state` | Checked in code after the task |
+| `expected_state` | Checked in code after the task. Operations: `equals`, `contains`, `not_contains`, `has_line`, `exists`, `absent`. Any change outside the checked paths also fails the task |
 | `verified`, `verified_by`, `verified_on` | Set only by a human |
 
 ### Trial record (JSONL, append-only)
@@ -83,20 +83,24 @@ Two servers may offer tools with the same name, so identify a tool by server *an
 |---|---|
 | `run_id`, `trial_id`, `timestamp` | Identity |
 | `code_version` | Git commit |
-| `task_id`, `repeat`, `seed` | What ran |
+| `config_hash` | Everything that must stay the same within one run; a resumed run with another hash is refused |
+| `task_id`, `task_verified`, `repeat`, `attempt`, `seed` | What ran. An infrastructure error is rerun as a new attempt |
+| `condition`, `faults` | `base` (only the task's own app) or `added` (both apps), and any planted faults |
 | `toolset_id`, `visible_tools`, `tool_order` | The exact condition |
 | `model`, `model_digest`, `settings` | Including context length and temperature |
 | `tool_calls` | Names, arguments, results, and whether the mock server returned an error (`is_error`) |
 | `raw_response` | The model's full reply text for every step, unparsed. Needed to read raw outputs: PTIM's worst harness bug was invisible in parsed calls (`prior-art.md`, section 3) |
 | `outcome` | `success`, `wrong_tool`, `wrong_arguments`, `no_call`, `unneeded_call`, `format_error`, `step_limit` or `infrastructure_error` |
-| `final_state_ok` | The primary result |
+| `final_state_ok`, `state_failures` | The primary result, and why it failed |
+| `arguments_ok` | Whether the required values were used. For reading failures only; it does not decide the outcome |
+| `other_models_loaded`, `fake` | Whether another model shared the GPU, and whether a fake model was used |
 | `prompt_tokens`, `output_tokens`, `latency_ms` | Cost |
 
 Keep `format_error` separate from `wrong_tool`. A malformed call is a model or runtime problem, not a selection mistake.
 
 The MCP SDK does not raise when a tool fails or a tool name is unknown; it returns a result with `is_error` set. The runner must check that flag. Otherwise a broken mock server looks like a model mistake instead of an `infrastructure_error`.
 
-## Suggested layout
+## Layout
 
 ```
 src/workbench/
@@ -104,13 +108,17 @@ src/workbench/
   conditions.py   choose visible tools and their order
   models/         model clients: fake, ollama, cloud
   runner.py       run trials, resume, append records
+  budget.py       refuse toolsets that do not fit the context
   checks.py       final-state and argument checks
-  stats.py        paired differences and intervals
+  compare.py      paired differences and intervals
   cli.py
-mock_servers/     our own MCP servers with fake data
+src/mock_servers/ our own MCP servers with fake data, and planted faults
+definitions/      tool definitions copied from real servers, with licences
+faults/           planted faults, one file each
 toolsets/         saved snapshots
+scripts/          one-off tools, such as marking tasks verified
 tasks/dev/        tasks for development
-tasks/heldout/    unseen tasks, opened once
+tasks/heldout/    unseen tasks, opened once (not written yet)
 results/          raw JSONL, append-only
 docs/
 tests/

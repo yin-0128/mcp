@@ -1,7 +1,7 @@
 # Candidate Server Pairs for Natural Cases
 
 **Date:** 17 December 2026 (milestone 2 preparation; milestone 1 live checks still open)
-**Status:** suggestions for you to choose from. No tasks are drafted until you pick.
+**Status:** pairs 1-3 were chosen on 17 Dec 2026 and are in use; see the end of this file.
 
 `EXPERIMENTS.md` needs **natural** overlap: real tool definitions from real servers whose tools look alike but are **not interchangeable**. A wrong choice must leave the wrong mock state, and the task must give a careful person enough to choose correctly.
 
@@ -168,7 +168,7 @@ Next steps, in order:
 1. ~~Pin each repository to a commit.~~ Done; see above.
 2. ~~Copy the definitions exactly, with their licence notices.~~ Done: `definitions/` (see its README).
 3. ~~Measure their token size against the model's context.~~ Done; see below.
-4. Draft tasks, all `verified: false`. Slack/Teams: 13 drafts in `tasks/dev/slack-teams/` (17 Dec 2026). GitHub/Jira: 14 drafts in `tasks/dev/github-jira/` (17 Dec 2026), for 24K context (DECISIONS row 29). Obsidian/filesystem: 13 drafts in `tasks/dev/obsidian-filesystem/` (17 Dec 2026), also for 24K.
+4. ~~Draft tasks.~~ Done, and all 40 verified by you on 22 Dec 2026. Slack/Teams: 13 drafts in `tasks/dev/slack-teams/` (17 Dec 2026). GitHub/Jira: 14 drafts in `tasks/dev/github-jira/` (17 Dec 2026), for 24K context (DECISIONS row 29). Obsidian/filesystem: 13 drafts in `tasks/dev/obsidian-filesystem/` (17 Dec 2026), also for 24K.
 
 ### Size (estimate, 17 Dec 2026)
 

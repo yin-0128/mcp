@@ -77,11 +77,18 @@ def arrange(snapshot: Snapshot, condition: Condition, task: Task, seed: int) -> 
         raise InvalidToolset(f"Two visible tools share a name: {dupes}. Give them prefixes.")
 
     # Sort first so the result depends only on the seed, not on input order.
-    # Planted tools go in last, so the real tools keep the order they have without the fault.
+    # The base tools are shuffled first and everything else is slotted in afterwards, so the
+    # tools shared by two conditions keep the same relative order. Otherwise a comparison would
+    # change the order as well as the toolset.
     tools.sort(key=lambda t: t.key)
-    ordered = [t for t in tools if t.server != PLANTED]
+    base = BASE_SERVER.get(task.family)
+    own = [t for t in tools if t.server == base]
+    other_app = [t for t in tools if t.server not in (base, PLANTED)]
+    ordered = own or other_app
     rng = random.Random(seed)
     rng.shuffle(ordered)
-    for tool in (t for t in tools if t.server == PLANTED):
+    # Planted tools go in last, so a fault does not move any real tool either.
+    slotted = (other_app if own else []) + [t for t in tools if t.server == PLANTED]
+    for tool in slotted:
         ordered.insert(rng.randint(0, len(ordered)), tool)
     return ordered

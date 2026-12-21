@@ -3,6 +3,8 @@
 **Date:** 16 December 2026
 **Decision: REFINE.** The problem is real, but the original concept is mostly built or published already. A narrower version is worth building if it passes a three-week test first.
 
+> **Read as background (note added 22 Dec 2026).** This is the state of the idea before any code. Where it differs from `EXPERIMENTS.md`, `SPEC.md`, `PLAN.md` or `DECISIONS.md`, follow those. Its assumptions about speed (3-6 seconds a call) and about a 32K context on an 8 GB card did not hold when measured; see `DECISIONS.md`.
+
 **How to read the claims**
 
 | Tag | Meaning |
