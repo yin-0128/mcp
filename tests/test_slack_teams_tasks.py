@@ -106,9 +106,8 @@ WRONG.update(
 )
 
 
-def test_drafts_none_verified():
+def test_task_count_and_kinds():
     assert len(TASKS) == 13
-    assert not any(t.verified for t in TASKS)
     assert {t.kind for t in TASKS} == {"one_tool", "several_acceptable", "multi_step", "no_tool"}
 
 

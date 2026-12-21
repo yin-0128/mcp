@@ -256,9 +256,8 @@ CARELESS = {
 }
 
 
-def test_drafts_none_verified_all_kinds():
+def test_task_count_kinds_and_families():
     assert len(TASKS) == 14
-    assert not any(t.verified for t in TASKS)
     assert {t.kind for t in TASKS} == {"one_tool", "several_acceptable", "multi_step", "no_tool"}
     assert {t.family for t in TASKS} == {
         "github_issues",

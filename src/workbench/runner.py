@@ -217,7 +217,7 @@ async def run_trial(
     code: str,
 ) -> dict[str, Any]:
     seed = trial_seed(cfg.seed, task.id, repeat)
-    tools = arrange(snapshot, cfg.condition, seed)
+    tools = arrange(snapshot, cfg.condition, task, seed)
     by_visible = {t.visible_name: t for t in tools}
     state = MockState(task.initial_state)
     spec = resolve_spec(task.server, cfg.faults)
@@ -387,7 +387,7 @@ async def run(
 
     # Refuse oversized toolsets before any model call.
     for task in tasks:
-        tools = arrange(snapshot, cfg.condition, 0)
+        tools = arrange(snapshot, cfg.condition, task, 0)
         check_fit(tools, SYSTEM_PROMPT, task.prompt, cfg.num_ctx, cfg.reply_tokens, cfg.step_limit)
 
     existing = read_records(cfg.results_path)

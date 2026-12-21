@@ -6,12 +6,13 @@ import json
 import statistics
 from collections import Counter
 from pathlib import Path
+from typing import Literal
 
 import anyio
 import typer
 
 from workbench.budget import ToolsetTooLarge
-from workbench.conditions import InvalidToolset
+from workbench.conditions import Condition, InvalidToolset
 from workbench.models.base import ModelUnavailable
 from workbench.models.ollama import OllamaClient, OllamaSettings
 from workbench.runner import (
@@ -48,6 +49,9 @@ def run_cmd(
     model: str = typer.Option(..., help="Ollama model tag, e.g. qwen3:8b"),
     num_ctx: int = typer.Option(..., help="Context length. Required: never use the default"),
     temperature: float = typer.Option(..., help="Sampling temperature. Required, recorded"),
+    condition: Literal["base", "added"] = typer.Option(
+        ..., help="base: only the task's own app. added: both apps of the pair. Required, recorded"
+    ),
     tasks: Path = typer.Option(Path("tasks/dev")),
     repeats: int = typer.Option(5),
     seed: int = typer.Option(..., help="Run seed. Required, recorded"),
@@ -77,6 +81,7 @@ def run_cmd(
         num_ctx=num_ctx,
         reply_tokens=max_reply_tokens,
         faults=fault,
+        condition=Condition(name=condition),
     )
     client = OllamaClient(
         OllamaSettings(

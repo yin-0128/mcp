@@ -89,7 +89,7 @@ uv run pytest                # tests, no model needed
 uv run ruff check . --fix    # lint
 uv run ruff format .         # format
 uv run workbench snapshot --out toolsets/issues.json      # capture mock tool definitions
-uv run workbench run --model qwen3:8b --num-ctx 16384 --temperature 0.7 --seed 1   # tasks must be verified
+uv run workbench run --model qwen3:8b --num-ctx 24576 --temperature 0.7 --seed 1 --condition base --tasks tasks/dev/slack-teams   # tasks must be verified; base or added
 uv run workbench run ... --run-id <id>                    # resume a stopped run
 uv run workbench summary results/<id>.jsonl               # outcomes and seconds per trial
 ```
