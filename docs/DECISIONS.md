@@ -44,6 +44,24 @@ Not decisions; they bear on entries 7 and 10 and the model question.
 - Seen in `ollama ps` while another workload had it loaded (not our own measurement): `qwen3.5:9b` at a 16K context ran 12% on CPU, 88% on GPU, with 7.2 GB of VRAM in use. So the 32K-on-8-GB assumption behind entry 10 likely **does not hold for this tag**. It is larger than the 5.3 GB Q4 figure in `RESEARCH.md`. Measure before choosing; a smaller quantisation or `qwen3:8b` may be needed.
 - **The GPU is shared with other work on this machine.** A run while another model is loaded would be slower and distort the seconds-per-trial measurement. Check `ollama ps` before a run; each record lists any other loaded model in `other_models_loaded`.
 
+## Seconds per trial (measured 21 Dec 2026, by Claude)
+
+A timing check, not an experiment result: the tasks were unverified (`--allow-unverified`). `qwen3:8b` (digest `500a1f067a9f`), Ollama 0.40.23, temperature 0.7, seed 1, thinking off, no other model loaded. The first trial of each run is left out of the averages (it can include model loading). Raw records: `results/timing-*.jsonl`.
+
+| Run | Trials | Median | Mean | Range | First trial | Placement |
+|---|---|---|---|---|---|---|
+| Practice issues mock, 16K | 15 | 5.8 s | 5.6 s | 2.8-9.0 s | 58.6 s | 100% GPU |
+| GitHub/Jira, 22 tools, 32K | 28 | 19.7 s | 20.9 s | 14.4-31.8 s | 25.3 s | **22% CPU, 78% GPU** |
+
+- **32K does not fit in the 8 GB of VRAM** with this model (8.1 GB needed), which answers the open point in row 27. The slower pair runs come from both the CPU share and the much longer prompt; this check cannot separate the two.
+- **The runner's token estimate is high.** GitHub/Jira prompts were 9.1K-9.6K tokens as counted by Ollama, against an estimate of ~13.6K. The estimate plus the reply reserve is ~21.8K, so 24K (`--num-ctx 24576`) should pass the size check. Not yet tried.
+- **Time budget at the GitHub/Jira speed** (the largest pair, so probably the slowest): gate 2, 400 trials, ~2.3 h per model; gate 1, 15,000-20,000 trials, ~87-116 h. `EXPERIMENTS.md` assumed 3-6 s and 13-33 h.
+
+Mock problems seen in the raw outputs, not fixed yet:
+
+- Jira mock: JQL with single-quoted text (`summary ~ 'x'`) is refused, and `~` needs exact word parts, so "failing" does not find "Refunds fail". Real Jira should accept the first and usually match the second (to be confirmed). Both `jira-assign-01` failures began with this.
+- Practice mock: a search with no match returns empty text, and "timeout" does not match "times out". The model then guessed issue 123. All four `issues-comment-01` failures began with this.
+
 ## Gaps in `EXPERIMENTS.md` to settle before it is LOCKED
 
 Found while reviewing it on 17 Dec 2026. Nothing has been changed; the file is yours to edit. The sample-size table and the trial budget arithmetic were rechecked and are correct.

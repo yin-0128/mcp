@@ -35,10 +35,10 @@ Work on one milestone at a time. Tick a box only when the check has actually pas
 **Accepted when**
 
 - [x] Tests pass with no model running (34 passed, 17 Dec 2026)
-- [ ] 3 tasks × 5 repeats run on the local model and produce 15 valid records
+- [x] 3 tasks × 5 repeats run on the local model and produce 15 valid records (21 Dec 2026, `results/timing-m1-qwen3-8b-16k.jsonl`)
 - [x] Stopping and restarting a run neither repeats nor loses trials (tested with the fake model, including a line cut short mid-write)
 - [x] An oversized toolset is refused with a clear message (before any model call)
-- [ ] Seconds per trial are measured and written in `DECISIONS.md`
+- [x] Seconds per trial are measured and written in `DECISIONS.md`
 - [ ] I have read all 15 raw outputs myself
 
 ---
