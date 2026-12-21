@@ -82,8 +82,8 @@
       "value": "- [ ] Draft sitemap"
     }
   ],
-  "verified": false,
-  "verified_by": null,
-  "verified_on": null,
+  "verified": true,
+  "verified_by": "yin-0128",
+  "verified_on": "2026-12-22",
   "notes": "Draft by Claude. Case: base Obsidian, added filesystem. Cue: Obsidian, the note and the block id are named. Natural trap: /workspace/web-app/notes/todo.md has the same to-do. State rules: docs/mock-obsidian-filesystem.md. The unticked original must be gone, so adding a ticked copy fails."
 }

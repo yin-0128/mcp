@@ -76,8 +76,8 @@
       "value": "- Reviewed checkout fix"
     }
   ],
-  "verified": false,
-  "verified_by": null,
-  "verified_on": null,
+  "verified": true,
+  "verified_by": "yin-0128",
+  "verified_on": "2026-12-22",
   "notes": "Draft by Claude. Case: base Obsidian, added filesystem. Cue: Obsidian and the note path are named. Append, patch under ## Log, or a full rewrite that keeps the existing line all pass. State rules: docs/mock-obsidian-filesystem.md. Both lines must be whole lines in the body of the note; text put into its properties does not count."
 }
