@@ -7,6 +7,7 @@ licence question for this server.
 from __future__ import annotations
 
 import functools
+import re
 from collections.abc import Callable
 from typing import Any, Literal
 
@@ -46,20 +47,24 @@ def _issue(state: MockState, issue_id: int) -> dict[str, Any]:
 def build_server(state: MockState) -> MCPServer:
     server = MCPServer(SERVER_NAME, version="0.1.0", log_level="WARNING")
 
-    def search_issues(query: str, status: Literal["open", "closed", "all"] = "open") -> list[dict]:
+    def search_issues(query: str, status: Literal["open", "closed", "all"] = "open") -> dict:
         """Search issues in the project's issue tracker by words in the title or body.
 
         Returns matching issues with their id, title and status.
         """
-        words = query.lower().split()
-        found = []
+        # Best match first; an issue needs only one of the words. The list is wrapped so that
+        # no match reads as an empty list: a bare empty list reaches the model as blank text.
+        words = set(re.findall(r"\w{3,}", query.lower()))
+        scored = []
         for issue in state.data["issues"].values():
             if status != "all" and issue["status"] != status:
                 continue
-            text = f"{issue['title']} {issue['body']}".lower()
-            if all(word in text for word in words):
-                found.append({k: issue[k] for k in ("id", "title", "status")})
-        return found
+            text = set(re.findall(r"\w{3,}", f"{issue['title']} {issue['body']}".lower()))
+            score = len(words & text)
+            if score or not words:
+                scored.append((-score, issue["id"], issue))
+        scored.sort(key=lambda s: s[:2])
+        return {"issues": [{k: i[k] for k in ("id", "title", "status")} for *_, i in scored]}
 
     def get_issue(issue_id: int) -> dict:
         """Get one issue by its id, including its body, labels and comments."""

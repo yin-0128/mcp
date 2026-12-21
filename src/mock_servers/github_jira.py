@@ -386,10 +386,50 @@ def github_call(data: dict[str, Any], name: str, a: dict[str, Any]) -> Any:
 
 # ================================================================= Jira
 
+# A quoted JQL value: single or double quotes, with backslash escapes, as in real Jira.
+QUOTED = r""""(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'"""
 JQL_CLAUSE = re.compile(
-    r'^\s*(?P<field>[\w.]+)\s*(?P<op>!=|=|~|not\s+in|in)\s*(?P<value>"[^"]*"|\([^)]*\)|\S+)\s*$',
+    r"^\s*(?P<field>[\w.]+)\s*(?P<op>!=|=|~|not\s+in|in)\s*"
+    rf"(?P<value>{QUOTED}|\([^)]*\)|\S+)\s*$",
     re.I,
 )
+# Common words that Jira's text search ignores.
+STOP_WORDS = {"and", "are", "but", "for", "into", "not", "such", "that", "the", "their"} | {
+    "then",
+    "there",
+    "these",
+    "they",
+    "this",
+    "was",
+    "will",
+    "with",
+}
+
+
+def _stem(word: str) -> str:
+    """Cut common endings, so "failing" matches "fail" (Jira's text search stems words too)."""
+    for ending in ("ing", "ed", "es", "s"):
+        if word.endswith(ending) and not word.endswith("ss") and len(word) - len(ending) >= 3:
+            word = word[: -len(ending)]
+            break
+    return word.removesuffix("e")
+
+
+def _stems(text: str) -> set[str]:
+    return {_stem(w) for w in _words(text) - STOP_WORDS}
+
+
+def _mask_quotes(jql: str) -> str:
+    """Blank out quoted values, keeping positions, so words inside them are not operators."""
+    return re.sub(QUOTED, lambda m: "_" * len(m[0]), jql)
+
+
+def _split_jql(jql: str, operator: str) -> list[str]:
+    parts, start = [], 0
+    for m in re.finditer(rf"\s+{operator}\s+", _mask_quotes(jql), re.I):
+        parts.append(jql[start : m.start()])
+        start = m.end()
+    return [*parts, jql[start:]]
 
 
 def _unquote(v: str) -> str:
@@ -478,7 +518,7 @@ def _jql_match(data: dict[str, Any], issue: dict[str, Any], clause: str) -> bool
         raise ToolFailure(f"Field '{m['field']}' does not exist or this mock does not support it.")
     value = actual[field]
     if op == "~":
-        return _words(values[0]) <= _words(value if isinstance(value, str) else " ".join(value))
+        return _stems(values[0]) <= _stems(value if isinstance(value, str) else " ".join(value))
     if field == "assignee" and values[0].lower() in ("empty", "null"):
         hit = value is None
     elif isinstance(value, list):
@@ -495,22 +535,21 @@ def _jql_match(data: dict[str, Any], issue: dict[str, Any], clause: str) -> bool
 
 
 def jira_search(data: dict[str, Any], jql: str) -> list[dict[str, Any]]:
-    if "(" in re.sub(r"\b(?:not\s+)?in\s*\([^)]*\)", "", jql, flags=re.I):
+    masked = _mask_quotes(jql)
+    if "(" in re.sub(r"\b(?:not\s+)?in\s*\([^)]*\)", "", masked, flags=re.I):
         raise ToolFailure(
             "Error in the JQL Query: this mock does not support parentheses except after IN"
         )
-    body = re.split(r"\border\s+by\b", jql, flags=re.I)[0]
-    groups = [g for g in re.split(r"\s+OR\s+", body, flags=re.I) if g.strip()]
+    order = re.search(r"\border\s+by\b", masked, re.I)
+    body = jql[: order.start()] if order else jql
+    groups = [g for g in _split_jql(body, "OR") if g.strip()]
     issues = list(data["jira"]["issues"].values())
     if not groups:
         return issues
     return [
         i
         for i in issues
-        if any(
-            all(_jql_match(data, i, c) for c in re.split(r"\s+AND\s+", g, flags=re.I))
-            for g in groups
-        )
+        if any(all(_jql_match(data, i, c) for c in _split_jql(g, "AND")) for g in groups)
     ]
 
 

@@ -52,15 +52,19 @@ A timing check, not an experiment result: the tasks were unverified (`--allow-un
 |---|---|---|---|---|---|---|
 | Practice issues mock, 16K | 15 | 5.8 s | 5.6 s | 2.8-9.0 s | 58.6 s | 100% GPU |
 | GitHub/Jira, 22 tools, 32K | 28 | 19.7 s | 20.9 s | 14.4-31.8 s | 25.3 s | **22% CPU, 78% GPU** |
+| GitHub/Jira, 22 tools, 24K, after the search fix | 28 | 16.6 s | 17.0 s | 12.1-21.3 s | 19.5 s | 15% CPU, 85% GPU |
 
 - **32K does not fit in the 8 GB of VRAM** with this model (8.1 GB needed), which answers the open point in row 27. The slower pair runs come from both the CPU share and the much longer prompt; this check cannot separate the two.
-- **The runner's token estimate is high.** GitHub/Jira prompts were 9.1K-9.6K tokens as counted by Ollama, against an estimate of ~13.6K. The estimate plus the reply reserve is ~21.8K, so 24K (`--num-ctx 24576`) should pass the size check. Not yet tried.
-- **Time budget at the GitHub/Jira speed** (the largest pair, so probably the slowest): gate 2, 400 trials, ~2.3 h per model; gate 1, 15,000-20,000 trials, ~87-116 h. `EXPERIMENTS.md` assumed 3-6 s and 13-33 h.
+- **The runner's token estimate is high.** GitHub/Jira prompts were 9.1K-9.6K tokens as counted by Ollama, against an estimate of ~13.6K. The estimate plus the reply reserve is ~21.8K, so 24K (`--num-ctx 24576`) passes the size check; the longest prompt was 9,638 tokens at both sizes.
+- **24K is about 19% faster than 32K** (mean 17.0 s against 20.9 s), but still not fully on the GPU (7.4 GB). The mocks' search fix came between the two runs, so a small part of the difference may come from different tool replies; the number of model calls was close (56 against 54). **Proposed: use 24K for pair runs** instead of the 32K in row 27. Yours to decide.
+- **Time budget at the GitHub/Jira speed** (the largest pair, so probably the slowest): gate 2, 400 trials, ~2.3 h per model; gate 1, 15,000-20,000 trials, ~87-116 h. At 24K: ~1.9 h and ~71-94 h. `EXPERIMENTS.md` assumed 3-6 s and 13-33 h.
 
-Mock problems seen in the raw outputs, not fixed yet:
+Mock problems seen in the raw outputs of the first two runs, **fixed 21 Dec 2026** (with tests; tool definitions and snapshot ids unchanged):
 
-- Jira mock: JQL with single-quoted text (`summary ~ 'x'`) is refused, and `~` needs exact word parts, so "failing" does not find "Refunds fail". Real Jira should accept the first and usually match the second (to be confirmed). Both `jira-assign-01` failures began with this.
-- Practice mock: a search with no match returns empty text, and "timeout" does not match "times out". The model then guessed issue 123. All four `issues-comment-01` failures began with this.
+- Jira mock: JQL with single-quoted text was refused, and `~` needed exact word parts, so "failing" did not find "Refunds fail". Atlassian documents both quote styles and word stemming. Both `jira-assign-01` failures began with this; at 24K both searches found PAY-3 (one trial then succeeded, one called the wrong tool).
+- Practice mock: a search needed every word and returned blank text when nothing matched. It now ranks by matching words and returns an explicit empty list. All four `issues-comment-01` failures began with this; not rerun on the model yet.
+
+Still open: the Jira mock accepts `labels` given as plain text and splits it into single letters. Real Jira expects a list, so it should refuse. Seen once (`jira-label-01`); that trial fails either way.
 
 ## Gaps in `EXPERIMENTS.md` to settle before it is LOCKED
 

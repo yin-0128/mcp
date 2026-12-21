@@ -42,7 +42,7 @@ No counters are stored. New values are derived from what exists:
 - `jira_update_issue`: the same fields through `fields` and `additional_fields`, plus `components`, `transition`, `comment` and `worklog`.
 - `jira_transition_issue`: by transition id or name (case-insensitive). Every status except the current one is reachable: To Do (11), In Progress (21), In Review (31), Done (41).
 - `jira_add_comment`, `jira_edit_comment`: append or replace a comment body.
-- `jira_search`: JQL clauses `field = value`, `!=`, `~` (all words present), `in (...)`, `not in (...)`, joined by AND, with OR between groups; `ORDER BY` is ignored. Fields: project, key, status, issuetype/type, priority, assignee (name, email, account id or EMPTY), labels, parent, summary, description, text. Parentheses other than after IN are refused.
+- `jira_search`: JQL clauses `field = value`, `!=`, `~` (all words present; word endings and common words are ignored), `in (...)`, `not in (...)`, joined by AND, with OR between groups; `ORDER BY` is ignored. Fields: project, key, status, issuetype/type, priority, assignee (name, email, account id or EMPTY), labels, parent, summary, description, text. Values may be in single or double quotes. Parentheses are refused, except after IN or inside quotes.
 
 ## Errors
 

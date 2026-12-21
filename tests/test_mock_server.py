@@ -1,3 +1,5 @@
+import json
+
 import pytest
 from mcp import Client
 
@@ -40,3 +42,16 @@ async def test_a_crash_in_the_mock_is_recorded():
         r = await c.call_tool("create_issue", {"title": "x"})
     assert r.is_error
     assert state.internal_errors and "create_issue" in state.internal_errors[0]
+
+
+@pytest.mark.anyio
+async def test_search_ranks_by_matching_words_and_says_when_nothing_matches():
+    async with Client(build_server(MockState(SAMPLE_DATA))) as c:
+
+        async def search(query):
+            r = await c.call_tool("search_issues", {"query": query})
+            return [i["id"] for i in json.loads(r.content[0].text)["issues"]]
+
+        assert await search("login timeout") == [1]
+        assert (await search("dark export mode"))[0] == 2  # two words beat one
+        assert await search("zebra") == []  # an explicit empty list, not blank text

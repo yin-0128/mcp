@@ -186,6 +186,16 @@ async def test_jira_search_supports_simple_jql():
         "assignee = EMPTY": ["PAY-3"],
         "project in (PAY, OPS) AND issuetype = Bug": ["OPS-8", "PAY-3"],
         "assignee = ben@northwind.example OR key = PAY-3": ["OPS-8", "PAY-3"],
+        # Quotes may be single or double, and text search matches other forms of a word.
+        "project = PAY AND summary ~ 'partial refunds failing'": ["PAY-3"],
+        "status = 'In Progress'": ["OPS-8"],
+        'summary ~ "certificate rotated"': ["OPS-7"],
+        'summary ~ "\\"partial captures\\""': ["PAY-3"],
+        # Every word must still match.
+        'summary ~ "partial refunds login"': [],
+        # AND, OR and parentheses inside quotes are text, not operators.
+        'summary ~ "refunds and captures"': ["PAY-3"],
+        'project = PAY AND summary ~ "refunds (partial)"': ["PAY-3"],
     }
     for jql, keys in cases.items():
         out, err = await call(s, "jira_search", {"jql": jql})
