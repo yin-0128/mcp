@@ -24,6 +24,7 @@ File names contain dots, so a check path such as `obsidian.files.Daily/2026-12-1
 ## Write rules
 
 **Obsidian** (paths are relative to the vault; a leading `/` is ignored)
+- Letter case in paths is ignored, as on Windows and macOS (on Linux it would matter): `Reading List.md` opens `Reading list.md`. Existing folders and notes keep their spelling; new names are taken as given. This holds for every tool that takes a vault path. The filesystem server's `/workspace` stays case-sensitive.
 - `obsidian_append_content`: adds the text exactly as given to the end of the note, creating it if needed.
 - `obsidian_put_content`: creates or replaces the whole note.
 - `obsidian_patch_content`:

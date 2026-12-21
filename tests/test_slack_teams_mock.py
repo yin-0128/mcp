@@ -341,3 +341,30 @@ async def test_teams_unknown_member_posts_without_mention_and_titles_show_in_lis
     assert reply_["mentions"] == [] and reply_["content"] == "hello"
     text, _ = await call(state, "list_threads", {})
     assert "# **Office move**" in text
+
+
+@pytest.mark.anyio
+@pytest.mark.parametrize("channel", ["C07RANDOM", "#random", "random"])
+async def test_slack_posts_and_replies_accept_a_channel_name(channel):
+    state = MockState(WORLD)
+    text, _ = await call(state, "slack_post_message", {"channel_id": channel, "text": "hi"})
+    assert json.loads(text)["channel"] == "C07RANDOM"
+    messages = state.data["slack"]["channels"]["C07RANDOM"]["messages"]
+    assert messages[-1]["text"] == "hi"
+    args = {"channel_id": channel, "thread_ts": messages[0]["ts"], "text": "me"}
+    text, _ = await call(state, "slack_reply_to_thread", args)
+    assert json.loads(text)["ok"] and messages[0]["replies"][-1]["text"] == "me"
+
+
+@pytest.mark.anyio
+async def test_other_slack_tools_still_need_the_channel_id():
+    state = MockState(WORLD)
+    ts = WORLD["slack"]["channels"]["C07RANDOM"]["messages"][0]["ts"]
+    for name, args in (
+        ("slack_get_channel_history", {}),
+        ("slack_get_thread_replies", {"thread_ts": ts}),
+        ("slack_add_reaction", {"timestamp": ts, "reaction": "eyes"}),
+    ):
+        text, _ = await call(state, name, {"channel_id": "#random", **args})
+        assert json.loads(text) == {"ok": False, "error": "channel_not_found"}, name
+    assert state.data == WORLD

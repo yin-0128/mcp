@@ -88,12 +88,14 @@ By kind: no tool 30/30, one tool 61/75, several acceptable 27/40, multi-step 9/5
 - `obs-daily-01` (3 passes): the line went into the note's frontmatter, not its body.
 - `obs-task-01` (1 pass): a ticked copy was added above the original, which stayed unticked.
 
-Both checks only ask whether the note contains some text. Counted as failures: 123/200 (61.5%) overall, 41/65 (63.1%) for Obsidian/filesystem. The table keeps the recorded outcomes. Stricter checks change verified tasks, so the owner must approve them again.
+Both checks only ask whether the note contains some text. Counted as failures: 123/200 (61.5%) overall, 41/65 (63.1%) for Obsidian/filesystem. The table keeps the recorded outcomes. Fixed on 22 Dec 2026 after the run: `obs-daily-01` now needs both items as whole lines in the note's body (`has_line`), and `obs-task-01` also needs the unticked line to be gone (`not_contains`). Both tasks are `verified: false` until the owner approves them again.
 
-Mock behaviour to settle before the gate run (not changed; results above are as measured):
+Mock behaviour changed on 22 Dec 2026, after the run (the results above are as measured, with the old behaviour):
 
-- Slack: posting to a channel by name (`#random`) is refused. Slack's `chat.postMessage` documentation accepts public channel names. All 5 `slack-random-01` failures are this. `slack-welcome-01` also used names, but wrote a placeholder instead of the person's name.
-- Obsidian: paths are case-sensitive, so `Reading List.md` created a second note next to `Reading list.md` in `obs-reading-01`. A vault on Windows or macOS would normally open the existing note; on Linux it would not.
+- Slack: posting to a channel by name (`#random`) was refused and is now accepted. Slack's `chat.postMessage` documentation accepts public channel names. All 5 `slack-random-01` failures are this. All 5 `slack-welcome-01` trials also used the name; four wrote a placeholder instead of the person's name, and one was correct apart from this.
+- Obsidian: letter case in paths is now ignored. Before, `Reading List.md` created a second note next to `Reading list.md` in `obs-reading-01`. A vault on Windows or macOS would normally open the existing note; on Linux it would not.
+
+Replaying the recorded tool calls of all 200 trials through the changed mocks and checks (no model involved) gives Slack/Teams 36/65, GitHub/Jira 52/70 and Obsidian/filesystem 45/65. Ten failures become passes (`slack-random-01` 5, `slack-welcome-01` 1, `obs-reading-01` 4) and the four false passes become failures. This is not a new measurement: the model never saw the changed replies. A rerun of the two affected pairs replaces it.
 
 ## Gaps in `EXPERIMENTS.md` to settle before it is LOCKED
 

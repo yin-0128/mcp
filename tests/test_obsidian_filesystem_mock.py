@@ -144,6 +144,24 @@ async def test_obsidian_writes_and_delete_confirmation():
     assert not err and "Ideas.md" not in vault(s)
 
 
+@pytest.mark.anyio
+async def test_vault_paths_ignore_case_but_new_names_are_kept():
+    s = fresh()
+    before = set(vault(s))
+    text = {"content": "- Refactoring\n"}
+    await call(s, "obsidian_append_content", {"filepath": "reading LIST.md", **text})
+    assert set(vault(s)) == before and vault(s)["Reading list.md"].endswith("- Refactoring\n")
+    value, err = await call(s, "obsidian_get_file_contents", {"filepath": PLAN.upper()})
+    assert not err and value == vault(s)[PLAN]
+    upper, _ = await call(s, "obsidian_list_files_in_dir", {"dirpath": "MEETINGS"})
+    assert upper == (await call(s, "obsidian_list_files_in_dir", {"dirpath": "Meetings"}))[0]
+    await call(s, "obsidian_put_content", {"filepath": "projects/New Plan.md", **text})
+    assert set(vault(s)) == before | {"Projects/New Plan.md"}
+    # The disk stays case-sensitive: it is a Linux-style /workspace.
+    path = next(iter(disk(s)))
+    assert (await call(s, "read_text_file", {"path": path.upper()}))[1]
+
+
 # ---------------------------------------------------------------- filesystem
 
 

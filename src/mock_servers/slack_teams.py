@@ -56,6 +56,16 @@ def _slack_messages(data: dict[str, Any], channel_id: Any) -> list[dict[str, Any
     return None if channel is None else channel["messages"]
 
 
+def _post_target(data: dict[str, Any], channel: Any) -> str | None:
+    """The channel ID to post to. Slack's chat.postMessage takes an ID or a public channel's
+    name, with or without '#'; the other Slack methods used here are kept to IDs."""
+    channels = data["slack"]["channels"]
+    if not isinstance(channel, str) or channel in channels:
+        return channel if isinstance(channel, str) else None
+    name = channel.removeprefix("#")
+    return next((cid for cid, c in channels.items() if c["name"] == name), None)
+
+
 def _next_ts(data: dict[str, Any]) -> str:
     stamps = [
         float(ts)
@@ -92,7 +102,8 @@ def slack_call(data: dict[str, Any], name: str, args: dict[str, Any]) -> Any:
         return {"ok": True, "channels": channels, "response_metadata": {"next_cursor": ""}}
     if name == "slack_post_message":
         need("channel_id", "text")
-        messages = _slack_messages(data, args["channel_id"])
+        channel_id = _post_target(data, args["channel_id"])
+        messages = _slack_messages(data, channel_id)
         if messages is None:
             return _not_ok("channel_not_found")
         msg = {
@@ -105,13 +116,14 @@ def slack_call(data: dict[str, Any], name: str, args: dict[str, Any]) -> Any:
         messages.append(msg)
         return {
             "ok": True,
-            "channel": args["channel_id"],
+            "channel": channel_id,
             "ts": msg["ts"],
             "message": {"user": BOT_USER, "text": msg["text"], "ts": msg["ts"]},
         }
     if name == "slack_reply_to_thread":
         need("channel_id", "thread_ts", "text")
-        messages = _slack_messages(data, args["channel_id"])
+        channel_id = _post_target(data, args["channel_id"])
+        messages = _slack_messages(data, channel_id)
         if messages is None:
             return _not_ok("channel_not_found")
         parent = _find(messages, args["thread_ts"])
@@ -121,7 +133,7 @@ def slack_call(data: dict[str, Any], name: str, args: dict[str, Any]) -> Any:
         parent["replies"].append(reply)
         return {
             "ok": True,
-            "channel": args["channel_id"],
+            "channel": channel_id,
             "ts": reply["ts"],
             "message": {**reply, "thread_ts": parent["ts"]},
         }

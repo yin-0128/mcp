@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from typing import Any
 
 from workbench.tasks import RequiredArgument, StateCheck, Task
@@ -48,6 +49,11 @@ def _norm(value: Any) -> Any:
     return value.strip().casefold() if isinstance(value, str) else value
 
 
+def _body_lines(text: str) -> list[str]:
+    """The lines of a note, without a frontmatter block at the top."""
+    return re.sub(r"\A---\n.*?^---$", "", text, flags=re.S | re.M).splitlines()
+
+
 def _check_one(data: Any, check: StateCheck) -> str | None:
     actual = get_path(data, check.path)
     if check.op == "absent":
@@ -72,6 +78,16 @@ def _check_one(data: Any, check: StateCheck) -> str | None:
         if isinstance(actual, list) and any(_norm(check.value) in _norm(x) for x in actual):
             return None
         return f"{check.path} is {actual!r}, should contain {check.value!r}"
+    if check.op == "not_contains":
+        parts = actual if isinstance(actual, list) else [actual]
+        if any(_norm(check.value) in _norm(x) for x in parts):
+            return f"{check.path} is {actual!r}, should not contain {check.value!r}"
+        return None
+    if check.op == "has_line":
+        # A whole line of the note's body: text inside a frontmatter field does not count.
+        if _norm(check.value) in map(_norm, _body_lines(actual)):
+            return None
+        return f"{check.path} is {actual!r}, should have the line {check.value!r}"
     raise ValueError(check.op)
 
 

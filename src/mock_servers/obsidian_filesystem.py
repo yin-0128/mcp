@@ -205,8 +205,16 @@ def _glob_regex(pattern: str) -> re.Pattern[str]:
 # ================================================================= Obsidian
 
 
-def _vault_path(p: Any) -> str:
-    return str(p).strip().strip("/")
+def _vault_path(files: dict[str, str], p: Any) -> str:
+    """The path as the vault stores it. Letter case is ignored, as on Windows and macOS: each
+    existing folder or note keeps its own spelling, and only new names are taken as given."""
+    done = ""
+    for part in str(p).strip().strip("/").split("/"):
+        names = {f[len(done) :].partition("/")[0] for f in files if f.startswith(done)}
+        if part not in names:
+            part = next((n for n in sorted(names) if n.casefold() == part.casefold()), part)
+        done += part + "/"
+    return done.removesuffix("/")
 
 
 def _note(vault: dict[str, Any], path: str) -> str:
@@ -275,17 +283,17 @@ def obsidian_call(data: dict[str, Any], name: str, a: dict[str, Any]) -> Any:
     if name == "list_files_in_vault":
         return _entries(list(files), "")
     if name == "list_files_in_dir":
-        prefix = _vault_path(a["dirpath"]) + "/"
+        prefix = _vault_path(files, a["dirpath"]) + "/"
         entries = _entries(list(files), prefix)
         if not entries:
             raise ToolFailure("Caught Exception. Error: Error 40400: Not Found")
         return entries
     if name == "get_file_contents":
-        return _note(vault, _vault_path(a["filepath"]))
+        return _note(vault, _vault_path(files, a["filepath"]))
     if name == "batch_get_file_contents":
         parts = []
         for p in a["filepaths"]:
-            path = _vault_path(p)
+            path = _vault_path(files, p)
             if path in files:
                 parts.append(f"# {p}\n\n{files[path]}\n\n---\n\n")
             else:
@@ -329,22 +337,22 @@ def obsidian_call(data: dict[str, Any], name: str, a: dict[str, Any]) -> Any:
         return out
     if name == "search_by_tag":
         tag = a["tag"].lstrip("#")
-        scope = _vault_path(a["dirpath"]) + "/" if a.get("dirpath") else ""
+        scope = _vault_path(files, a["dirpath"]) + "/" if a.get("dirpath") else ""
         return [p for p in sorted(files) if p.startswith(scope) and tag in note_tags(files[p])]
     if name == "get_frontmatter":
-        return parse_frontmatter(_note(vault, _vault_path(a["filepath"])))
+        return parse_frontmatter(_note(vault, _vault_path(files, a["filepath"])))
     if name == "append_content":
-        path = _vault_path(a["filepath"])
+        path = _vault_path(files, a["filepath"])
         files[path] = files.get(path, "") + a["content"]
         _touch(vault, path, now)
         return f"Successfully appended content to {a['filepath']}"
     if name == "put_content":
-        path = _vault_path(a["filepath"])
+        path = _vault_path(files, a["filepath"])
         files[path] = a["content"]
         _touch(vault, path, now)
         return f"Successfully uploaded content to {a['filepath']}"
     if name == "patch_content":
-        path = _vault_path(a["filepath"])
+        path = _vault_path(files, a["filepath"])
         try:
             files[path] = _patch(
                 _note(vault, path), a["operation"], a["target_type"], a["target"], a["content"]
@@ -361,7 +369,7 @@ def obsidian_call(data: dict[str, Any], name: str, a: dict[str, Any]) -> Any:
             raise ToolFailure(
                 "Caught Exception. Error: confirm must be set to true to delete a file"
             )
-        path = _vault_path(a["filepath"])
+        path = _vault_path(files, a["filepath"])
         doomed = [p for p in files if p == path or p.startswith(path + "/")]
         if not doomed:
             raise ToolFailure("Caught Exception. Error: Error 40400: File does not exist")

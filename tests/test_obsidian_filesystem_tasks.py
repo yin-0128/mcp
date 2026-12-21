@@ -332,3 +332,40 @@ async def test_moving_instead_of_copying_fails(tmp_path):
     script = steps(("move_file", {"source": SETUP, "destination": "/workspace/archive/setup.md"}))
     r = await outcome(tmp_path, task, script, "moved")
     assert r["outcome"] == "wrong_tool", r["state_failures"]
+
+
+# Routes that passed the first checks by mistake in the base measurement of 22 Dec 2026.
+FALSE_PASSES = {
+    "obs-daily-01": {
+        "filepath": "Daily/2026-12-17.md",
+        "operation": "append",
+        "target_type": "frontmatter",
+        "target": "tasks",
+        "content": "- Sent the sitemap draft to Chen",
+    },
+    "obs-task-01": {
+        "filepath": PROJECT,
+        "operation": "prepend",
+        "target_type": "block",
+        "target": "task-sitemap",
+        "content": "- [x] Draft sitemap",
+    },
+}
+
+
+@pytest.mark.anyio
+@pytest.mark.parametrize(
+    ("task_id", "operation"),
+    [
+        ("obs-daily-01", "append"),
+        ("obs-daily-01", "prepend"),
+        ("obs-daily-01", "replace"),
+        ("obs-task-01", "append"),
+        ("obs-task-01", "prepend"),
+    ],
+)
+async def test_false_passes_of_the_first_run_now_fail(tmp_path, task_id, operation):
+    task = next(t for t in TASKS if t.id == task_id)
+    args = FALSE_PASSES[task_id] | {"operation": operation}
+    r = await outcome(tmp_path, task, steps(("obsidian_patch_content", args)), "loose")
+    assert r["outcome"] == "wrong_arguments", r["tool_calls"]

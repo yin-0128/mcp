@@ -78,3 +78,23 @@ def test_get_path_handles_keys_that_contain_dots():
     assert get_path(data, "l.0.b") == 2
     assert get_path(data, "files.notes/other.md") is not None  # _MISSING sentinel
     assert get_path(data, "files.notes/other.md") is get_path(data, "nope")
+
+
+def test_has_line_needs_a_whole_line_in_the_body():
+    def ok(text):
+        checks = [StateCheck(path="n", op="has_line", value="- Sent it")]
+        return check_state({"n": text}, {"n": text}, checks)[0]
+
+    assert ok("# Day\n- Sent it\n")
+    assert ok("---\ntag: x\n---\n# Day\n- Sent it")
+    assert not ok("---\ntasks: - Sent it\n---\n# Day\n")
+    assert not ok("---\ntasks:\n- Sent it\n---\n# Day\n")
+    assert not ok("# Day\n- Sent it to Ben\n")
+
+
+def test_not_contains():
+    checks = [StateCheck(path="n", op="not_contains", value="- [ ] Draft")]
+    assert check_state({"n": "- [x] Draft"}, {"n": "- [x] Draft"}, checks)[0]
+    both = {"n": "- [x] Draft\n- [ ] Draft"}
+    assert not check_state(both, both, checks)[0]
+    assert not check_state({}, {}, checks)[0]  # a missing note is not a pass

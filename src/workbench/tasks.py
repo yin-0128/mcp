@@ -13,7 +13,7 @@ TaskKind = Literal["one_tool", "several_acceptable", "multi_step", "no_tool"]
 
 class StateCheck(BaseModel):
     path: str  # dotted path into the mock data, e.g. "issues.4.title"
-    op: Literal["equals", "contains", "exists", "absent"]
+    op: Literal["equals", "contains", "not_contains", "has_line", "exists", "absent"]
     value: Any = None
 
 

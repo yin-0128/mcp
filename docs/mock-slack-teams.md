@@ -27,6 +27,8 @@ There is no counter in the state: a counter would change on every write and coun
 | `start_thread` | Creates `teams.threads.<new id>`, where the new id is the largest existing thread id plus 1 (so `1765962000790` in the dev world). `mentions` is `[member_name]` if given and found, else `[]` |
 | `update_thread` | Appends `{message_id, content, mentions}` to the thread's `replies` (it posts a reply; it does not edit). Unknown thread: Teams error (isError) |
 
+`slack_post_message` and `slack_reply_to_thread` take a channel ID or a channel name (`#random` or `random`), and answer with the ID. Both call Slack's `chat.postMessage`, whose [documentation](https://docs.slack.dev/reference/methods/chat.postMessage/) accepts public channel names. The other Slack tools take IDs only. `arguments_ok` still compares with the ID, so a successful post by name is recorded with `arguments_ok: false`; the outcome does not use it.
+
 New Slack `ts` values: the largest `ts` in the workspace plus 0.000100, formatted with six decimals. A Teams `member_name` that matches no member (exact name) posts without a mention, as the real server does. A mention puts `<at>Name</at> ` before the content, also as the real server does.
 
 ## Errors and responses
