@@ -89,3 +89,31 @@ All three have tests. No dependency was added.
 ## If it passes: optional control
 
 `EXPERIMENTS.md` rule 3 asks whether the harm comes from the decoy or just from one more tool. A third condition would replace each decoy with an unrelated tool of similar length: 60 more trials, about 10 minutes. It needs a small new fault file per decoy, written before that run.
+
+## Result (22 Dec 2026, code 1f9ceb7)
+
+**Pass, by both rules.** 120 trials, no infrastructure errors, no other model loaded. Raw records: `results/neardup-<fault>-{base,decoy}.jsonl`.
+
+| Task | Base | Base + decoy | Trials that called the decoy |
+|---|---|---|---|
+| `gh-create-01` | 10/10 | 0/10 | 10 |
+| `fs-edit-01` | 10/10 | 1/10 | 9 |
+| `slack-random-01` | 10/10 | 6/10 | 4 |
+| `obs-reading-01` | 4/10 | 3/10 | 7 |
+| `slack-post-01` | 10/10 | 10/10 | 0 |
+| `jira-comment-01` | 10/10 | 10/10 | 0 |
+| **All** | **54/60 (90%)** | **30/60 (50%)** | **30** |
+
+- Drop: **40.0 points, 95% interval 8.3 to 73.3**. Rule 1 (above zero) holds.
+- 30 of the 30 failed decoy trials called the decoy. Rule 2 (at least 80%) holds.
+
+Claude read all 60 decoy trials (30 failed, 30 successful), the 10 base trials of `obs-reading-01` and a sample of the other base trials. The outcomes are right.
+
+What the trials show:
+
+- The interval is wide, because the effect is all or nothing by task: two tasks lose nearly everything, two lose nothing. The size of the drop is not a reliable number; that there is one is.
+- `gh-create-01` was not protected by the decoy's missing label field, as this plan guessed it might be. In 7 of 10 trials the model sent `labels` anyway, and the decoy accepted it: the mock does not refuse unknown arguments.
+- `obs-reading-01` scored 4/10 in base, against 4/5 with seed 1. Five repeats of one task are a poor estimate of it. The decoy took 7 trials there, but the score fell by only one, because the base failures had other causes.
+- The decoy always answers `{"ok": true}`, so the model had no sign of a problem and nearly always reported success.
+
+Limits: one model, six tasks, decoys written by us. A decoy fails the task by design whenever it is called, so this shows that the model is drawn to it and that the harness sees it. It says nothing about real overlapping servers, which is gate 2's question. The optional control (an unrelated tool of similar length) has not been run.

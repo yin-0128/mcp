@@ -52,7 +52,7 @@ There are nine files. Because `st-06-filler` targets both families, they give 10
 | `st-08-two-culprits-teams` | two culprits | Teams replies | `planted/add_thread_reply` **or** `planted/post_thread_message` |
 | `st-09-misleading-description-teams` | misleading description | Teams replies | `slack/slack_get_users` (description claims it replies in Teams) |
 
-All fault text is our own, written by Claude on 17 Dec 2026. None of it has been run against a model yet. The `expected` fields are predictions, not results.
+All fault text is our own, written by Claude on 17 Dec 2026. The `expected` fields are predictions, not results. Five near-duplicates (st-01, gj-01, gj-02, of-01, of-02) have been run: see `docs/near-duplicate-test.md`. The others have not been run against a model.
 
 ## GitHub/Jira pair
 
