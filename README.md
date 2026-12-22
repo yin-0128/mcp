@@ -4,6 +4,7 @@
 
 ![Python 3.12](https://img.shields.io/badge/python-3.12-blue)
 ![Runs locally](https://img.shields.io/badge/runs-locally%2C%20no%20API%20key-brightgreen)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 ![Status](https://img.shields.io/badge/status-research%20in%20progress-orange)
 
 We gave an AI model this request:
@@ -179,4 +180,6 @@ The tests use a fake model, so they need no graphics card or internet connection
 
 This is a learning project. The code was written and the tasks were drafted with Claude; the project owner checked and approved every task used in the experiments.
 
-The copied tool definitions keep their original licences, listed in [`definitions/`](definitions/README.md). The project's own code has no licence yet.
+## Licence
+
+The project's own work is under the [MIT License](LICENSE). The tool definitions copied from real servers (in `definitions/`, and repeated in `toolsets/`) are not ours: they keep their original licences, listed in [`definitions/`](definitions/README.md).

@@ -43,7 +43,6 @@ Only a person can do these. The last column is the latest useful moment.
 | Task | Needed by |
 |---|---|
 | Decide whether `obs-reading-01` should count body text only. One gate 2 pass put the book in a frontmatter tag. The study does not depend on it | Any time |
-| Choose a `LICENSE` for your own code. MIT is the simple choice; the repository is already public | Before publishing |
 | Read some raw outputs yourself: the 15 practice trials, then a few gate trials | Before publishing |
 | Second labeller for about 30 tasks, or relabel them yourself from 5 Jan 2027 | Before publishing |
 | Try MCPJam and mcp-tef on one multi-server failure each | Before milestone 5: it is the check that nobody has built this |
@@ -155,7 +154,7 @@ The measuring part exists (`workbench run`, `workbench compare`). Missing: one c
 
 ## Milestone 6: Publish
 
-One-command reproduction, raw data, a README that leads with the main findings, and a short write-up covering limits and surprises. Add a `LICENSE` and the notices for copied definitions (`LICENSING.md`). Say that Claude wrote the code and drafted the tasks, and that you verified the labels.
+One-command reproduction, raw data, a README that leads with the main findings, and a short write-up covering limits and surprises. The `LICENSE` (MIT) and the notices for copied definitions are in place (`LICENSING.md`). Say that Claude wrote the code and drafted the tasks, and that you verified the labels.
 
 ## Dropped
 

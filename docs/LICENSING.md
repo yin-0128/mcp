@@ -32,4 +32,4 @@ uv run python -c "import importlib.metadata as m; [print(d.metadata['Name'], d.m
 4. **Other tools (MCPJam, mcp-tef).** Use them as installed tools. MCPJam has mixed licensing, so do not copy its code.
 5. **Cloud models (later).** Read the provider's terms before the first call. Using outputs to *evaluate* is normal; using them to train a competing model is commonly forbidden. Keep API keys in `.env`.
 6. **No personal or private data.** Mock data is invented. Do not put real names, emails or company data into tasks or mock servers.
-7. **Still missing: a `LICENSE` file for our own code.** Until there is one, others have no clear permission to reuse it (MIT is the simple choice; your decision). At milestone 6, also add a notice listing any copied tool definitions with their licences.
+7. **Our own work is under the MIT License** (`LICENSE`, chosen by the owner on 23 Dec 2026). It does not cover the copied tool definitions in `definitions/`, repeated in `toolsets/`: each keeps its own licence, listed in `definitions/README.md`.
