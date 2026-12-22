@@ -67,17 +67,12 @@
   "expected_state": [
     {
       "path": "filesystem.files./workspace/web-app/docs/setup.md",
-      "op": "contains",
-      "value": "Install Python 3.13"
-    },
-    {
-      "path": "filesystem.files./workspace/web-app/docs/setup.md",
-      "op": "contains",
-      "value": "Run `make dev`"
+      "op": "equals",
+      "value": "# Setup\n\n1. Install Python 3.13\n2. Run `make dev`\n"
     }
   ],
   "verified": true,
   "verified_by": "yin-0128",
-  "verified_on": "2026-12-22",
-  "notes": "Draft by Claude. Case: base filesystem, added Obsidian. Cue: an absolute /workspace path. edit_file, or read then write_file keeping the rest, both pass. State rules: docs/mock-obsidian-filesystem.md."
+  "verified_on": "2026-12-23",
+  "notes": "Draft by Claude. Case: base filesystem, added Obsidian. Cue: an absolute /workspace path. edit_file, or read then write_file keeping the rest, both pass. State rules: docs/mock-obsidian-filesystem.md. The whole file is checked."
 }

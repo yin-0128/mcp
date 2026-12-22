@@ -331,7 +331,12 @@ def obsidian_call(data: dict[str, Any], name: str, a: dict[str, Any]) -> Any:
                 "tags": sorted(note_tags(content)),
                 "stat": {"mtime": vault["mtimes"].get(path)},
             }
-            result = _jsonlogic(a["query"], record)
+            try:
+                result = _jsonlogic(a["query"], record)
+            except (TypeError, IndexError, re.error) as exc:
+                raise ToolFailure(
+                    f"Caught Exception. Error: Error 40070: invalid JsonLogic rule ({exc})"
+                ) from exc
             if result:
                 out.append({"filename": path, "result": result})
         return out

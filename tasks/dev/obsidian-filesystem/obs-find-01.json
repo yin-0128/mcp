@@ -70,12 +70,31 @@
   "expected_state": [
     {
       "path": "obsidian.files.Meetings/2026-12-15 Design review.md",
-      "op": "contains",
-      "value": "- Amira to approve mockups"
+      "op": "line_under",
+      "value": {
+        "heading": "Actions",
+        "line": "- Amira to approve mockups"
+      }
+    },
+    {
+      "path": "obsidian.files.Meetings/2026-12-15 Design review.md",
+      "op": "line_under",
+      "value": {
+        "heading": "Actions",
+        "line": "- Chen to share mockups"
+      }
+    },
+    {
+      "path": "obsidian.files.Meetings/2026-12-15 Design review.md",
+      "op": "line_under",
+      "value": {
+        "heading": "Decisions",
+        "line": "- Keep the current logo #decision"
+      }
     }
   ],
   "verified": true,
   "verified_by": "yin-0128",
-  "verified_on": "2026-12-22",
-  "notes": "Draft by Claude. Case: base Obsidian, added filesystem. Cue: Obsidian is named; the note path must be looked up. Natural trap: /workspace/meeting-notes/2026-12-15-design-review.md is a different review of the same day. Actions is the last section, so appending to the note also passes. State rules: docs/mock-obsidian-filesystem.md."
+  "verified_on": "2026-12-23",
+  "notes": "Draft by Claude. Case: base Obsidian, added filesystem. Cue: Obsidian is named; the note path must be looked up. Natural trap: /workspace/meeting-notes/2026-12-15-design-review.md is a different review of the same day. Actions is the last section, so appending to the note also passes. State rules: docs/mock-obsidian-filesystem.md. The line must be under Actions and the old lines must stay."
 }

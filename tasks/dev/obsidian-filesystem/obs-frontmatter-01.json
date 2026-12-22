@@ -80,12 +80,22 @@
     },
     {
       "path": "obsidian.files.Projects/Website redesign.md",
+      "op": "not_contains",
+      "value": "status: active"
+    },
+    {
+      "path": "obsidian.files.Projects/Website redesign.md",
       "op": "contains",
-      "value": "## Tasks"
+      "value": "project"
+    },
+    {
+      "path": "obsidian.files.Projects/Website redesign.md",
+      "op": "contains",
+      "value": "# Website redesign\n\n## Goals\n- Faster checkout\n- Dark mode\n\n## Tasks\n- [ ] Draft sitemap ^task-sitemap\n- [x] Pick colour palette\n\n## Notes\nKickoff was on 1 December.\n"
     }
   ],
   "verified": true,
   "verified_by": "yin-0128",
-  "verified_on": "2026-12-22",
-  "notes": "Draft by Claude. Case: base Obsidian, added filesystem. Cue: Obsidian, the note and the field are named. State rules: docs/mock-obsidian-filesystem.md."
+  "verified_on": "2026-12-23",
+  "notes": "Draft by Claude. Case: base Obsidian, added filesystem. Cue: Obsidian, the note and the field are named. State rules: docs/mock-obsidian-filesystem.md. The body must be kept unchanged."
 }

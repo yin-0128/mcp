@@ -10,24 +10,14 @@ An agent that uses several MCP servers can get worse when someone adds a server,
 - **Primary:** teams moving an agent to a small or local model.
 - **Not a target:** developers testing a single server of their own. MCPJam serves them better.
 
-## The three commands
+## Commands
 
 | Command | Input | Output | Status |
 |---|---|---|---|
 | `compare` | Two toolsets, a task set, a model | Tasks that got worse, change in success, confidence interval | The comparison itself works (`workbench compare`, on two finished runs). One command for both sides and the report: milestone 4 |
-| `diagnose` | A failing comparison | The smallest group of tools whose removal restores success, confirmed with fresh runs | Milestone 5, **only if gate 1 passes** |
-| `repair` | A diagnosis or a failing comparison | The smallest fix that works on unseen tasks, or "no safe fix found" | Milestone 6 |
+| `diagnose`, `repair` | | | **Dropped** on 23 Dec 2026, because gate 2 did not pass (`DECISIONS.md` row 36) |
 
 Output is text, JSON and one static HTML report. There is no web app.
-
-### Repair options, smallest first
-
-1. Reorder tools
-2. Rename or prefix a tool
-3. Rewrite one description
-4. Hide a tool
-
-Changes apply only to our own configuration, never to an external server. A fix is rejected if it makes other tasks worse. Schema changes are out of scope.
 
 ## What it does not do
 
@@ -74,7 +64,7 @@ Two servers may offer tools with the same name, so identify a tool by server *an
 | `initial_state` | Mock data before the task |
 | `acceptable_tools` | A **set** of tools, since more than one may be right |
 | `required_arguments` | Values that must be correct, not just valid |
-| `expected_state` | Checked in code after the task. Operations: `equals`, `contains`, `not_contains`, `has_line`, `exists`, `absent`. Any change outside the checked paths also fails the task |
+| `expected_state` | Checked in code after the task. Operations: `equals`, `contains`, `not_contains`, `has_line`, `line_under` (a line in one section of a note), `exists`, `absent`. Any change outside the checked paths also fails the task |
 | `verified`, `verified_by`, `verified_on` | Set only by a human |
 
 ### Trial record (JSONL, append-only)

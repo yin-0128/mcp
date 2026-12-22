@@ -6,7 +6,7 @@
 
 In plain words: on these 40 tasks, `qwen3:8b` completed about as many tasks with both apps as with one. A drop of 10 points or more is unlikely here. A small drop, up to about 6 points, is still possible.
 
-By the rule in `EXPERIMENTS.md` we stop, the second model is not needed, and the project switches to alternative B. **That step waits for the owner.**
+By the rule in `EXPERIMENTS.md` we stop, the second model is not needed, and the project switches to alternative B. The owner decided this on 23 Dec 2026 (`DECISIONS.md` row 36).
 
 ### The run
 
@@ -48,4 +48,4 @@ In all, 18 trials with both apps called the other app. None succeeded and none c
 
 ## Gate 1
 
-Not run. It follows only if gate 2 passes.
+Not run, and dropped. It follows only if gate 2 passes.

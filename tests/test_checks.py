@@ -19,6 +19,43 @@ def test_check_state_passes_and_flags_side_effects():
     assert not ok and failures == ["unexpected change at next_id"]
 
 
+def test_a_check_on_one_record_does_not_cover_the_others():
+    before = {"messages": [{"text": "old", "reactions": []}]}
+    checks = [StateCheck(path="messages.1.text", op="contains", value="hi")]
+    hi = {"text": "hi", "reactions": []}
+
+    def failures(*messages):
+        return check_state(before, {"messages": list(messages)}, checks)[1]
+
+    old = before["messages"][0]
+    assert failures(old, hi) == []
+    assert failures(old, hi, hi) == ["unexpected change at messages.2"]
+    assert failures(old | {"reactions": ["x"]}, hi) == ["unexpected change at messages.0.reactions"]
+
+
+def test_values_of_odd_types_fail_a_check_without_crashing():
+    data = {"l": ["docs", None], "n": None}
+    for path in ("l", "n"):
+        assert not check_state(data, data, [StateCheck(path=path, op="equals", value=["a", "b"])])[
+            0
+        ]
+        assert not check_state(data, data, [StateCheck(path=path, op="contains", value="x")])[0]
+        assert check_state(data, data, [StateCheck(path=path, op="not_contains", value="x")])[0]
+
+
+def test_line_under_looks_in_one_section():
+    def ok(text):
+        value = {"heading": "Actions", "line": "- Do it"}
+        checks = [StateCheck(path="n", op="line_under", value=value)]
+        return check_state({"n": text}, {"n": text}, checks)[0]
+
+    assert ok("# Day\n## Actions\n- Else\n- Do it\n")
+    assert ok("## Actions\n### Today\n- Do it\n")
+    assert not ok("## Decisions\n- Do it\n## Actions\n- Else\n")
+    assert not ok("## Actions\n- Else\n## Notes\n- Do it\n")
+    assert not ok("- Do it\n")
+
+
 def test_check_state_reports_wrong_value():
     after = {"next_id": 2, "issues": {"1": {"title": "B", "comments": []}}}
     ok, failures = check_state(

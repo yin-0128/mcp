@@ -53,4 +53,4 @@ GitHub `search_issues` is "semantic" in the real server. The mock ranks by share
 
 ## Known limits of the checks
 
-As in the Slack/Teams mock, lists such as `comments` are compared as a whole, so a check on one comment covers any change in that list.
+Comments are compared one by one, so an extra comment fails the task (since 23 Dec 2026). Lists of plain values, such as labels, are compared as a whole.

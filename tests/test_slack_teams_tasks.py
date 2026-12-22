@@ -120,6 +120,21 @@ def test_tools_and_arguments_exist_in_the_copied_definitions(task):
         assert set(req.arguments) <= set(SCHEMAS[req.tool]["properties"]), req
 
 
+def test_extra_messages_and_reactions_fail():
+    def result(task_id, *actions):
+        task = next(t for t in TASKS if t.id == task_id)
+        after = copy.deepcopy(task.initial_state)
+        for act in (RIGHT[task_id], *actions):
+            act(after)
+        return check_state(task.initial_state, after, task.expected_state)[0]
+
+    assert not result("slack-post-01", RIGHT["slack-post-01"])  # posted twice
+    assert not result("slack-thread-01", lambda s: post(s, "C07DEPLOYS", "Done."))
+    assert not result(
+        "slack-react-01", lambda s: react(s, "C07DEPLOYS", "1765965600.000200", "eyes")
+    )
+
+
 @pytest.mark.parametrize("task", TASKS, ids=lambda t: t.id)
 def test_checks_separate_right_from_wrong(task):
     initial = task.initial_state

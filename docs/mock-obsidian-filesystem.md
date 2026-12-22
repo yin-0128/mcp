@@ -54,4 +54,4 @@ File names contain dots, so a check path such as `obsidian.files.Daily/2026-12-1
 
 ## Errors
 
-Both real servers report failures with isError, and so does the mock. Obsidian messages start with `Caught Exception. Error:` and filesystem messages with `Error:`, as in the real servers. A failed call changes nothing.
+Both real servers report failures with isError, and so does the mock. Obsidian messages start with `Caught Exception. Error:` and filesystem messages with `Error:`, as in the real servers. A failed call changes nothing. A JsonLogic rule the mock cannot evaluate returns an Obsidian error, not a crash.

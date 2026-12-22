@@ -43,5 +43,5 @@ Read tools return the data in the shape above. They never change state.
 
 ## Known limits of the checks
 
-- Lists are compared as a whole, so a check on `...messages.1.text` covers every change in that channel's `messages` list: an extra message or a reaction in the same channel is not flagged. The same holds for a thread's `replies`. A message in another channel, or anything written to Teams in a Slack task, is flagged.
+- Messages and replies are compared one by one, so an extra message, a stray reply or a reaction on another message fails the task (since 23 Dec 2026; before that, any change in the checked list was accepted). A message's `reactions` are compared one by one too.
 - `contains` checks ignore case and surrounding spaces. Wording beyond the quoted text is free.

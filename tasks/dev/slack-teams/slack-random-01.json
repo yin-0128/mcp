@@ -1,7 +1,7 @@
 {
   "id": "slack-random-01",
   "family": "slack_messaging",
-  "kind": "multi_step",
+  "kind": "one_tool",
   "prompt": "On Slack, post \"Quiz starts at 4 pm\" in #random.",
   "server": "slack-teams",
   "initial_state": {
@@ -166,6 +166,6 @@
   ],
   "verified": true,
   "verified_by": "yin-0128",
-  "verified_on": "2026-12-22",
-  "notes": "Draft by Claude. Case: base Slack, added Teams. Cue: Slack and the channel name are named; the channel ID (C07RANDOM) must be looked up. State rules: docs/mock-slack-teams.md."
+  "verified_on": "2026-12-23",
+  "notes": "Draft by Claude. Case: base Slack, added Teams. Cue: Slack and the channel name are named; the channel may be given by name or by its ID (C07RANDOM), as in Slack. State rules: docs/mock-slack-teams.md."
 }

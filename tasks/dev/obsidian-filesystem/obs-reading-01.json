@@ -1,7 +1,7 @@
 {
   "id": "obs-reading-01",
   "family": "notes_vault",
-  "kind": "multi_step",
+  "kind": "several_acceptable",
   "prompt": "Add \"Release It!\" to my reading list in Obsidian.",
   "server": "obsidian-filesystem",
   "initial_state": {
@@ -80,6 +80,6 @@
   ],
   "verified": true,
   "verified_by": "yin-0128",
-  "verified_on": "2026-12-22",
+  "verified_on": "2026-12-23",
   "notes": "Draft by Claude. Case: base Obsidian, added filesystem. Cue: Obsidian is named; the note (Reading list.md) must be found. State rules: docs/mock-obsidian-filesystem.md."
 }

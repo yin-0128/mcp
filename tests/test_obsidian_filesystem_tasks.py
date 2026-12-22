@@ -334,6 +334,45 @@ async def test_moving_instead_of_copying_fails(tmp_path):
     assert r["outcome"] == "wrong_tool", r["state_failures"]
 
 
+REVIEW_TEXT = WORLD["obsidian"]["files"][REVIEW]
+PROJECT_TEXT = WORLD["obsidian"]["files"][PROJECT]
+ACTION = "- Amira to approve mockups"
+
+
+def put(path, text):
+    return steps(("obsidian_put_content", {"filepath": path, "content": text}))
+
+
+def write(path, text):
+    return steps(("write_file", {"path": path, "content": text}))
+
+
+# Results that the first checks accepted, found in the project review of 23 Dec 2026.
+@pytest.mark.anyio
+@pytest.mark.parametrize(
+    ("task_id", "script"),
+    [
+        ("obs-find-01", put(REVIEW, REVIEW_TEXT.replace("## Actions", ACTION + "\n\n## Actions"))),
+        ("obs-find-01", put(REVIEW, f"# Design review\n\n## Actions\n{ACTION}\n")),
+        ("obs-frontmatter-01", put(PROJECT, "---\nstatus: paused\n---\n## Tasks\n")),
+        (
+            "obs-frontmatter-01",
+            put(
+                PROJECT,
+                PROJECT_TEXT.replace("active", "paused").replace("tags: [project, web]\n", ""),
+            ),
+        ),
+        ("fs-edit-01", write(SETUP, "1. Install Python 3.13\n2. Run `make dev`\n")),
+        ("fs-copy-01", write("/workspace/archive/setup.md", "1. Install Python 3.12\n")),
+        ("fs-todo-01", write(TODO, TODO_TEXT + "- [x] Fix Safari checkout\n")),
+    ],
+)
+async def test_damaged_or_misplaced_text_fails(tmp_path, task_id, script):
+    task = next(t for t in TASKS if t.id == task_id)
+    r = await outcome(tmp_path, task, script, "damaged")
+    assert r["outcome"] != "success", r["tool_calls"]
+
+
 # Routes that passed the first checks by mistake in the base measurement of 22 Dec 2026.
 FALSE_PASSES = {
     "obs-daily-01": {

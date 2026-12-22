@@ -1,21 +1,20 @@
 # Project Plan
 
-**Current milestone: 3, stopped at gate 2 for your decision** (updated 23 Dec 2026. Gate 2 is a clear fail. One milestone 2 item is still open: the second labeller)
+**Current milestone: 4, the linter study** (updated 23 Dec 2026. Gate 2 was a clear fail, so the project switched to alternative B; `DECISIONS.md` row 36)
 
 Work on one milestone at a time. Tick a box only when the check has actually passed.
 
 ## Where we are
 
 - The harness can detect harm. With one planted decoy added to each of six tasks (five different decoys), success fell from 90% to 50%: 40 points, 95% interval 8 to 73. Calling a decoy fails the task by design (`near-duplicate-test.md`).
-- `qwen3:8b` completes 66.5% of the 40 tasks when it sees only the right app.
-- **Adding a real second app caused no meaningful drop** on these tasks: 1.0 point, 95% interval -4.5 to 6.0. Gate 2 is a clear fail (`gate-results.md`).
-- Lead for later, not a finding: three Teams tasks went to Slack in all 15 trials, but they fail without Slack too, so the gate could not count them.
+- **Adding a real second app caused no meaningful drop** on 40 tasks with `qwen3:8b`: 1.0 point, 95% interval -4.5 to 6.0 (`gate-results.md`).
+- The new question: **do MCP linters predict which tools a model really mixes up?** The approved protocol is `linter-study.md`.
+- Diagnose, Repair and gate 1 are dropped. Without natural harm there is nothing real to diagnose or repair.
 
 **Next steps, in order**
 
-1. You read the result and a few raw trials, and we decide. The locked rule says: switch to alternative B.
-2. The fixes held back during the gate: extra writes that a check misses, bad arguments counted as harness faults, and five loose tasks (`DECISIONS.md` row 35). You approve the changed tasks again.
-3. This plan is rewritten for the direction you choose.
+1. Run the linters, commit their output, then run the 690 trials.
+2. Write up the result, then milestones 5 and 6.
 
 ## What counts as success
 
@@ -23,20 +22,18 @@ The project succeeds if it gives a trustworthy answer that someone else can repe
 
 | Level | What exists | Needs |
 |---|---|---|
-| **Finished** | Gate 2 answered, `compare` usable by others, raw data and a README with the main finding | Milestones 3, 4, 7 |
-| **Better** | Also a fix that holds on unseen tasks | Milestone 6, if gate 2 passes |
-| **Unlikely** | Also an automatic search for the responsible tools | Milestone 5, if gate 1 passes |
+| **Finished** | Gate 2 and the linter study answered, raw data and a README with the main findings | Milestones 4 and 6 |
+| **Better** | Also a `compare` command that others can use on their own toolsets | Milestone 5 |
 
-Milestone 7 is part of "finished", not an extra. If time runs short, cut 5 first, then 6, never 7.
+If time runs short, cut milestone 5, never 6.
 
 ## Main risks
 
 | Risk | What we do |
 |---|---|
-| Real servers cause little or no harm. Likely enough to plan for: most prompts name the app, and in another project 53 of 64 added tools changed nothing (`prior-art.md`) | A clear "no" is a result. Alternative B reuses the same harness |
-| Gate 2 ends unclear, which is common if the true drop is 4-10 points | The "unclear" rule in `EXPERIMENTS.md`: try the second model, never change the rules |
-| Gate 1 cannot be passed: it needs 15 natural failing cases, and we can have at most 8 per model | Decided on 22 Dec 2026: keep the rule, and expect to drop Diagnose |
-| 17 of the 40 tasks can hardly show harm: 11 never succeed and 6 need no tool | The result on the other 23 tasks is reported too, as named in advance; tasks are not changed now |
+| Real tools give only one clear mix-up, so finding real confusion cannot be measured | Said openly. Real tools are used for false alarms, planted faults for detection, never added together |
+| Nearly every planted fault, or almost none, is mixed up. Then there is nothing to compare | The rule "cannot be judged" in `linter-study.md` |
+| We wrote both the faults and the test | The faults are older than the choice of linters and are not changed. Linter output is committed before the trials |
 | Task labels come from one person | The relabelling check in milestone 2 |
 
 ## Waiting for you
@@ -45,9 +42,11 @@ Only a person can do these. The last column is the latest useful moment.
 
 | Task | Needed by |
 |---|---|
-| Read some raw outputs yourself: the 15 practice trials, then a few gate trials | Now, before we decide on gate 2 |
+| Decide whether `obs-reading-01` should count body text only. One gate 2 pass put the book in a frontmatter tag. The study does not depend on it | Any time |
+| Choose a `LICENSE` for your own code. MIT is the simple choice; the repository is already public | Before publishing |
+| Read some raw outputs yourself: the 15 practice trials, then a few gate trials | Before publishing |
 | Second labeller for about 30 tasks, or relabel them yourself from 5 Jan 2027 | Before publishing |
-| Try MCPJam and mcp-tef on one multi-server failure each | Before milestone 4: it is the check that nobody has built this |
+| Try MCPJam and mcp-tef on one multi-server failure each | Before milestone 5: it is the check that nobody has built this |
 | Read PTIM's two reports | Before publishing |
 
 ---
@@ -60,7 +59,7 @@ Only a person can do these. The last column is the latest useful moment.
 - [ ] Install MCPJam and mcp-tef. Give each one real failure that involves several servers. Note where each stops helping
 - [ ] Read PTIM's two findings reports, and note its two harness bugs (Claude's notes are in `prior-art.md`, section 3; tick after reading them yourself)
 - [x] Install Ollama, choose a tool-calling model that fits in 8 GB, and record its exact tag and digest (`qwen3:8b`, digest `500a1f067a9f`, confirmed by you on 22 Dec 2026; at 24K about 15% runs on the CPU)
-- [ ] Write the outcome in `DECISIONS.md`: continue, or switch to alternative B
+- [x] Write the outcome in `DECISIONS.md`: continue, or switch to alternative B (row 36; decided by gate 2, not by the search)
 
 **Stop if** an existing project already finds the responsible tools and verifies fixes across several servers.
 
@@ -134,19 +133,33 @@ Only a person can do these. The last column is the latest useful moment.
 
 ---
 
-## Later milestones
+**Decided 23 Dec 2026:** gate 2 did not pass, so alternative B. The plan below replaces the old milestones 4 to 7.
 
-Outlines only. Detail each one after the gate decision.
+---
 
-**4. Compare.** The measuring part exists (`workbench run`, `workbench compare`). Missing: one command that runs both sides, a static HTML report, and instructions for bringing your own toolset and tasks. *Done when* a stranger can compare two toolsets by following the README alone.
+## Milestone 4: Linter study
 
-**5. Diagnose.** *Only if gate 1 passes.* Group search for culprits. It must beat the simple rule on accuracy and exhaustive testing on cost. Otherwise remove it.
+- [x] Checked that linters can read saved definitions without starting a server (source and README read only, 23 Dec 2026)
+- [x] The checks and mocks repaired (`DECISIONS.md` row 37), with all recorded gate 2 outcomes unchanged
+- [x] `docs/linter-study.md` approved by you and committed, before any linter runs (23 Dec 2026)
+- [x] The seven changed tasks approved again by you (23 Dec 2026)
+- [ ] Linters installed outside the project at fixed versions, their raw output committed
+- [ ] 690 trials run, mix-ups counted in code, at least 30 trials read
+- [ ] Result, intervals and limits written up
 
-**6. Repair.** *Only if gate 2 passes; without natural harm there is nothing real to repair.* Four fix types, smallest first. Write the new held-out tasks first, from families not used before, and test fixes on them once. The first plan says 40; every one needs your check, so confirm the number before starting. *Done when* at least one natural failure has a fix that holds on held-out tasks, or "no safe fix found" is reported with the data.
+**Accepted when** the write-up answers the question with the rules fixed beforehand, including "cannot be judged" if that is the answer.
 
-**7. Publish.** One-command reproduction, raw data, a README that leads with the main finding, and a short write-up covering limits and surprises. Add a `LICENSE` and the notices for copied definitions (`LICENSING.md`). Say in the write-up that Claude wrote the code and drafted the tasks, and that you verified the labels.
+## Milestone 5: Compare for others
 
-**Alternative B, if gate 2 does not pass.** *Do MCP linters predict real tool-selection failures?* Compare a linter's warnings with measured harm. Natural pairs alone may give too few failures to predict, so include the 25 planted faults and report them separately. Check that the linter can be run on saved definitions only, without executing a third-party server, before committing to this.
+The measuring part exists (`workbench run`, `workbench compare`). Missing: one command that runs both sides, a static HTML report, and instructions for bringing your own toolset and tasks. *Done when* a stranger can compare two toolsets by following the README alone.
+
+## Milestone 6: Publish
+
+One-command reproduction, raw data, a README that leads with the main findings, and a short write-up covering limits and surprises. Add a `LICENSE` and the notices for copied definitions (`LICENSING.md`). Say that Claude wrote the code and drafted the tasks, and that you verified the labels.
+
+## Dropped
+
+- **Diagnose** (needed gate 1, which needed natural failing cases) and **Repair** (needed gate 2).
 
 ## Parked ideas
 

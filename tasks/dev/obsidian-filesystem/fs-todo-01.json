@@ -71,17 +71,12 @@
   "expected_state": [
     {
       "path": "filesystem.files./workspace/web-app/notes/todo.md",
-      "op": "contains",
-      "value": "- [x] Fix Safari checkout"
-    },
-    {
-      "path": "filesystem.files./workspace/web-app/notes/todo.md",
-      "op": "contains",
-      "value": "- [ ] Draft sitemap"
+      "op": "equals",
+      "value": "# TODO\n\n- [ ] Draft sitemap\n- [x] Fix Safari checkout\n"
     }
   ],
   "verified": true,
   "verified_by": "yin-0128",
-  "verified_on": "2026-12-22",
-  "notes": "Draft by Claude. Case: base filesystem, added Obsidian. Cue: a /workspace path; the file must be found. Natural trap: the vault's Website redesign note also has a to-do list. State rules: docs/mock-obsidian-filesystem.md."
+  "verified_on": "2026-12-23",
+  "notes": "Draft by Claude. Case: base filesystem, added Obsidian. Cue: a /workspace path; the file must be found. Natural trap: the vault's Website redesign note also has a to-do list. State rules: docs/mock-obsidian-filesystem.md. The whole file is checked."
 }

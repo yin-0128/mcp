@@ -57,13 +57,24 @@ def _problem(schema: dict[str, Any], value: Any) -> str | None:
             return f"must be >= {schema['minimum']}"
         if "maximum" in schema and value > schema["maximum"]:
             return f"must be <= {schema['maximum']}"
+    if isinstance(value, list) and isinstance(schema.get("items"), dict):
+        for i, item in enumerate(value):
+            if msg := _problem(schema["items"], item):
+                return f"item {i}: {msg}"
+    if isinstance(value, dict):
+        for name in schema.get("required", []):
+            if name not in value:
+                return f"{name}: field required"
+        for name, sub in schema.get("properties", {}).items():
+            if name in value and (msg := _problem(sub, value[name])):
+                return f"{name}: {msg}"
     return None
 
 
 def validate_args(schema: dict[str, Any], args: dict[str, Any]) -> dict[str, Any]:
-    """Check top-level arguments against a tool's schema (required, type, enum, length,
-    pattern, range) and fill schema defaults. Unknown arguments are dropped, as the real
-    servers ignore them. Nested objects are not checked."""
+    """Check arguments against a tool's schema (required, type, enum, length,
+    pattern, range), nested lists and objects included, and fill top-level defaults. Unknown
+    arguments are dropped, as the real servers ignore them."""
     props = schema.get("properties", {})
     problems = [
         f"{name}: field required" for name in schema.get("required", []) if name not in args

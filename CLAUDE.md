@@ -1,10 +1,11 @@
 # MCP Toolset Workbench
 
-A command-line test workbench for agents that combine several MCP servers. It answers three questions:
+A command-line test workbench for agents that combine several MCP servers. It answers two questions:
 
 1. **Compare:** did a toolset change break the agent?
-2. **Diagnose:** which tools caused it?
-3. **Repair:** what is the smallest fix, proven on unseen tasks?
+2. **Linter study:** do MCP linters predict which tools a model really mixes up? (`docs/linter-study.md`)
+
+Diagnose and Repair were planned and then dropped, because gate 2 did not pass.
 
 "MCP Toolset Workbench" is a working name. The Python package is `workbench`.
 
@@ -15,6 +16,7 @@ A command-line test workbench for agents that combine several MCP servers. It an
 - `docs/EXPERIMENTS.md`: experiment rules and the two gates. Read before touching anything that produces or analyses results.
 - `docs/DECISIONS.md`: choices already made, with reasons, and the measurements so far.
 - `docs/gate-results.md`: what the gates showed, with limits.
+- `docs/linter-study.md`: the protocol of the current study. Its rules do not change once it is approved.
 - `docs/experiment-choices.md`: the reasoning behind the gate rules.
 - `docs/RESEARCH.md`: background and sources. Long; search it rather than reading it all.
 
@@ -23,7 +25,7 @@ If documents disagree, the order is EXPERIMENTS, DECISIONS, SPEC, PLAN, RESEARCH
 ## Scope rules
 
 - Work only on the current milestone in `docs/PLAN.md`. Do not build ahead.
-- **Diagnose and Repair must not be built until the gates in milestone 3 pass.** They may turn out to be unnecessary.
+- **Diagnose and Repair must not be built.** Gate 2 did not pass (`docs/DECISIONS.md` row 36).
 - Never add: a gateway or proxy, a dashboard or web app, a tool-retrieval engine, a relationship graph, LLM-generated quality scores, or a public ranking of servers.
 - If a task seems to need something outside the spec, stop and ask.
 

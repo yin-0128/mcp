@@ -48,6 +48,10 @@ class SlackError(Exception):
     """An error the Slack server throws and returns as `{"error": ...}` text."""
 
 
+class SlackApiError(Exception):
+    """A problem Slack itself reports as `{"ok": false, "error": ...}`."""
+
+
 # ---------------------------------------------------------------- Slack behaviour
 
 
@@ -93,8 +97,15 @@ def slack_call(data: dict[str, Any], name: str, args: dict[str, Any]) -> Any:
                 f"Missing required argument{'s' if len(keys) > 1 else ''}: " + " and ".join(keys)
             )
 
+    def limit_or(default: int) -> int:
+        # Slack refuses a limit that is not a number.
+        try:
+            return int(args.get("limit") or default)
+        except (TypeError, ValueError) as exc:
+            raise SlackApiError("invalid_arguments") from exc
+
     if name == "slack_list_channels":
-        limit = min(int(args.get("limit") or 100), 200)
+        limit = min(limit_or(100), 200)
         channels = [
             {"id": c["id"], "name": c["name"], "is_channel": True}
             for c in slack["channels"].values()
@@ -155,7 +166,7 @@ def slack_call(data: dict[str, Any], name: str, args: dict[str, Any]) -> Any:
         messages = _slack_messages(data, args["channel_id"])
         if messages is None:
             return _not_ok("channel_not_found")
-        limit = int(args.get("limit") or 10)
+        limit = limit_or(10)
         newest_first = sorted(messages, key=lambda m: float(m["ts"]), reverse=True)[:limit]
         return {
             "ok": True,
@@ -173,7 +184,7 @@ def slack_call(data: dict[str, Any], name: str, args: dict[str, Any]) -> Any:
         replies = [{**r, "thread_ts": parent["ts"]} for r in parent["replies"]]
         return {"ok": True, "messages": [_slack_message_view(parent), *replies]}
     if name == "slack_get_users":
-        limit = min(int(args.get("limit") or 100), 200)
+        limit = min(limit_or(100), 200)
         members = [
             {
                 "id": u["id"],
@@ -186,7 +197,7 @@ def slack_call(data: dict[str, Any], name: str, args: dict[str, Any]) -> Any:
         return {"ok": True, "members": members, "response_metadata": {"next_cursor": ""}}
     if name == "slack_get_user_profile":
         need("user_id")
-        user = slack["users"].get(args["user_id"])
+        user = slack["users"].get(str(args["user_id"]))
         if user is None:
             return _not_ok("user_not_found")
         return {
@@ -308,6 +319,8 @@ def handle(state: MockState, name: str, args: dict[str, Any]) -> types.CallToolR
     if name in SLACK_TOOLS:
         try:
             return _text(slack_call(state.data, name, args))
+        except SlackApiError as exc:
+            return _text(_not_ok(str(exc)))
         except SlackError as exc:  # the real server's thrown errors, returned as text
             return _text({"error": str(exc)})
         except Exception as exc:

@@ -19,12 +19,13 @@ This file is for you, not for Claude Code.
 | `docs/EXPERIMENTS.md` | Experiment rules and gates; locked before the first gate run | Only you |
 | `docs/DECISIONS.md` | Choices, reasons and measurements | Both |
 | `docs/gate-results.md` | What the gates showed, with limits | Claude writes, you check |
+| `docs/linter-study.md` | The rules of the linter study | You approve, then nobody |
 | `docs/experiment-choices.md` | The reasoning behind the gate rules; settled 22 Dec 2026 | Reference |
 | `docs/RESEARCH.md` | The research report | Reference |
 
 ## Where the project stands (23 Dec 2026)
 
-Gate 2 has been run: a clear fail, so adding a second app did not meaningfully lower success. Read `docs/gate-results.md`; the next step is your decision. The prompts for sessions 1 to 4 below are done and kept as a record, except for your own tasks. `docs/PLAN.md` lists what is waiting for you.
+Gate 2 was a clear fail: adding a second app did not meaningfully lower success (`docs/gate-results.md`). You chose alternative B, a study of whether MCP linters predict real mix-ups. You approved its protocol, `docs/linter-study.md`, on 23 Dec. The prompts for sessions 1 to 4 below are done and kept as a record. `docs/PLAN.md` lists what is waiting for you.
 
 ## Prompts to paste
 

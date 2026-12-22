@@ -438,7 +438,7 @@ def _unquote(v: str) -> str:
 
 
 def _jira_issue(data: dict[str, Any], key: str) -> dict[str, Any]:
-    issue = data["jira"]["issues"].get(key.upper())
+    issue = data["jira"]["issues"].get(str(key).upper())
     if issue is None:
         raise ToolFailure(f"Issue {key} does not exist or you do not have permission to see it.")
     return issue
@@ -591,7 +591,10 @@ def _set_jira_fields(data: dict[str, Any], issue: dict[str, Any], fields: dict[s
             issue["parent"] = parent
         elif key == "components":
             if value is None or isinstance(value, list):
-                issue["components"] = [c["name"] if isinstance(c, dict) else c for c in value or []]
+                names = [c.get("name") if isinstance(c, dict) else c for c in value or []]
+                if not all(isinstance(n, str) for n in names):
+                    raise ToolFailure("Each component needs a name")
+                issue["components"] = names
         elif key == "resolution":
             issue["resolution"] = value.get("name") if isinstance(value, dict) else value
         elif key.startswith("customfield_"):

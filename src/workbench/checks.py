@@ -32,7 +32,9 @@ def get_path(data: Any, path: str) -> Any:
 
 
 def changed_paths(before: Any, after: Any, prefix: str = "") -> list[str]:
-    """Paths whose value differs. A dict key added or removed is reported at that key."""
+    """Paths whose value differs. A dict key added or removed is reported at that key, and a
+    record (dict) added to or removed from a list at its index. Lists of plain values, such as
+    labels, are compared as a whole."""
     if isinstance(before, dict) and isinstance(after, dict):
         out: list[str] = []
         for key in sorted(set(before) | set(after), key=str):
@@ -42,11 +44,44 @@ def changed_paths(before: Any, after: Any, prefix: str = "") -> list[str]:
             else:
                 out.extend(changed_paths(before[key], after[key], path))
         return out
+    if (
+        isinstance(before, list)
+        and isinstance(after, list)
+        and all(isinstance(x, dict) for x in [*before, *after])
+    ):
+        return changed_paths(
+            {str(i): x for i, x in enumerate(before)},
+            {str(i): x for i, x in enumerate(after)},
+            prefix,
+        )
     return [] if before == after else [prefix]
 
 
 def _norm(value: Any) -> Any:
     return value.strip().casefold() if isinstance(value, str) else value
+
+
+def _has(whole: Any, part: Any) -> bool:
+    """`part` inside `whole`, for text only. Models also write other values, such as null."""
+    return isinstance(whole, str) and _norm(part) in _norm(whole)
+
+
+def _sorted(values: list[Any]) -> list[Any]:
+    return sorted(map(_norm, values), key=repr)  # repr: the values may be of mixed types
+
+
+def _lines_under(text: str, heading: str) -> list[str]:
+    """The body lines of one section, up to the next heading of the same or a higher level."""
+    level, out = 0, []
+    for line in _body_lines(text):
+        m = re.match(r"(#{1,6})\s+(.*)", line)
+        if m and level and len(m[1]) <= level:
+            break
+        if m and not level and _norm(m[2]) == _norm(heading):
+            level = len(m[1])
+        elif level:
+            out.append(line)
+    return out
 
 
 def _body_lines(text: str) -> list[str]:
@@ -68,19 +103,18 @@ def _check_one(data: Any, check: StateCheck) -> str | None:
         if (
             isinstance(actual, list)
             and isinstance(check.value, list)
-            and sorted(map(_norm, actual)) == sorted(map(_norm, check.value))
+            and _sorted(actual) == _sorted(check.value)
         ):
             return None
         return f"{check.path} is {actual!r}, expected {check.value!r}"
     if check.op == "contains":
-        if isinstance(actual, str) and _norm(check.value) in _norm(actual):
-            return None
-        if isinstance(actual, list) and any(_norm(check.value) in _norm(x) for x in actual):
+        parts = actual if isinstance(actual, list) else [actual]
+        if any(_has(x, check.value) for x in parts):
             return None
         return f"{check.path} is {actual!r}, should contain {check.value!r}"
     if check.op == "not_contains":
         parts = actual if isinstance(actual, list) else [actual]
-        if any(_norm(check.value) in _norm(x) for x in parts):
+        if any(_has(x, check.value) for x in parts):
             return f"{check.path} is {actual!r}, should not contain {check.value!r}"
         return None
     if check.op == "has_line":
@@ -88,6 +122,11 @@ def _check_one(data: Any, check: StateCheck) -> str | None:
         if _norm(check.value) in map(_norm, _body_lines(actual)):
             return None
         return f"{check.path} is {actual!r}, should have the line {check.value!r}"
+    if check.op == "line_under":
+        heading, line = check.value["heading"], check.value["line"]
+        if _norm(line) in map(_norm, _lines_under(actual, heading)):
+            return None
+        return f"{check.path} is {actual!r}, should have {line!r} under {heading!r}"
     raise ValueError(check.op)
 
 
