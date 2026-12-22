@@ -143,6 +143,14 @@ def summary(results: Path) -> None:
         unverified = sorted({r["task_id"] for r in records if not r.get("task_verified")})
         if unverified:
             typer.echo(f"WARNING: unverified tasks used (debugging only): {unverified}")
+    given_up = {(r["task_id"], r["repeat"]) for r in records} - {
+        (r["task_id"], r["repeat"]) for r in model_trials
+    }
+    if given_up:
+        typer.echo(
+            f"WARNING: {len(given_up)} trial(s) have only infrastructure errors, so there is no "
+            f"result for them (task, repeat): {sorted(given_up)}"
+        )
     cut = unreadable_lines(results)
     if cut:
         typer.echo(
@@ -169,7 +177,7 @@ def compare(
     for r in c.tasks:
         typer.echo(
             f"{r.task_id:24} {r.before:6.0%} -> {r.after:6.0%}  "
-            f"({r.trials} per side, decoy called in {r.decoy_trials})"
+            f"({r.trials} per side, new tool called in {r.new_tool_trials})"
         )
     typer.echo(f"success {c.before:.1%} -> {c.after:.1%}")
     typer.echo(
@@ -177,7 +185,8 @@ def compare(
         f"(bootstrap over {len(c.tasks)} tasks)"
     )
     typer.echo(
-        f"failed after: {c.failed_after}, of which called a decoy: {c.failed_after_with_decoy}"
+        f"failed after: {c.failed_after}, of which called a new tool (one not shown before): "
+        f"{c.failed_after_with_new_tool}"
     )
     typer.echo(f"infrastructure errors, not counted: {c.infrastructure_errors}")
 

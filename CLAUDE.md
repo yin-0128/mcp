@@ -14,10 +14,11 @@ A command-line test workbench for agents that combine several MCP servers. It an
 - `docs/SPEC.md`: what the product does, data formats, exclusions.
 - `docs/EXPERIMENTS.md`: experiment rules and the two gates. Read before touching anything that produces or analyses results.
 - `docs/DECISIONS.md`: choices already made, with reasons, and the measurements so far.
+- `docs/gate-results.md`: what the gates showed, with limits.
 - `docs/experiment-choices.md`: the reasoning behind the gate rules.
 - `docs/RESEARCH.md`: background and sources. Long; search it rather than reading it all.
 
-If documents disagree, the order is EXPERIMENTS, SPEC, PLAN, RESEARCH.
+If documents disagree, the order is EXPERIMENTS, DECISIONS, SPEC, PLAN, RESEARCH. Within DECISIONS, the newest entry wins.
 
 ## Scope rules
 

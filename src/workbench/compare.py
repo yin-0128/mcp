@@ -25,7 +25,7 @@ class TaskRow(BaseModel):
     trials: int  # per side
     before: float  # success rate
     after: float
-    decoy_trials: int  # "after" trials that called a planted tool
+    new_tool_trials: int  # "after" trials that called a tool shown only on that side
 
 
 class Comparison(BaseModel):
@@ -36,7 +36,7 @@ class Comparison(BaseModel):
     low: float
     high: float
     failed_after: int
-    failed_after_with_decoy: int
+    failed_after_with_new_tool: int
     infrastructure_errors: int
 
 
@@ -49,8 +49,18 @@ def bootstrap(differences: list[float]) -> tuple[float, float]:
     return round(means[cut], 9), round(means[RESAMPLES - 1 - cut], 9)
 
 
-def called_decoy(record: dict[str, Any]) -> bool:
-    return any((c["tool"] or "").startswith("planted/") for c in record["tool_calls"])
+def called_new_tool(before: dict[str, Any], after: dict[str, Any]) -> bool:
+    """Whether the "after" trial called a tool that its "before" partner did not show: a planted
+    decoy, or a tool of the added app."""
+    new = set(after["visible_tools"]) - set(before["visible_tools"])
+    return any(c["tool"] in new for c in after["tool_calls"])
+
+
+def _condition(records: list[dict[str, Any]]) -> str:
+    names = sorted({r["condition"] for r in records})
+    if len(names) != 1:
+        raise NotComparable(f"The trials on one side mix conditions: {names}")
+    return names[0]
 
 
 def _group(records: list[dict[str, Any]]) -> dict[str, dict[int, dict[str, Any]]]:
@@ -73,19 +83,23 @@ def compare(before: list[dict[str, Any]], after: list[dict[str, Any]]) -> Compar
         values = [r[key] for r in [*before, *after]]
         if any(v != values[0] for v in values):
             raise NotComparable(f"The trials differ in {key}")
-    rows = []
+    if (_condition(before), _condition(after)) == ("added", "base"):
+        raise NotComparable("The sides look swapped: give the base files as BEFORE")
+    rows, failed_with_new_tool = [], 0
     for task_id in sorted(a):
         left, right = a[task_id], b[task_id]
         if {k: r["seed"] for k, r in left.items()} != {k: r["seed"] for k, r in right.items()}:
             raise NotComparable(f"{task_id}: the two sides have different repeats or seeds")
         n = len(left)
+        called = {k for k, r in right.items() if called_new_tool(left[k], r)}
+        failed_with_new_tool += sum(right[k]["outcome"] != "success" for k in called)
         rows.append(
             TaskRow(
                 task_id=task_id,
                 trials=n,
                 before=sum(r["outcome"] == "success" for r in left.values()) / n,
                 after=sum(r["outcome"] == "success" for r in right.values()) / n,
-                decoy_trials=sum(map(called_decoy, right.values())),
+                new_tool_trials=len(called),
             )
         )
     low, high = bootstrap([r.before - r.after for r in rows])
@@ -99,7 +113,7 @@ def compare(before: list[dict[str, Any]], after: list[dict[str, Any]]) -> Compar
         low=low,
         high=high,
         failed_after=len(failed),
-        failed_after_with_decoy=sum(map(called_decoy, failed)),
+        failed_after_with_new_tool=failed_with_new_tool,
         infrastructure_errors=sum(
             r["outcome"] == "infrastructure_error" for r in [*before, *after]
         ),

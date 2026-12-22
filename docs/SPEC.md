@@ -93,6 +93,7 @@ Two servers may offer tools with the same name, so identify a tool by server *an
 | `outcome` | `success`, `wrong_tool`, `wrong_arguments`, `no_call`, `unneeded_call`, `format_error`, `step_limit` or `infrastructure_error` |
 | `final_state_ok`, `state_failures` | The primary result, and why it failed |
 | `arguments_ok` | Whether the required values were used. For reading failures only; it does not decide the outcome |
+| `step_limit` | Most model calls allowed in one trial. Recorded since 23 Dec 2026; earlier runs used 8 |
 | `other_models_loaded`, `fake` | Whether another model shared the GPU, and whether a fake model was used |
 | `prompt_tokens`, `output_tokens`, `latency_ms` | Cost |
 

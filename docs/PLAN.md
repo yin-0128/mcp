@@ -1,20 +1,21 @@
 # Project Plan
 
-**Current milestone: 3, gate 2 not started** (updated 22 Dec 2026; the rules are locked. One milestone 2 item is still open: the second labeller)
+**Current milestone: 3, stopped at gate 2 for your decision** (updated 23 Dec 2026. Gate 2 is a clear fail. One milestone 2 item is still open: the second labeller)
 
 Work on one milestone at a time. Tick a box only when the check has actually passed.
 
 ## Where we are
 
-- The harness works. One planted decoy cut success from 90% to 50% (`near-duplicate-test.md`).
+- The harness can detect harm. With one planted decoy added to each of six tasks (five different decoys), success fell from 90% to 50%: 40 points, 95% interval 8 to 73. Calling a decoy fails the task by design (`near-duplicate-test.md`).
 - `qwen3:8b` completes 66.5% of the 40 tasks when it sees only the right app.
-- **Not known yet: whether real overlapping servers cause harm.** That is gate 2, and it decides the rest.
+- **Adding a real second app caused no meaningful drop** on these tasks: 1.0 point, 95% interval -4.5 to 6.0. Gate 2 is a clear fail (`gate-results.md`).
+- Lead for later, not a finding: three Teams tasks went to Slack in all 15 trials, but they fail without Slack too, so the gate could not count them.
 
 **Next steps, in order**
 
-1. Claude proposes the exact gate 2 commands, and you approve them.
-2. Gate 2 runs, about 1.5 hours on this machine.
-3. We stop and decide.
+1. You read the result and a few raw trials, and we decide. The locked rule says: switch to alternative B.
+2. The fixes held back during the gate: extra writes that a check misses, bad arguments counted as harness faults, and five loose tasks (`DECISIONS.md` row 35). You approve the changed tasks again.
+3. This plan is rewritten for the direction you choose.
 
 ## What counts as success
 
@@ -44,7 +45,7 @@ Only a person can do these. The last column is the latest useful moment.
 
 | Task | Needed by |
 |---|---|
-| Read some raw outputs yourself: the 15 practice trials, then a few gate trials | Before you trust gate 2 |
+| Read some raw outputs yourself: the 15 practice trials, then a few gate trials | Now, before we decide on gate 2 |
 | Second labeller for about 30 tasks, or relabel them yourself from 5 Jan 2027 | Before publishing |
 | Try MCPJam and mcp-tef on one multi-server failure each | Before milestone 4: it is the check that nobody has built this |
 | Read PTIM's two reports | Before publishing |
@@ -111,12 +112,12 @@ Only a person can do these. The last column is the latest useful moment.
 
 **Gate 2 first**
 
-- [ ] Exact commands and time written down and approved by you before the start
-- [ ] 40 tasks × 5 repeats × base and added, both fresh, in one session with no other work on the GPU
-- [ ] Raw outputs read by hand: at least 20 failed and 10 successful trials
-- [ ] Passing trials replayed and checked for false passes (four were found in the first base run)
-- [ ] The second model, if the rules call for it: cost estimate and your approval first
-- [ ] `docs/gate-results.md` states the result, the decision and the limits
+- [x] Exact commands and time written down and approved by you before the start
+- [x] 40 tasks × 5 repeats × base and added, both fresh, in one session with no other work on the GPU (400 trials, 82 minutes)
+- [x] Raw outputs read: at least 20 failed and 10 successful trials (by Claude; your own reading is still open, see "Waiting for you")
+- [x] Passing trials replayed and checked for false passes (one found; it does not change the result)
+- [x] The second model, if the rules call for it: not needed, the result is a clear fail
+- [x] `docs/gate-results.md` states the result, the decision and the limits
 
 **Then gate 1, only if gate 2 passed and there are enough natural failing cases**
 

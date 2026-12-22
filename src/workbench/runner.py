@@ -331,6 +331,7 @@ async def run_trial(
         "model": model_info["model"],
         "model_digest": model_info["model_digest"],
         "settings": model_info["settings"],
+        "step_limit": cfg.step_limit,
         "other_models_loaded": model_info.get("other_models_loaded"),
         "tool_calls": calls,
         "raw_response": raw_responses,

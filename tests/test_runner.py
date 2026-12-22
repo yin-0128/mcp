@@ -2,8 +2,10 @@ import json
 
 import pytest
 from conftest import DEV_TASKS
+from typer.testing import CliRunner
 
 from workbench.budget import ToolsetTooLarge
+from workbench.cli import app
 from workbench.models.base import FormatError, ModelUnavailable
 from workbench.models.fake import FakeModel, reply, tool_turns
 from workbench.runner import RunConfig, StopRun, read_records, run
@@ -62,6 +64,7 @@ async def test_three_tasks_five_repeats_give_fifteen_valid_records(tmp_path, tas
     assert all(r["fake"] is True and r["model"] == "fake:scripted" for r in records)
     assert all(r["raw_response"] and r["toolset_id"] and r["tool_order"] for r in records)
     assert len({r["trial_id"] for r in records}) == 15
+    assert {r["step_limit"] for r in records} == {c.step_limit}
     comment = next(r for r in records if r["task_id"] == "issues-comment-01")
     assert [c["tool"] for c in comment["tool_calls"]] == [
         "issues/search_issues",
@@ -124,6 +127,19 @@ async def test_infrastructure_errors_are_recorded_and_retried(tmp_path, tasks):
     assert [r["outcome"] for r in records].count("infrastructure_error") == 3
     assert [r["outcome"] for r in records].count("success") == 3
     assert {r["attempt"] for r in records if r["outcome"] == "success"} == {2}
+
+
+@pytest.mark.anyio
+async def test_summary_names_trials_given_up_after_infrastructure_errors(tmp_path, tasks):
+    def broken(messages, tools):
+        if "file a new bug" in messages[1]["content"]:
+            raise ModelUnavailable("connection refused")
+        return solver(messages, tools)
+
+    c = cfg(tmp_path, repeats=1)
+    await run(tasks, FakeModel(broken), c)
+    out = CliRunner().invoke(app, ["summary", str(c.results_path)]).output
+    assert "1 trial(s) have only infrastructure errors" in out and "issues-create-01" in out
 
 
 @pytest.mark.anyio

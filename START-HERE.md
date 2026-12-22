@@ -18,12 +18,13 @@ This file is for you, not for Claude Code.
 | `docs/SPEC.md` | What to build and what not to build | You approve |
 | `docs/EXPERIMENTS.md` | Experiment rules and gates; locked before the first gate run | Only you |
 | `docs/DECISIONS.md` | Choices, reasons and measurements | Both |
+| `docs/gate-results.md` | What the gates showed, with limits | Claude writes, you check |
 | `docs/experiment-choices.md` | The reasoning behind the gate rules; settled 22 Dec 2026 | Reference |
 | `docs/RESEARCH.md` | The research report | Reference |
 
-## Where the project stands (22 Dec 2026)
+## Where the project stands (23 Dec 2026)
 
-Sessions 1 to 3 below are done, except for your own tasks. `docs/EXPERIMENTS.md` is locked. Your next step is the prompt for session 4. `docs/PLAN.md` lists what is waiting for you.
+Gate 2 has been run: a clear fail, so adding a second app did not meaningfully lower success. Read `docs/gate-results.md`; the next step is your decision. The prompts for sessions 1 to 4 below are done and kept as a record, except for your own tasks. `docs/PLAN.md` lists what is waiting for you.
 
 ## Prompts to paste
 

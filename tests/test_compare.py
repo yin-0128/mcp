@@ -23,6 +23,8 @@ def trial(task, repeat, ok, **extra):
         "settings": {"num_ctx": 1},
         "fake": True,
         "tool_calls": [],
+        "condition": "base",
+        "visible_tools": ["own/a"],
     } | extra
 
 
@@ -63,14 +65,27 @@ def test_tasks_not_trials_are_the_unit():
     assert (few.drop, few.low, few.high) == (many.drop, many.low, many.high)
 
 
-def test_decoy_calls_and_infrastructure_errors_are_counted():
-    after = side([10, 8])
-    after[-1]["tool_calls"] = [{"tool": "planted/x", "arguments": {}}]
-    after[-2]["tool_calls"] = [{"tool": None, "arguments": {}}]
-    broken = trial("t00", 0, False) | {"outcome": "infrastructure_error"}
+BOTH = {"condition": "added", "visible_tools": ["other/x", "own/a"]}
+
+
+def test_calls_to_new_tools_and_infrastructure_errors_are_counted():
+    after = side([10, 8], **BOTH)
+    after[-1]["tool_calls"] = [{"tool": "other/x", "arguments": {}}]
+    after[-2]["tool_calls"] = [{"tool": None, "arguments": {}}, {"tool": "own/a", "arguments": {}}]
+    broken = trial("t00", 0, False, **BOTH) | {"outcome": "infrastructure_error"}
     c = compare(side([10, 10]), [broken, *after])
-    assert (c.failed_after, c.failed_after_with_decoy, c.infrastructure_errors) == (2, 1, 1)
-    assert [t.decoy_trials for t in c.tasks] == [0, 1] and c.tasks[0].after == 1
+    assert (c.failed_after, c.failed_after_with_new_tool) == (2, 1)
+    assert c.infrastructure_errors == 1
+    assert [t.new_tool_trials for t in c.tasks] == [0, 1] and c.tasks[0].after == 1
+
+
+def test_swapped_or_mixed_conditions_are_refused():
+    base, added = side([10, 10]), side([5, 5], **BOTH)
+    assert compare(base, added).drop == 0.5
+    with pytest.raises(NotComparable, match="swapped"):
+        compare(added, base)
+    with pytest.raises(NotComparable, match="mix conditions"):
+        compare(base, [*added[:10], *side([10, 10])[10:]])
 
 
 @pytest.mark.parametrize(
