@@ -153,6 +153,25 @@ def toolsets() -> dict[str, list[dict[str, Any]]]:
 # ---------------------------------------------------------------- warnings
 
 
+def read_warnings(linter: str, folder: Path = ROOT / "results" / "linters") -> dict[str, set[Pair]]:
+    """The pairs each linter warned about, per toolset, from its raw output."""
+    out = {}
+    for path in sorted((folder / linter).glob("*.json")):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if linter == "mcp-contrast":
+            # "clean" pairs are similar pairs it judged to be fine, so they are not warnings.
+            pairs = {frozenset(t["name"] for t in f["tools"]) for f in data["findings"]}
+        else:
+            pairs = {
+                frozenset((tool["name"], re.match(r"near-duplicate of '(.+?)' ", f["hint"])[1]))
+                for tool in data["tools"]
+                for f in tool["findings"]
+                if f["rule"] == "near-duplicate-names"
+            }
+        out[path.stem] = pairs
+    return out
+
+
 def case_warned(case: Case, warned: dict[str, set[Pair]]) -> bool:
     wanted = {frozenset(p) for p in itertools.product(case.changed, case.key_tools)}
     return bool(wanted & warned[case.fault])

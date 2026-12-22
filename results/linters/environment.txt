@@ -1,0 +1,25 @@
+anyio==4.16.0
+click==8.5.1
+colorama==0.4.6
+filelock==4.7.0
+fsspec==2026.9.0
+h11==0.16.0
+hf-xet==1.8.2
+httpcore2==2.18.1
+httpx2==2.18.1
+huggingface-hub==2.8.0
+idna==3.22
+jinja2==3.1.6
+markupsafe==3.0.4
+mcp-contrast==0.1.0  # wheel sha256 2090224b0dee06427e2b7b35c56f09be76d11362f1af2049ed0da283faecefd7
+# mcp-lint: https://github.com/hahahahahahahahah6/mcp-lint at dcb9796a5304bcf007feeb2c6d0d8a216877bb88
+model2vec==0.13.0
+model2vec-rs==0.6.1
+numpy==2.5.5
+packaging==26.4
+pyyaml==6.0.5
+safetensors==0.8.0
+tokenizers==0.23.3
+tqdm==4.70.2
+truststore==0.10.5
+typing-extensions==4.16.0

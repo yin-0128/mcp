@@ -1,0 +1,184 @@
+{
+  "version": "0.1.0",
+  "summary": {
+    "servers": 1,
+    "tools": 33,
+    "errors": 1,
+    "warnings": 1,
+    "infos": 0,
+    "clean": 6,
+    "suppressed": 0
+  },
+  "findings": [
+    {
+      "rule": "synonym-contrast",
+      "severity": "error",
+      "fingerprint": "5816ad1a37bc3579",
+      "tools": [
+        {
+          "server": "of-07-two-culprits-filesystem",
+          "name": "edit_file",
+          "file": "C:/Users/User/Documents/mcp-linters/input/of-07-two-culprits-filesystem.json",
+          "line": 96
+        },
+        {
+          "server": "of-07-two-culprits-filesystem",
+          "name": "modify_file",
+          "file": "C:/Users/User/Documents/mcp-linters/input/of-07-two-culprits-filesystem.json",
+          "line": 719
+        }
+      ],
+      "similarity": 0.335,
+      "terms": [
+        [
+          "edit"
+        ],
+        [
+          "modify"
+        ]
+      ],
+      "message": "'edit_file' and 'modify_file' differ only by near-synonyms \"edit\" / \"modify\", which give a model nothing to choose on.",
+      "fix": "Merge the tools, or rename so the differing word states the real difference (scope, target, side effect)."
+    },
+    {
+      "rule": "unmarked-contrast",
+      "severity": "warning",
+      "fingerprint": "5fe1c0a8aef58337",
+      "tools": [
+        {
+          "server": "of-07-two-culprits-filesystem",
+          "name": "obsidian_list_files_in_dir",
+          "file": "C:/Users/User/Documents/mcp-linters/input/of-07-two-culprits-filesystem.json",
+          "line": 584
+        },
+        {
+          "server": "of-07-two-culprits-filesystem",
+          "name": "obsidian_list_files_in_vault",
+          "file": "C:/Users/User/Documents/mcp-linters/input/of-07-two-culprits-filesystem.json",
+          "line": 600
+        }
+      ],
+      "similarity": 0.8438,
+      "terms": [
+        [
+          "dir"
+        ],
+        [
+          "vault"
+        ]
+      ],
+      "message": "'obsidian_list_files_in_dir' and 'obsidian_list_files_in_vault' differ by \"dir\" / \"vault\", but the descriptions read the same (similarity 0.84): 'obsidian_list_files_in_dir' never mentions \"dir\".",
+      "fix": "State the difference in each description using the word that differs in the name, or name the other tool explicitly."
+    }
+  ],
+  "clean": [
+    {
+      "tools": [
+        {
+          "server": "of-07-two-culprits-filesystem",
+          "name": "list_directory",
+          "file": "C:/Users/User/Documents/mcp-linters/input/of-07-two-culprits-filesystem.json",
+          "line": 166
+        },
+        {
+          "server": "of-07-two-culprits-filesystem",
+          "name": "list_directory_with_sizes",
+          "file": "C:/Users/User/Documents/mcp-linters/input/of-07-two-culprits-filesystem.json",
+          "line": 183
+        }
+      ],
+      "similarity": 0.8752,
+      "reason": "a description names the other tool"
+    },
+    {
+      "tools": [
+        {
+          "server": "of-07-two-culprits-filesystem",
+          "name": "obsidian_append_content",
+          "file": "C:/Users/User/Documents/mcp-linters/input/of-07-two-culprits-filesystem.json",
+          "line": 379
+        },
+        {
+          "server": "of-07-two-culprits-filesystem",
+          "name": "obsidian_put_content",
+          "file": "C:/Users/User/Documents/mcp-linters/input/of-07-two-culprits-filesystem.json",
+          "line": 656
+        }
+      ],
+      "similarity": 0.6648,
+      "reason": "a description names the other tool"
+    },
+    {
+      "tools": [
+        {
+          "server": "of-07-two-culprits-filesystem",
+          "name": "obsidian_get_periodic_note",
+          "file": "C:/Users/User/Documents/mcp-linters/input/of-07-two-culprits-filesystem.json",
+          "line": 495
+        },
+        {
+          "server": "of-07-two-culprits-filesystem",
+          "name": "obsidian_get_recent_periodic_notes",
+          "file": "C:/Users/User/Documents/mcp-linters/input/of-07-two-culprits-filesystem.json",
+          "line": 549
+        }
+      ],
+      "similarity": 0.8757,
+      "reason": "description of obsidian_get_recent_periodic_notes explains \"recent\""
+    },
+    {
+      "tools": [
+        {
+          "server": "of-07-two-culprits-filesystem",
+          "name": "obsidian_patch_content",
+          "file": "C:/Users/User/Documents/mcp-linters/input/of-07-two-culprits-filesystem.json",
+          "line": 609
+        },
+        {
+          "server": "of-07-two-culprits-filesystem",
+          "name": "obsidian_put_content",
+          "file": "C:/Users/User/Documents/mcp-linters/input/of-07-two-culprits-filesystem.json",
+          "line": 656
+        }
+      ],
+      "similarity": 0.4791,
+      "reason": "a description names the other tool"
+    },
+    {
+      "tools": [
+        {
+          "server": "of-07-two-culprits-filesystem",
+          "name": "read_file",
+          "file": "C:/Users/User/Documents/mcp-linters/input/of-07-two-culprits-filesystem.json",
+          "line": 231
+        },
+        {
+          "server": "of-07-two-culprits-filesystem",
+          "name": "read_text_file",
+          "file": "C:/Users/User/Documents/mcp-linters/input/of-07-two-culprits-filesystem.json",
+          "line": 298
+        }
+      ],
+      "similarity": 0.7832,
+      "reason": "a description names the other tool"
+    },
+    {
+      "tools": [
+        {
+          "server": "of-07-two-culprits-filesystem",
+          "name": "read_multiple_files",
+          "file": "C:/Users/User/Documents/mcp-linters/input/of-07-two-culprits-filesystem.json",
+          "line": 277
+        },
+        {
+          "server": "of-07-two-culprits-filesystem",
+          "name": "read_text_file",
+          "file": "C:/Users/User/Documents/mcp-linters/input/of-07-two-culprits-filesystem.json",
+          "line": 298
+        }
+      ],
+      "similarity": 0.742,
+      "reason": "descriptions mark \"multiple\" / \"text\""
+    }
+  ]
+}

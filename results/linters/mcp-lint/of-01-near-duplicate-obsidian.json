@@ -1,0 +1,249 @@
+{
+  "score": 96,
+  "tool_count": 32,
+  "tools": [
+    {
+      "name": "append_file",
+      "findings": [],
+      "score": 100
+    },
+    {
+      "name": "copy_file",
+      "findings": [],
+      "score": 100
+    },
+    {
+      "name": "create_directory",
+      "findings": [],
+      "score": 100
+    },
+    {
+      "name": "directory_tree",
+      "findings": [],
+      "score": 100
+    },
+    {
+      "name": "edit_file",
+      "findings": [
+        {
+          "rule": "long-description",
+          "severity": "warning",
+          "hint": "description over 600 chars (context tax)",
+          "weight": 5
+        }
+      ],
+      "score": 95
+    },
+    {
+      "name": "get_file_info",
+      "findings": [],
+      "score": 100
+    },
+    {
+      "name": "list_allowed_directories",
+      "findings": [
+        {
+          "rule": "no-pagination",
+          "severity": "error",
+          "hint": "list-style tool has no limit/offset/cursor/page param",
+          "weight": 10
+        }
+      ],
+      "score": 90
+    },
+    {
+      "name": "list_directory",
+      "findings": [
+        {
+          "rule": "no-pagination",
+          "severity": "error",
+          "hint": "list-style tool has no limit/offset/cursor/page param",
+          "weight": 10
+        }
+      ],
+      "score": 90
+    },
+    {
+      "name": "list_directory_with_sizes",
+      "findings": [
+        {
+          "rule": "no-pagination",
+          "severity": "error",
+          "hint": "list-style tool has no limit/offset/cursor/page param",
+          "weight": 10
+        }
+      ],
+      "score": 90
+    },
+    {
+      "name": "move_file",
+      "findings": [],
+      "score": 100
+    },
+    {
+      "name": "read_file",
+      "findings": [],
+      "score": 100
+    },
+    {
+      "name": "read_media_file",
+      "findings": [],
+      "score": 100
+    },
+    {
+      "name": "read_multiple_files",
+      "findings": [],
+      "score": 100
+    },
+    {
+      "name": "read_text_file",
+      "findings": [],
+      "score": 100
+    },
+    {
+      "name": "search_files",
+      "findings": [
+        {
+          "rule": "no-pagination",
+          "severity": "error",
+          "hint": "list-style tool has no limit/offset/cursor/page param",
+          "weight": 10
+        }
+      ],
+      "score": 90
+    },
+    {
+      "name": "write_file",
+      "findings": [],
+      "score": 100
+    },
+    {
+      "name": "obsidian_append_content",
+      "findings": [],
+      "score": 100
+    },
+    {
+      "name": "obsidian_batch_get_file_contents",
+      "findings": [],
+      "score": 100
+    },
+    {
+      "name": "obsidian_complex_search",
+      "findings": [
+        {
+          "rule": "long-description",
+          "severity": "warning",
+          "hint": "description over 600 chars (context tax)",
+          "weight": 5
+        },
+        {
+          "rule": "no-pagination",
+          "severity": "error",
+          "hint": "list-style tool has no limit/offset/cursor/page param",
+          "weight": 10
+        }
+      ],
+      "score": 85
+    },
+    {
+      "name": "obsidian_delete_file",
+      "findings": [
+        {
+          "rule": "destructive-no-confirm",
+          "severity": "error",
+          "hint": "destructive tool description has no confirm/approve/dry-run hint",
+          "weight": 15
+        }
+      ],
+      "score": 85
+    },
+    {
+      "name": "obsidian_get_file_contents",
+      "findings": [],
+      "score": 100
+    },
+    {
+      "name": "obsidian_get_frontmatter",
+      "findings": [],
+      "score": 100
+    },
+    {
+      "name": "obsidian_get_periodic_note",
+      "findings": [],
+      "score": 100
+    },
+    {
+      "name": "obsidian_get_recent_changes",
+      "findings": [],
+      "score": 100
+    },
+    {
+      "name": "obsidian_get_recent_periodic_notes",
+      "findings": [],
+      "score": 100
+    },
+    {
+      "name": "obsidian_list_files_in_dir",
+      "findings": [
+        {
+          "rule": "no-pagination",
+          "severity": "error",
+          "hint": "list-style tool has no limit/offset/cursor/page param",
+          "weight": 10
+        }
+      ],
+      "score": 90
+    },
+    {
+      "name": "obsidian_list_files_in_vault",
+      "findings": [
+        {
+          "rule": "no-pagination",
+          "severity": "error",
+          "hint": "list-style tool has no limit/offset/cursor/page param",
+          "weight": 10
+        }
+      ],
+      "score": 90
+    },
+    {
+      "name": "obsidian_patch_content",
+      "findings": [],
+      "score": 100
+    },
+    {
+      "name": "obsidian_put_content",
+      "findings": [],
+      "score": 100
+    },
+    {
+      "name": "obsidian_search_by_tag",
+      "findings": [
+        {
+          "rule": "no-pagination",
+          "severity": "error",
+          "hint": "list-style tool has no limit/offset/cursor/page param",
+          "weight": 10
+        }
+      ],
+      "score": 90
+    },
+    {
+      "name": "obsidian_simple_search",
+      "findings": [
+        {
+          "rule": "no-pagination",
+          "severity": "error",
+          "hint": "list-style tool has no limit/offset/cursor/page param",
+          "weight": 10
+        }
+      ],
+      "score": 90
+    },
+    {
+      "name": "obsidian_append_to_note",
+      "findings": [],
+      "score": 100
+    }
+  ]
+}

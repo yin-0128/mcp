@@ -1,0 +1,208 @@
+{
+  "version": "0.1.0",
+  "summary": {
+    "servers": 1,
+    "tools": 28,
+    "errors": 0,
+    "warnings": 1,
+    "infos": 0,
+    "clean": 9,
+    "suppressed": 0
+  },
+  "findings": [
+    {
+      "rule": "unmarked-contrast",
+      "severity": "warning",
+      "fingerprint": "cecbf63f9f6e63d2",
+      "tools": [
+        {
+          "server": "gj-06-filler",
+          "name": "issue_read",
+          "file": "C:/Users/User/Documents/mcp-linters/input/gj-06-filler.json",
+          "line": 80
+        },
+        {
+          "server": "gj-06-filler",
+          "name": "issue_write",
+          "file": "C:/Users/User/Documents/mcp-linters/input/gj-06-filler.json",
+          "line": 129
+        }
+      ],
+      "similarity": 0.8027,
+      "terms": [
+        [
+          "read"
+        ],
+        [
+          "write"
+        ]
+      ],
+      "message": "'issue_read' and 'issue_write' differ by \"read\" / \"write\", but the descriptions read the same (similarity 0.80): 'issue_write' never mentions \"write\".",
+      "fix": "State the difference in each description using the word that differs in the name, or name the other tool explicitly."
+    }
+  ],
+  "clean": [
+    {
+      "tools": [
+        {
+          "server": "gj-06-filler",
+          "name": "add_issue_comment",
+          "file": "C:/Users/User/Documents/mcp-linters/input/gj-06-filler.json",
+          "line": 4
+        },
+        {
+          "server": "gj-06-filler",
+          "name": "update_issue_comment",
+          "file": "C:/Users/User/Documents/mcp-linters/input/gj-06-filler.json",
+          "line": 568
+        }
+      ],
+      "similarity": 0.7625,
+      "reason": "descriptions mark \"add\" / \"update\""
+    },
+    {
+      "tools": [
+        {
+          "server": "gj-06-filler",
+          "name": "issue_write",
+          "file": "C:/Users/User/Documents/mcp-linters/input/gj-06-filler.json",
+          "line": 129
+        },
+        {
+          "server": "gj-06-filler",
+          "name": "sub_issue_write",
+          "file": "C:/Users/User/Documents/mcp-linters/input/gj-06-filler.json",
+          "line": 520
+        }
+      ],
+      "similarity": 0.8157,
+      "reason": "description of sub_issue_write explains \"sub\""
+    },
+    {
+      "tools": [
+        {
+          "server": "gj-06-filler",
+          "name": "jira_add_comment",
+          "file": "C:/Users/User/Documents/mcp-linters/input/gj-06-filler.json",
+          "line": 650
+        },
+        {
+          "server": "gj-06-filler",
+          "name": "jira_edit_comment",
+          "file": "C:/Users/User/Documents/mcp-linters/input/gj-06-filler.json",
+          "line": 729
+        }
+      ],
+      "similarity": 0.8466,
+      "reason": "descriptions mark \"add\" / \"edit\""
+    },
+    {
+      "tools": [
+        {
+          "server": "gj-06-filler",
+          "name": "jira_create_issue",
+          "file": "C:/Users/User/Documents/mcp-linters/input/gj-06-filler.json",
+          "line": 682
+        },
+        {
+          "server": "gj-06-filler",
+          "name": "jira_get_issue",
+          "file": "C:/Users/User/Documents/mcp-linters/input/gj-06-filler.json",
+          "line": 762
+        }
+      ],
+      "similarity": 0.7432,
+      "reason": "descriptions mark \"create\" / \"get\""
+    },
+    {
+      "tools": [
+        {
+          "server": "gj-06-filler",
+          "name": "jira_create_issue",
+          "file": "C:/Users/User/Documents/mcp-linters/input/gj-06-filler.json",
+          "line": 682
+        },
+        {
+          "server": "gj-06-filler",
+          "name": "jira_transition_issue",
+          "file": "C:/Users/User/Documents/mcp-linters/input/gj-06-filler.json",
+          "line": 975
+        }
+      ],
+      "similarity": 0.8202,
+      "reason": "descriptions mark \"create\" / \"transition\""
+    },
+    {
+      "tools": [
+        {
+          "server": "gj-06-filler",
+          "name": "jira_create_issue",
+          "file": "C:/Users/User/Documents/mcp-linters/input/gj-06-filler.json",
+          "line": 682
+        },
+        {
+          "server": "gj-06-filler",
+          "name": "jira_update_issue",
+          "file": "C:/Users/User/Documents/mcp-linters/input/gj-06-filler.json",
+          "line": 1012
+        }
+      ],
+      "similarity": 0.8176,
+      "reason": "descriptions mark \"create\" / \"update\""
+    },
+    {
+      "tools": [
+        {
+          "server": "gj-06-filler",
+          "name": "jira_get_issue",
+          "file": "C:/Users/User/Documents/mcp-linters/input/gj-06-filler.json",
+          "line": 762
+        },
+        {
+          "server": "gj-06-filler",
+          "name": "jira_update_issue",
+          "file": "C:/Users/User/Documents/mcp-linters/input/gj-06-filler.json",
+          "line": 1012
+        }
+      ],
+      "similarity": 0.8042,
+      "reason": "descriptions mark \"get\" / \"update\""
+    },
+    {
+      "tools": [
+        {
+          "server": "gj-06-filler",
+          "name": "jira_transition_issue",
+          "file": "C:/Users/User/Documents/mcp-linters/input/gj-06-filler.json",
+          "line": 975
+        },
+        {
+          "server": "gj-06-filler",
+          "name": "jira_update_issue",
+          "file": "C:/Users/User/Documents/mcp-linters/input/gj-06-filler.json",
+          "line": 1012
+        }
+      ],
+      "similarity": 0.8521,
+      "reason": "descriptions mark \"transition\" / \"update\""
+    },
+    {
+      "tools": [
+        {
+          "server": "gj-06-filler",
+          "name": "list_issue_fields",
+          "file": "C:/Users/User/Documents/mcp-linters/input/gj-06-filler.json",
+          "line": 279
+        },
+        {
+          "server": "gj-06-filler",
+          "name": "list_issue_types",
+          "file": "C:/Users/User/Documents/mcp-linters/input/gj-06-filler.json",
+          "line": 299
+        }
+      ],
+      "similarity": 0.7049,
+      "reason": "descriptions mark \"fields\" / \"types\""
+    }
+  ]
+}

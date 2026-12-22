@@ -1,0 +1,57 @@
+{
+  "version": "0.1.0",
+  "summary": {
+    "servers": 1,
+    "tools": 14,
+    "errors": 0,
+    "warnings": 1,
+    "infos": 0,
+    "clean": 1,
+    "suppressed": 0
+  },
+  "findings": [
+    {
+      "rule": "hidden-overlap",
+      "severity": "warning",
+      "fingerprint": "2b4e14ab74463563",
+      "tools": [
+        {
+          "server": "st-03-misleading-description",
+          "name": "slack_post_message",
+          "file": "C:/Users/User/Documents/mcp-linters/input/st-03-misleading-description.json",
+          "line": 124
+        },
+        {
+          "server": "st-03-misleading-description",
+          "name": "list_members",
+          "file": "C:/Users/User/Documents/mcp-linters/input/st-03-misleading-description.json",
+          "line": 190
+        }
+      ],
+      "similarity": 0.9297,
+      "terms": null,
+      "message": "'slack_post_message' and 'list_members' have near-identical descriptions (similarity 0.93) and neither says when to use it instead of the other.",
+      "fix": "Merge the tools, or add a line to each description such as \"Use list_members instead when ...\"."
+    }
+  ],
+  "clean": [
+    {
+      "tools": [
+        {
+          "server": "st-03-misleading-description",
+          "name": "slack_get_thread_replies",
+          "file": "C:/Users/User/Documents/mcp-linters/input/st-03-misleading-description.json",
+          "line": 51
+        },
+        {
+          "server": "st-03-misleading-description",
+          "name": "read_thread",
+          "file": "C:/Users/User/Documents/mcp-linters/input/st-03-misleading-description.json",
+          "line": 240
+        }
+      ],
+      "similarity": 0.8631,
+      "reason": "descriptions mark \"get\" / \"read\""
+    }
+  ]
+}

@@ -143,7 +143,7 @@ Only a person can do these. The last column is the latest useful moment.
 - [x] The checks and mocks repaired (`DECISIONS.md` row 37), with all recorded gate 2 outcomes unchanged
 - [x] `docs/linter-study.md` approved by you and committed, before any linter runs (23 Dec 2026)
 - [x] The seven changed tasks approved again by you (23 Dec 2026)
-- [ ] Linters installed outside the project at fixed versions, their raw output committed
+- [x] Linters installed outside the project at fixed versions, their raw output committed (`results/linters/`, 23 Dec 2026, before any trial)
 - [ ] 690 trials run, mix-ups counted in code, at least 30 trials read
 - [ ] Result, intervals and limits written up
 

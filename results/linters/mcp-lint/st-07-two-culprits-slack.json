@@ -1,0 +1,86 @@
+{
+  "score": 100,
+  "tool_count": 16,
+  "tools": [
+    {
+      "name": "slack_add_reaction",
+      "findings": [],
+      "score": 100
+    },
+    {
+      "name": "slack_get_channel_history",
+      "findings": [],
+      "score": 100
+    },
+    {
+      "name": "slack_get_thread_replies",
+      "findings": [],
+      "score": 100
+    },
+    {
+      "name": "slack_get_user_profile",
+      "findings": [],
+      "score": 100
+    },
+    {
+      "name": "slack_get_users",
+      "findings": [],
+      "score": 100
+    },
+    {
+      "name": "slack_list_channels",
+      "findings": [],
+      "score": 100
+    },
+    {
+      "name": "slack_post_message",
+      "findings": [],
+      "score": 100
+    },
+    {
+      "name": "slack_reply_to_thread",
+      "findings": [],
+      "score": 100
+    },
+    {
+      "name": "get_member_by_name",
+      "findings": [],
+      "score": 100
+    },
+    {
+      "name": "list_members",
+      "findings": [],
+      "score": 100
+    },
+    {
+      "name": "list_threads",
+      "findings": [],
+      "score": 100
+    },
+    {
+      "name": "read_thread",
+      "findings": [],
+      "score": 100
+    },
+    {
+      "name": "start_thread",
+      "findings": [],
+      "score": 100
+    },
+    {
+      "name": "update_thread",
+      "findings": [],
+      "score": 100
+    },
+    {
+      "name": "send_channel_message",
+      "findings": [],
+      "score": 100
+    },
+    {
+      "name": "post_announcement",
+      "findings": [],
+      "score": 100
+    }
+  ]
+}

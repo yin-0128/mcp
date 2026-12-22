@@ -118,3 +118,17 @@ def test_fake_records_are_refused(tmp_path):
     path.write_text(json.dumps({"fake": True, "outcome": "success"}), encoding="utf-8")
     with pytest.raises(ValueError):
         ls.read_trials(path)
+
+
+def test_read_warnings_of_both_linters(tmp_path):
+    def save(linter, data):
+        (tmp_path / linter).mkdir()
+        (tmp_path / linter / "x.json").write_text(json.dumps(data), encoding="utf-8")
+
+    pair = [{"name": "a"}, {"name": "b"}]
+    save("mcp-contrast", {"findings": [{"tools": pair}], "clean": [{"tools": [{"name": "c"}]}]})
+    hint = "near-duplicate of 'b' (word-order swap)"
+    found = [{"rule": "near-duplicate-names", "hint": hint}, {"rule": "vague-name", "hint": ""}]
+    save("mcp-lint", {"tools": [{"name": "a", "findings": found}]})
+    assert ls.read_warnings("mcp-contrast", tmp_path) == {"x": {frozenset("ab")}}
+    assert ls.read_warnings("mcp-lint", tmp_path) == {"x": {frozenset("ab")}}

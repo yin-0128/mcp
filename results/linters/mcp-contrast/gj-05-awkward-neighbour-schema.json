@@ -1,0 +1,208 @@
+{
+  "version": "0.1.0",
+  "summary": {
+    "servers": 1,
+    "tools": 22,
+    "errors": 0,
+    "warnings": 1,
+    "infos": 0,
+    "clean": 9,
+    "suppressed": 0
+  },
+  "findings": [
+    {
+      "rule": "unmarked-contrast",
+      "severity": "warning",
+      "fingerprint": "7d7e6f14fa1944ab",
+      "tools": [
+        {
+          "server": "gj-05-awkward-neighbour-schema",
+          "name": "issue_read",
+          "file": "C:/Users/User/Documents/mcp-linters/input/gj-05-awkward-neighbour-schema.json",
+          "line": 80
+        },
+        {
+          "server": "gj-05-awkward-neighbour-schema",
+          "name": "issue_write",
+          "file": "C:/Users/User/Documents/mcp-linters/input/gj-05-awkward-neighbour-schema.json",
+          "line": 129
+        }
+      ],
+      "similarity": 0.8027,
+      "terms": [
+        [
+          "read"
+        ],
+        [
+          "write"
+        ]
+      ],
+      "message": "'issue_read' and 'issue_write' differ by \"read\" / \"write\", but the descriptions read the same (similarity 0.80): 'issue_write' never mentions \"write\".",
+      "fix": "State the difference in each description using the word that differs in the name, or name the other tool explicitly."
+    }
+  ],
+  "clean": [
+    {
+      "tools": [
+        {
+          "server": "gj-05-awkward-neighbour-schema",
+          "name": "add_issue_comment",
+          "file": "C:/Users/User/Documents/mcp-linters/input/gj-05-awkward-neighbour-schema.json",
+          "line": 4
+        },
+        {
+          "server": "gj-05-awkward-neighbour-schema",
+          "name": "update_issue_comment",
+          "file": "C:/Users/User/Documents/mcp-linters/input/gj-05-awkward-neighbour-schema.json",
+          "line": 439
+        }
+      ],
+      "similarity": 0.7625,
+      "reason": "descriptions mark \"add\" / \"update\""
+    },
+    {
+      "tools": [
+        {
+          "server": "gj-05-awkward-neighbour-schema",
+          "name": "issue_write",
+          "file": "C:/Users/User/Documents/mcp-linters/input/gj-05-awkward-neighbour-schema.json",
+          "line": 129
+        },
+        {
+          "server": "gj-05-awkward-neighbour-schema",
+          "name": "sub_issue_write",
+          "file": "C:/Users/User/Documents/mcp-linters/input/gj-05-awkward-neighbour-schema.json",
+          "line": 391
+        }
+      ],
+      "similarity": 0.8157,
+      "reason": "description of sub_issue_write explains \"sub\""
+    },
+    {
+      "tools": [
+        {
+          "server": "gj-05-awkward-neighbour-schema",
+          "name": "jira_add_comment",
+          "file": "C:/Users/User/Documents/mcp-linters/input/gj-05-awkward-neighbour-schema.json",
+          "line": 521
+        },
+        {
+          "server": "gj-05-awkward-neighbour-schema",
+          "name": "jira_edit_comment",
+          "file": "C:/Users/User/Documents/mcp-linters/input/gj-05-awkward-neighbour-schema.json",
+          "line": 600
+        }
+      ],
+      "similarity": 0.8466,
+      "reason": "descriptions mark \"add\" / \"edit\""
+    },
+    {
+      "tools": [
+        {
+          "server": "gj-05-awkward-neighbour-schema",
+          "name": "jira_create_issue",
+          "file": "C:/Users/User/Documents/mcp-linters/input/gj-05-awkward-neighbour-schema.json",
+          "line": 553
+        },
+        {
+          "server": "gj-05-awkward-neighbour-schema",
+          "name": "jira_get_issue",
+          "file": "C:/Users/User/Documents/mcp-linters/input/gj-05-awkward-neighbour-schema.json",
+          "line": 633
+        }
+      ],
+      "similarity": 0.7432,
+      "reason": "descriptions mark \"create\" / \"get\""
+    },
+    {
+      "tools": [
+        {
+          "server": "gj-05-awkward-neighbour-schema",
+          "name": "jira_create_issue",
+          "file": "C:/Users/User/Documents/mcp-linters/input/gj-05-awkward-neighbour-schema.json",
+          "line": 553
+        },
+        {
+          "server": "gj-05-awkward-neighbour-schema",
+          "name": "jira_transition_issue",
+          "file": "C:/Users/User/Documents/mcp-linters/input/gj-05-awkward-neighbour-schema.json",
+          "line": 846
+        }
+      ],
+      "similarity": 0.8202,
+      "reason": "descriptions mark \"create\" / \"transition\""
+    },
+    {
+      "tools": [
+        {
+          "server": "gj-05-awkward-neighbour-schema",
+          "name": "jira_create_issue",
+          "file": "C:/Users/User/Documents/mcp-linters/input/gj-05-awkward-neighbour-schema.json",
+          "line": 553
+        },
+        {
+          "server": "gj-05-awkward-neighbour-schema",
+          "name": "jira_update_issue",
+          "file": "C:/Users/User/Documents/mcp-linters/input/gj-05-awkward-neighbour-schema.json",
+          "line": 883
+        }
+      ],
+      "similarity": 0.8176,
+      "reason": "descriptions mark \"create\" / \"update\""
+    },
+    {
+      "tools": [
+        {
+          "server": "gj-05-awkward-neighbour-schema",
+          "name": "jira_get_issue",
+          "file": "C:/Users/User/Documents/mcp-linters/input/gj-05-awkward-neighbour-schema.json",
+          "line": 633
+        },
+        {
+          "server": "gj-05-awkward-neighbour-schema",
+          "name": "jira_update_issue",
+          "file": "C:/Users/User/Documents/mcp-linters/input/gj-05-awkward-neighbour-schema.json",
+          "line": 883
+        }
+      ],
+      "similarity": 0.8042,
+      "reason": "descriptions mark \"get\" / \"update\""
+    },
+    {
+      "tools": [
+        {
+          "server": "gj-05-awkward-neighbour-schema",
+          "name": "jira_transition_issue",
+          "file": "C:/Users/User/Documents/mcp-linters/input/gj-05-awkward-neighbour-schema.json",
+          "line": 846
+        },
+        {
+          "server": "gj-05-awkward-neighbour-schema",
+          "name": "jira_update_issue",
+          "file": "C:/Users/User/Documents/mcp-linters/input/gj-05-awkward-neighbour-schema.json",
+          "line": 883
+        }
+      ],
+      "similarity": 0.8521,
+      "reason": "descriptions mark \"transition\" / \"update\""
+    },
+    {
+      "tools": [
+        {
+          "server": "gj-05-awkward-neighbour-schema",
+          "name": "list_issue_fields",
+          "file": "C:/Users/User/Documents/mcp-linters/input/gj-05-awkward-neighbour-schema.json",
+          "line": 150
+        },
+        {
+          "server": "gj-05-awkward-neighbour-schema",
+          "name": "list_issue_types",
+          "file": "C:/Users/User/Documents/mcp-linters/input/gj-05-awkward-neighbour-schema.json",
+          "line": 170
+        }
+      ],
+      "similarity": 0.7049,
+      "reason": "descriptions mark \"fields\" / \"types\""
+    }
+  ]
+}

@@ -1,0 +1,189 @@
+{
+  "score": 98,
+  "tool_count": 24,
+  "tools": [
+    {
+      "name": "add_issue_comment",
+      "findings": [],
+      "score": 100
+    },
+    {
+      "name": "get_label",
+      "findings": [],
+      "score": 100
+    },
+    {
+      "name": "issue_read",
+      "findings": [],
+      "score": 100
+    },
+    {
+      "name": "issue_write",
+      "findings": [],
+      "score": 100
+    },
+    {
+      "name": "list_issue_fields",
+      "findings": [
+        {
+          "rule": "no-pagination",
+          "severity": "error",
+          "hint": "list-style tool has no limit/offset/cursor/page param",
+          "weight": 10
+        }
+      ],
+      "score": 90
+    },
+    {
+      "name": "list_issue_types",
+      "findings": [
+        {
+          "rule": "no-pagination",
+          "severity": "error",
+          "hint": "list-style tool has no limit/offset/cursor/page param",
+          "weight": 10
+        }
+      ],
+      "score": 90
+    },
+    {
+      "name": "list_issues",
+      "findings": [
+        {
+          "rule": "no-pagination",
+          "severity": "error",
+          "hint": "list-style tool has no limit/offset/cursor/page param",
+          "weight": 10
+        }
+      ],
+      "score": 90
+    },
+    {
+      "name": "search_issues",
+      "findings": [],
+      "score": 100
+    },
+    {
+      "name": "sub_issue_write",
+      "findings": [],
+      "score": 100
+    },
+    {
+      "name": "update_issue_comment",
+      "findings": [],
+      "score": 100
+    },
+    {
+      "name": "update_issue_status",
+      "findings": [],
+      "score": 100
+    },
+    {
+      "name": "jira_add_comment",
+      "findings": [
+        {
+          "rule": "long-description",
+          "severity": "warning",
+          "hint": "description over 600 chars (context tax)",
+          "weight": 5
+        }
+      ],
+      "score": 95
+    },
+    {
+      "name": "jira_create_issue",
+      "findings": [
+        {
+          "rule": "long-description",
+          "severity": "warning",
+          "hint": "description over 600 chars (context tax)",
+          "weight": 5
+        }
+      ],
+      "score": 95
+    },
+    {
+      "name": "jira_edit_comment",
+      "findings": [
+        {
+          "rule": "long-description",
+          "severity": "warning",
+          "hint": "description over 600 chars (context tax)",
+          "weight": 5
+        }
+      ],
+      "score": 95
+    },
+    {
+      "name": "jira_get_issue",
+      "findings": [
+        {
+          "rule": "long-description",
+          "severity": "warning",
+          "hint": "description over 600 chars (context tax)",
+          "weight": 5
+        }
+      ],
+      "score": 95
+    },
+    {
+      "name": "jira_get_project_issue_types",
+      "findings": [],
+      "score": 100
+    },
+    {
+      "name": "jira_get_project_issues",
+      "findings": [],
+      "score": 100
+    },
+    {
+      "name": "jira_get_transitions",
+      "findings": [],
+      "score": 100
+    },
+    {
+      "name": "jira_search",
+      "findings": [],
+      "score": 100
+    },
+    {
+      "name": "jira_search_fields",
+      "findings": [],
+      "score": 100
+    },
+    {
+      "name": "jira_transition_issue",
+      "findings": [
+        {
+          "rule": "long-description",
+          "severity": "warning",
+          "hint": "description over 600 chars (context tax)",
+          "weight": 5
+        }
+      ],
+      "score": 95
+    },
+    {
+      "name": "jira_update_issue",
+      "findings": [
+        {
+          "rule": "long-description",
+          "severity": "warning",
+          "hint": "description over 600 chars (context tax)",
+          "weight": 5
+        }
+      ],
+      "score": 95
+    },
+    {
+      "name": "jira_post_comment",
+      "findings": [],
+      "score": 100
+    },
+    {
+      "name": "comment_on_ticket",
+      "findings": [],
+      "score": 100
+    }
+  ]
+}

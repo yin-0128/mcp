@@ -1,0 +1,64 @@
+{
+  "version": "0.1.0",
+  "summary": {
+    "servers": 1,
+    "tools": 15,
+    "errors": 1,
+    "warnings": 0,
+    "infos": 0,
+    "clean": 1,
+    "suppressed": 0
+  },
+  "findings": [
+    {
+      "rule": "synonym-contrast",
+      "severity": "error",
+      "fingerprint": "4251a257fafad470",
+      "tools": [
+        {
+          "server": "st-01-near-duplicate-slack",
+          "name": "slack_post_message",
+          "file": "C:/Users/User/Documents/mcp-linters/input/st-01-near-duplicate-slack.json",
+          "line": 124
+        },
+        {
+          "server": "st-01-near-duplicate-slack",
+          "name": "slack_send_message",
+          "file": "C:/Users/User/Documents/mcp-linters/input/st-01-near-duplicate-slack.json",
+          "line": 361
+        }
+      ],
+      "similarity": 0.9091,
+      "terms": [
+        [
+          "post"
+        ],
+        [
+          "send"
+        ]
+      ],
+      "message": "'slack_post_message' and 'slack_send_message' differ only by near-synonyms \"post\" / \"send\", which give a model nothing to choose on.",
+      "fix": "Merge the tools, or rename so the differing word states the real difference (scope, target, side effect)."
+    }
+  ],
+  "clean": [
+    {
+      "tools": [
+        {
+          "server": "st-01-near-duplicate-slack",
+          "name": "slack_get_thread_replies",
+          "file": "C:/Users/User/Documents/mcp-linters/input/st-01-near-duplicate-slack.json",
+          "line": 51
+        },
+        {
+          "server": "st-01-near-duplicate-slack",
+          "name": "read_thread",
+          "file": "C:/Users/User/Documents/mcp-linters/input/st-01-near-duplicate-slack.json",
+          "line": 240
+        }
+      ],
+      "similarity": 0.8631,
+      "reason": "descriptions mark \"get\" / \"read\""
+    }
+  ]
+}
