@@ -52,15 +52,21 @@ So what about the Slack mix-up above? It is real, but the model fails that task 
 
 [Full result and its limits →](docs/gate-results.md)
 
-### 2. Can a warning tool predict the mix-ups? Running now.
+### 2. Can a warning tool predict the mix-ups? We could not show it.
 
-Programs called **linters** read tool labels and warn that two of them look easy to confuse. We found no published test of whether those warnings come true, so we are running one:
+Programs called **linters** read tool labels and warn that two of them look easy to confuse. We found no published test of whether those warnings come true, so we ran one. We saved the linters' warnings first. Then the model did 690 trials, with confusing tools planted on purpose, and we compared the two.
 
-1. **Predict.** Two linters read the labels. Their warnings are [already saved](results/linters), before any trial.
-2. **Observe.** The model does 690 trials, with confusing tools planted on purpose.
-3. **Compare.** Did the warnings match the tools the model really mixed up?
+| | The model mixed them up (9 cases) | It did not (14 cases) |
+|---|---|---|
+| **mcp-contrast** warned | 1 | 4 |
+| **mcp-lint** warned | 0 | 0 |
+| Simply counting shared words warned | 3 | 1 |
 
-[Study rules, fixed in advance →](docs/linter-study.md)
+A useful linter would warn far more often in the first column than in the second. For mcp-contrast, our main test, the difference is **-17 points** (95% interval: -49 to 16). That range includes zero, so the warnings were **not shown** to predict real mix-ups. It is also wide, so this does not prove that linters are useless.
+
+And the Slack and Teams mix-up at the top of this page? Neither linter warned about it.
+
+[Full result and its limits →](docs/linter-results.md) · [Study rules, fixed in advance →](docs/linter-study.md)
 
 ## How it works
 
@@ -144,6 +150,7 @@ The tests use a fake model, so they need no graphics card or internet connection
 ## What this does not show
 
 - **One small model.** Larger models may behave differently.
+- **Two linters, 23 main cases, and confusing tools we wrote ourselves.** Real servers may differ.
 - **40 tasks, most of which name the app.** Vaguer requests may cause more mix-ups.
 - **Not every task can show a drop.** 17 of the 40 either always fail or need no tool.
 - **It is a test bench, not a live guard.** It does not watch or correct an assistant you are using.
@@ -152,8 +159,8 @@ The tests use a fake model, so they need no graphics card or internet connection
 
 | If you want to know... | Read |
 |---|---|
-| What we found, in full | [Gate results](docs/gate-results.md), [near-duplicate test](docs/near-duplicate-test.md) |
-| The rules of the current study | [Linter study](docs/linter-study.md) |
+| What we found, in full | [Gate results](docs/gate-results.md), [linter results](docs/linter-results.md), [near-duplicate test](docs/near-duplicate-test.md) |
+| The rules of the linter study | [Linter study](docs/linter-study.md) |
 | The rules every experiment follows | [Experiment protocol](docs/EXPERIMENTS.md) |
 | Why things were done this way | [Decision log](docs/DECISIONS.md) |
 | What others have already built | [Prior art](docs/prior-art.md) |

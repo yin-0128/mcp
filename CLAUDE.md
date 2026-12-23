@@ -16,7 +16,8 @@ Diagnose and Repair were planned and then dropped, because gate 2 did not pass.
 - `docs/EXPERIMENTS.md`: experiment rules and the two gates. Read before touching anything that produces or analyses results.
 - `docs/DECISIONS.md`: choices already made, with reasons, and the measurements so far.
 - `docs/gate-results.md`: what the gates showed, with limits.
-- `docs/linter-study.md`: the protocol of the current study. Its rules do not change once it is approved.
+- `docs/linter-study.md`: the protocol of the linter study. Its rules do not change.
+- `docs/linter-results.md`: what the linter study showed, with limits.
 - `docs/experiment-choices.md`: the reasoning behind the gate rules.
 - `docs/RESEARCH.md`: background and sources. Long; search it rather than reading it all.
 
