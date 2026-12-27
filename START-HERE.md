@@ -21,6 +21,7 @@ This file is for you, not for Claude Code.
 | `docs/gate-results.md` | What the gates showed, with limits | Claude writes, you check |
 | `docs/linter-study.md` | The rules of the linter study | You approve, then nobody |
 | `docs/linter-results.md` | What the linter study showed, with limits | Claude writes, you check |
+| `docs/write-up.md` | The short article for outside readers | Claude writes, you check |
 | `docs/experiment-choices.md` | The reasoning behind the gate rules; settled 22 Dec 2026 | Reference |
 | `docs/RESEARCH.md` | The research report | Reference |
 

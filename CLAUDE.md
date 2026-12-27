@@ -18,6 +18,7 @@ Diagnose and Repair were planned and then dropped, because gate 2 did not pass.
 - `docs/gate-results.md`: what the gates showed, with limits.
 - `docs/linter-study.md`: the protocol of the linter study. Its rules do not change.
 - `docs/linter-results.md`: what the linter study showed, with limits.
+- `docs/write-up.md`: the short article for outside readers.
 - `docs/experiment-choices.md`: the reasoning behind the gate rules.
 - `docs/RESEARCH.md`: background and sources. Long; search it rather than reading it all.
 
@@ -100,6 +101,7 @@ uv run workbench run ... --fault st-01-near-duplicate-slack   # add a planted fa
 uv run workbench run ... --run-id <id>                    # resume a stopped run
 uv run workbench summary results/<id>.jsonl               # outcomes and seconds per trial
 uv run workbench compare --before a.jsonl --after b.jsonl # drop in success, 95% interval over tasks
+uv run workbench reproduce                                # recompute and check the published numbers
 ```
 
 Check that no other project is using the GPU before a live run (`ollama ps`). Records note any other loaded model in `other_models_loaded`.

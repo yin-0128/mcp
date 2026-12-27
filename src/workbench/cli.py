@@ -1,4 +1,5 @@
-"""Command line: `workbench snapshot`, `workbench run`, `workbench summary`, `workbench compare`."""
+"""Command line: `workbench snapshot`, `workbench run`, `workbench summary`,
+`workbench compare`, `workbench reproduce`."""
 
 from __future__ import annotations
 
@@ -17,6 +18,7 @@ from workbench.compare import compare as compare_records
 from workbench.conditions import Condition, InvalidToolset
 from workbench.models.base import ModelUnavailable
 from workbench.models.ollama import OllamaClient, OllamaSettings
+from workbench.reproduce import reproduce as reproduce_results
 from workbench.runner import (
     RunConfig,
     StopRun,
@@ -189,6 +191,24 @@ def compare(
         f"{c.failed_after_with_new_tool}"
     )
     typer.echo(f"infrastructure errors, not counted: {c.infrastructure_errors}")
+
+
+@app.command()
+def reproduce() -> None:
+    """Recompute the published results from the raw trials and check them. No model needed."""
+    lines = reproduce_results()
+    study = ""
+    for line in lines:
+        if line.study != study:
+            study = line.study
+            typer.echo(f"\n{study}")
+        mark = "same" if line.same else f"DIFFERENT, published: {line.published}"
+        typer.echo(f"  {line.what:30} {line.found}  [{mark}]")
+    wrong = sum(not line.same for line in lines)
+    if wrong:
+        typer.echo(f"\n{wrong} of {len(lines)} values differ from the published ones.", err=True)
+        raise typer.Exit(1)
+    typer.echo(f"\nAll {len(lines)} values match the published ones.")
 
 
 if __name__ == "__main__":

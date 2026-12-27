@@ -22,7 +22,7 @@ It went to **Slack**, with placeholder or invented IDs, even though the request 
 
 Is that a rare slip or a common problem? And could someone have warned us in advance? Those are the two questions here.
 
-[Results](#results-so-far) · [How it works](#how-it-works) · [Try it](#try-it) · [Limits](#what-this-does-not-show) · [Documentation](#documentation)
+[Write-up](docs/write-up.md) · [Results](#results-so-far) · [How it works](#how-it-works) · [Try it](#try-it) · [Limits](#what-this-does-not-show) · [Documentation](#documentation)
 
 ## The idea in one minute
 
@@ -104,24 +104,20 @@ cd mcp
 uv sync
 ```
 
-**Recompute the first result from our raw data.** No AI model needed. (The `\` line breaks are for macOS, Linux and Git Bash; in PowerShell, put it all on one line.)
+**Recompute the results on this page from our raw data.** No AI model needed; it takes a few seconds.
 
 ```bash
-uv run workbench compare \
-  --before results/gate2-qwen3-8b-slack-teams-base.jsonl \
-  --before results/gate2-qwen3-8b-github-jira-base.jsonl \
-  --before results/gate2-qwen3-8b-obsidian-filesystem-base.jsonl \
-  --after results/gate2-qwen3-8b-slack-teams-added.jsonl \
-  --after results/gate2-qwen3-8b-github-jira-added.jsonl \
-  --after results/gate2-qwen3-8b-obsidian-filesystem-added.jsonl
+uv run workbench reproduce
 ```
+
+It compares each recomputed number with the published one and says if any of them differs.
 
 <details>
 <summary><b>Run your own trials with a local model</b></summary>
 
 <br/>
 
-Install [Ollama](https://ollama.com). We used a graphics card with 8 GB of memory, and a trial took about 12 seconds.
+Install [Ollama](https://ollama.com). We used a graphics card with 8 GB of memory, and a trial took about 12 seconds. (The `\` line breaks are for macOS, Linux and Git Bash; in PowerShell, put each command on one line.)
 
 ```bash
 ollama pull qwen3:8b
@@ -159,6 +155,7 @@ The tests use a fake model, so they need no graphics card or internet connection
 
 | If you want to know... | Read |
 |---|---|
+| The whole story, in five minutes | [Write-up](docs/write-up.md) |
 | What we found, in full | [Gate results](docs/gate-results.md), [linter results](docs/linter-results.md), [near-duplicate test](docs/near-duplicate-test.md) |
 | The rules of the linter study | [Linter study](docs/linter-study.md) |
 | The rules every experiment follows | [Experiment protocol](docs/EXPERIMENTS.md) |

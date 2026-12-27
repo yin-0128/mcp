@@ -14,7 +14,7 @@ An agent that uses several MCP servers can get worse when someone adds a server,
 
 | Command | Input | Output | Status |
 |---|---|---|---|
-| `compare` | Two toolsets, a task set, a model | Tasks that got worse, change in success, confidence interval | The comparison itself works (`workbench compare`, on two finished runs). One command for both sides and the report: milestone 4 |
+| `compare` | Two toolsets, a task set, a model | Tasks that got worse, change in success, confidence interval | The comparison itself works (`workbench compare`, on two finished runs). One command for both sides and the report are not built: milestone 5 was skipped (`DECISIONS.md` row 41) |
 | `diagnose`, `repair` | | | **Dropped** on 23 Dec 2026, because gate 2 did not pass (`DECISIONS.md` row 36) |
 
 Output is text, JSON and one static HTML report. There is no web app.

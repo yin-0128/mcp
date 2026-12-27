@@ -46,6 +46,7 @@ Entries 1–10 are starting proposals from the research phase. Change any you di
 | 38 | 2026-12-23 | Linter study protocol approved by you (`linter-study.md`), before any linter was installed. It counts calls to the wrong tool, not failed tasks | A linter predicts confusion, not success. Eleven tasks always fail for other reasons and would hide a mix-up |
 | 39 | 2026-12-23 | Our own work is published under the MIT License, your decision. Copied tool definitions keep their own licences | The repository is public, and without a licence others had no clear permission to reuse the code |
 | 40 | 2026-12-23 | **Linter study finished: not shown.** mcp-contrast warned about 1 of 9 mixed-up cases and 4 of 14 others, -17 points, 95% interval -49 to 16. Neither linter, nor word overlap, warned about any of the 54 real pairs, one of which was mixed up. Written up in `linter-results.md`, publication approved by you | The rule fixed in `linter-study.md`: the interval includes zero. 690 trials, no infrastructure errors |
+| 41 | 2026-12-28 | Milestone 5 (compare for others) is skipped and milestone 6 (publish) started, your decision. New command `workbench reproduce` | Both questions are answered, and `PLAN.md` says to cut milestone 5 first. The command checks the published numbers against the raw trials, so a mistake in either shows up |
 
 ## Facts observed on this machine (17 Dec 2026, by Claude, read-only)
 

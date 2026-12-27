@@ -1,6 +1,6 @@
 # Project Plan
 
-**Current milestone: 5, compare for others** (updated 23 Dec 2026. The linter study is finished; `DECISIONS.md` row 40)
+**Current milestone: 6, publish** (updated 28 Dec 2026. Milestone 5 is skipped; `DECISIONS.md` row 41)
 
 Work on one milestone at a time. Tick a box only when the check has actually passed.
 
@@ -13,8 +13,7 @@ Work on one milestone at a time. Tick a box only when the check has actually pas
 
 **Next steps, in order**
 
-1. Decide whether to build milestone 5 or go straight to milestone 6.
-2. Milestone 6: publish.
+1. Milestone 6: publish. What is left is in "Waiting for you".
 
 ## What counts as success
 
@@ -45,7 +44,7 @@ Only a person can do these. The last column is the latest useful moment.
 | Decide whether `obs-reading-01` should count body text only. One gate 2 pass put the book in a frontmatter tag. The study does not depend on it | Any time |
 | Read some raw outputs yourself: the 15 practice trials, then a few gate and linter study trials | Before publishing |
 | Second labeller for about 30 tasks, or relabel them yourself from 5 Jan 2027 | Before publishing |
-| Try MCPJam and mcp-tef on one multi-server failure each | Before milestone 5: it is the check that nobody has built this |
+| Try MCPJam and mcp-tef on one multi-server failure each | Only if milestone 5 is taken up again |
 | Read PTIM's two reports | Before publishing |
 
 ---
@@ -148,13 +147,19 @@ Only a person can do these. The last column is the latest useful moment.
 
 **Accepted when** the write-up answers the question with the rules fixed beforehand, including "cannot be judged" if that is the answer.
 
-## Milestone 5: Compare for others
+## Milestone 5: Compare for others (skipped, 28 Dec 2026)
 
 The measuring part exists (`workbench run`, `workbench compare`). Missing: one command that runs both sides, a static HTML report, and instructions for bringing your own toolset and tasks. *Done when* a stranger can compare two toolsets by following the README alone.
 
 ## Milestone 6: Publish
 
-One-command reproduction, raw data, a README that leads with the main findings, and a short write-up covering limits and surprises. The `LICENSE` (MIT) and the notices for copied definitions are in place (`LICENSING.md`). Say that Claude wrote the code and drafted the tasks, and that you verified the labels.
+- [x] One command recomputes the main published numbers from the raw trials and checks them (`workbench reproduce`, tested)
+- [x] Raw data, `LICENSE` (MIT) and the notices for copied definitions are in place (`LICENSING.md`)
+- [x] README leads with the main findings
+- [x] Short write-up with limits and surprises, saying that Claude wrote the code and drafted the tasks, and that you verified the labels (`docs/write-up.md`)
+- [x] The README steps work from a fresh copy, including one real run of 5 trials (28 Dec 2026, on the same computer; not tried on another one)
+- [ ] You have read the write-up and some raw trials
+- [ ] About 30 tasks relabelled, and the agreement written up
 
 ## Dropped
 
