@@ -42,10 +42,9 @@ Only a person can do these. The last column is the latest useful moment.
 | Task | Needed by |
 |---|---|
 | Decide whether `obs-reading-01` should count body text only. One gate 2 pass put the book in a frontmatter tag. The study does not depend on it | Any time |
-| Read some raw outputs yourself: the 15 practice trials, then a few gate and linter study trials | Before publishing |
+| Read 20 gate and linter study trials, after the relabelling | Before sharing widely |
 | Second labeller for about 30 tasks, or relabel them yourself from 5 Jan 2027 | Before publishing |
 | Try MCPJam and mcp-tef on one multi-server failure each | Only if milestone 5 is taken up again |
-| Read PTIM's two reports | Before publishing |
 
 ---
 
@@ -55,7 +54,7 @@ Only a person can do these. The last column is the latest useful moment.
 
 - [x] Search papers and GitHub for delta debugging, group testing, Shapley-style attribution and ablation applied to agent toolsets. Record searches and results in `docs/prior-art.md` (17 Dec 2026; one ACM paper still unread)
 - [ ] Install MCPJam and mcp-tef. Give each one real failure that involves several servers. Note where each stops helping
-- [ ] Read PTIM's two findings reports, and note its two harness bugs (Claude's notes are in `prior-art.md`, section 3; tick after reading them yourself)
+- [x] Read PTIM's two findings reports, and note its two harness bugs (Claude's notes are in `prior-art.md`, section 3; read by you, 28 Dec 2026)
 - [x] Install Ollama, choose a tool-calling model that fits in 8 GB, and record its exact tag and digest (`qwen3:8b`, digest `500a1f067a9f`, confirmed by you on 22 Dec 2026; at 24K about 15% runs on the CPU)
 - [x] Write the outcome in `DECISIONS.md`: continue, or switch to alternative B (row 36; decided by gate 2, not by the search)
 
@@ -82,7 +81,7 @@ Only a person can do these. The last column is the latest useful moment.
 - [x] Stopping and restarting a run neither repeats nor loses trials (tested with the fake model, including a line cut short mid-write)
 - [x] An oversized toolset is refused with a clear message (before any model call)
 - [x] Seconds per trial are measured and written in `DECISIONS.md`
-- [ ] I have read all 15 raw outputs myself
+- [x] I have read all 15 raw outputs myself (28 Dec 2026)
 
 ---
 
@@ -158,8 +157,8 @@ The measuring part exists (`workbench run`, `workbench compare`). Missing: one c
 - [x] README leads with the main findings
 - [x] Short write-up with limits and surprises, saying that Claude wrote the code and drafted the tasks, and that you verified the labels (`docs/write-up.md`)
 - [x] The README steps work from a fresh copy, including one real run of 5 trials (28 Dec 2026, on the same computer; not tried on another one)
-- [ ] You have read the write-up and some raw trials
-- [ ] About 30 tasks relabelled, and the agreement written up
+- [x] You have read the write-up and some raw trials (the 15 practice trials, 28 Dec 2026)
+- [ ] About 30 tasks relabelled by a person, and the agreement written up (an AI cross-check on 28 Dec 2026 agreed on 30 of 30; it does not count as this check)
 
 ## Dropped
 

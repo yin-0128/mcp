@@ -66,7 +66,7 @@ We also looked at 54 pairs of real tools. Neither linter warned about any of the
 - **17 of the 40 tasks can hardly get worse:** 11 always fail and 6 need no tool.
 - **Adding an app also makes the tool list longer.** Experiment 1 cannot separate that from similarity.
 - **One mix-up in experiment 2 was not caused by its planted fault.** It was the Slack and Teams one, which happens without it. It still counts, because the rules were fixed.
-- **Not yet checked by a second person.** One person approved the task answers. A second round of labelling is planned for January 2027.
+- **Not yet checked by a second person.** One person approved the task answers. An AI assistant asked to label 30 of the 40 tasks agreed on all 30, but that is not a check by a person. One is planned for January 2027.
 
 ## Who did what
 
